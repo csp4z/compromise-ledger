@@ -73,3 +73,22 @@ Three options were weighed with the maintainer:
   unchanged.
 - One vendor in, one out: CSAF coverage of security vendors is thin, and the method page must
   say so. More providers are added one at a time, after checking their terms.
+
+## Later findings (2026-12-10)
+
+A survey of all 283 curated vendors ([research record](../research/2026-12-10-csaf-provider-survey.md))
+corrects three facts in the context above. The decision is unchanged.
+
+- **Fortinet also publishes CSAF**, one file per advisory linked from its advisory pages, with
+  no provider metadata, so the standard discovery method missed it. Its robots.txt disallows the
+  links to those files, and its terms were not read; it is not crawled.
+- **Trend Micro's documents carry a CC BY 4.0 notice.** That settles reuse of the facts, not the
+  website terms' ban on automated access, so Trend Micro stays out unless it grants permission.
+- **Palo Alto Networks' documents declare CSAF 2.1** (all 570 in the first live run), but keep
+  2.0's field layout (`scores`, and no `cwes` or `metrics`), so `csaf-facts/1` reads them as
+  intended. A provider using 2.1's `metrics` and `cwes` needs a new projection version. None of
+  Palo Alto Networks' documents carries a CWE ID.
+
+Only Red Hat's terms clearly allow collection among the vendors that publish bulletins about
+third-party components, so a cross-vendor measure of how long vendors take to report such flaws
+was parked (ROADMAP.md, Phase 2 step 6).

@@ -259,15 +259,30 @@ week or two, L longer.
    records it in `RawDocument.reduced_by`; the text is never written, not even to bronze or
    backups. `gold.advisories` lists each advisory's ID, dates, CVEs, highest CVSS score, and link;
    `gold.kev_vendor_advisories` matches each of the vendor's KEV entries to its earliest covering
-   advisory and counts the days before CISA's listing, shown on the vendor's profile page.
+   advisory and counts the days before CISA's listing; the vendor's profile page links each entry
+   to that advisory.
    Palo Alto's documents are VEX, so CVEs its products are not affected by are kept apart.
    First live run, 2026-12-10, into a scratch lake: 572 documents in under ten minutes, none
    skipped, stored as 2.5 MB of reduced JSON with no notes, remediations, references, product
    tree, or copyright text. 570 advisories (2012 to 2026): 470 per-CVE documents and 100
    bulletins about third-party components, covering 3,185 affected CVEs, with 653 listed as not
    affecting Palo Alto's products. Some KEV entries have no CSAF document (CVE-2024-0012), and
-   some advisories came the day CISA listed the flaw (CVE-2024-9474). The KEV timing numbers
-   come with the server's first run, which has the full KEV data.
+   some advisories came the day CISA listed the flaw (CVE-2024-9474). The documents declare CSAF
+   2.1 in 2.0's field layout and carry no CWE IDs.
+   **Reviewed 2026-12-10: the timing measure dropped from the site.** Palo Alto Networks
+   assigns its own CVE IDs, so an advisory's first release matched the CVE's publication date in the
+   three cases checked, and Time to KEV already measures that. The gold column stays in the
+   export. What CSAF adds is the third-party bulletins and the not-affected statements.
+   **Wider CSAF crawling parked, 2026-12-10.** A survey of all 283 curated vendors
+   ([research record](research/2026-12-10-csaf-provider-survey.md)) found 13 that publish CSAF,
+   nine with bulletins about third-party components, and two whose terms clearly allow
+   collection (Red Hat, Intel); only Red Hat has both. The rule set beforehand was four or five
+   vendors with both, for a cross-vendor measure of the days between an upstream CVE and the
+   vendor's advisory that its products are affected. Only Palo Alto Networks, Fortinet, and
+   Trend Micro among them are security vendors, so the measure would mostly compare industrial
+   and general IT vendors. Rolling bulletins would also need the revision history, which
+   `csaf-facts/1` drops. Revisit if Fortinet or Trend Micro grants permission, or if more
+   security vendors publish CSAF.
 
 **Deferred until a trigger occurs**
 
