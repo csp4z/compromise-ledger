@@ -1,6 +1,6 @@
 # ADR 0010: Remember the published STIX versions
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context

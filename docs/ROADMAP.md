@@ -394,7 +394,7 @@ until the corrections process has handled a real request, and none has arrived y
    **Built and verified 2026-12-10** (schema 0.15.0): the API serves the feed at `/taxii2/`
    ([how to subscribe](STIX.md#taxii-21-feed)). `ops.stix_versions` remembers what was published
    and when, so subscribers get only what changed, and a withdrawn record reaches them as
-   `revoked` ([ADR 0010](adr/0010-published-stix-versions.md), proposed). OpenCTI 7.261124.0, in a
+   `revoked` ([ADR 0010](adr/0010-published-stix-versions.md)). OpenCTI 7.261124.0, in a
    disposable VM on a development machine, subscribed through the project's Caddy and API
    images and read all 5,686 objects of that day's live export: 1,821 vulnerabilities, 741
    products, 380 organizations, and 96 incidents, matching the export. It refused only the
