@@ -77,27 +77,14 @@ export function profiledVendors(): Vendor[] {
 export const organizationEntries = () => [...organizationCiks()].sort().map((cik) => ({ cik }));
 export const vendorEntries = () => profiledVendors().map((v) => ({ slug: v.slug }));
 
-/** What the vendor's own CSAF advisories say about its KEV entries, or null if it publishes none. */
+/** The vendor's own CSAF advisories, and the earliest one covering each KEV entry, or null. */
 function advisorySummary(slug: string) {
 	const own = advisories().filter((a) => a.vendor_slug === slug);
 	if (!own.length) return null;
-	const kev = kevAdvisories().filter((k) => k.vendor_slug === slug);
-	const timed = kev
-		.map((k) => k.days_advisory_before_kev)
-		.filter((d): d is number => d !== null)
-		.sort((a, b) => a - b);
-	const median = timed.length
-		? (timed[Math.floor((timed.length - 1) / 2)]! + timed[Math.ceil((timed.length - 1) / 2)]!) / 2
-		: null;
+	const kev = kevAdvisories().filter((k) => k.vendor_slug === slug && k.advisory_url);
 	return {
 		count: own.length,
 		first: own.reduce((min, a) => (a.initial_release < min ? a.initial_release : min), own[0]!.initial_release),
-		kevCovered: timed.length,
-		kevTotal: kev.length,
-		before: timed.filter((d) => d > 0).length,
-		sameDay: timed.filter((d) => d === 0).length,
-		after: timed.filter((d) => d < 0).length,
-		medianDaysBefore: median,
 		byCve: Object.fromEntries(kev.map((k) => [k.cve_id, k]))
 	};
 }
