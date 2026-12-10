@@ -15,3 +15,4 @@ never rewritten: it is superseded by a new one that links back to it.
 | [0007](0007-dagster-trigger-after-declared-source-order.md) | Dagster runs the daily pipeline | Accepted |
 | [0008](0008-rule-based-name-grouping-before-probabilistic-linkage.md) | Group organization names by rule; probabilistic linkage waits for richer records | Accepted |
 | [0009](0009-keep-extracted-facts-for-copyrighted-documents.md) | Keep extracted facts, not the raw body, for copyrighted documents | Accepted |
+| [0010](0010-published-stix-versions.md) | Remember the published STIX versions | Proposed |

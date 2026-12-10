@@ -1,12 +1,10 @@
-"""Projects gold tables into one STIX 2.1 bundle (ADR 0004). The mapping is in ``docs/STIX.md``.
+"""Projects gold tables into STIX 2.1 objects (ADR 0004). The mapping is in ``docs/STIX.md``.
 
 It reads gold only: corrections are already applied there, and no gold table holds a
-breach-notice name (DATA_POLICY.md), so neither can be missed here. The same tables always give
-the same bundle, byte for byte.
+breach-notice name (DATA_POLICY.md), so neither can be missed here. The objects have no
+``modified`` yet: ``stix_versions`` sets it when a version is published.
 """
 
-import hashlib
-import json
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from datetime import UTC, date, datetime, time
@@ -32,9 +30,8 @@ INPUTS = (
     "incidents",
     "incident_filings",
     "entity_links",
-    "corrections_log",
 )
-"""The gold tables the bundle is made from."""
+"""The gold tables the objects are made from."""
 
 FILE_NAME = "stix-bundle.json"
 
@@ -43,9 +40,6 @@ SCHEMA_URL = "https://raw.githubusercontent.com/csp4z/compromise-ledger/main/sch
 
 # `created` of objects with no date of their own: when the dataset began (ADR 0004).
 DATASET_BEGAN = datetime(2026, 10, 24, tzinfo=UTC)
-# No object is `modified` before this. Move it forward when this mapping changes, or consumers
-# would see different content under a version they already have.
-MAPPING_MODIFIED = datetime(2026, 12, 10, tzinfo=UTC)
 
 # Defined by the STIX 2.1 specification; TLP 2.0 calls it TLP:CLEAR.
 TLP_WHITE: dict[str, Any] = {
@@ -66,7 +60,7 @@ _EXTENSION_IDS = {info.model: info.id for info in EXTENSIONS}
 Row = Mapping[str, Any]
 
 
-def _timestamp(value: datetime | date) -> str:
+def timestamp(value: datetime | date) -> str:
     """RFC 3339 in UTC with milliseconds, as STIX requires for ``created`` and ``modified``."""
     if not isinstance(value, datetime):
         value = datetime.combine(value, time(), UTC)
@@ -102,12 +96,8 @@ def _url_references(urls: Iterable[str]) -> list[dict[str, str]]:
 
 
 class _Builder:
-    def __init__(self, corrections: Iterable[Row]) -> None:
+    def __init__(self) -> None:
         self.objects: dict[str, dict[str, Any]] = {}
-        self._corrected: dict[str, datetime] = {}
-        for row in corrections:
-            target, decided = row["target_id"], row["decided_at"]
-            self._corrected[target] = max(decided, self._corrected.get(target, decided))
 
     def add(
         self,
@@ -115,29 +105,22 @@ class _Builder:
         *extensions: StixExtension,
         provenance: StixProvenanceExtension,
         created: datetime | date,
-        corrected_by: Iterable[str] = (),
         **properties: Any,
-    ) -> str:
-        """Add one domain or relationship object. ``corrected_by``: other records whose
-        corrections change this object, so that it gets a new version with them."""
-        start = _timestamp(created)
-        decided = [self._corrected.get(i) for i in (object_id, *corrected_by)]
-        latest = max(provenance.crawled_at, MAPPING_MODIFIED, *(d for d in decided if d))
+    ) -> None:
+        """Add one domain or relationship object."""
         self._put(
             {
                 "type": object_id.partition("--")[0],
                 "spec_version": "2.1",
                 "id": object_id,
                 "created_by_ref": PROJECT_ID,
-                "created": start,
-                "modified": max(start, _timestamp(latest)),
+                "created": timestamp(created),
                 **properties,
                 "confidence": provenance.confidence,
                 "object_marking_refs": MARKINGS,
                 "extensions": _extensions(provenance, *extensions),
             }
         )
-        return object_id
 
     def relate(
         self,
@@ -147,14 +130,12 @@ class _Builder:
         *,
         provenance: StixProvenanceExtension,
         created: datetime | date,
-        corrected_by: Iterable[str] = (),
         description: str | None = None,
     ) -> None:
         self.add(
             make_id("relationship", relationship_type, source, target),
             provenance=provenance,
             created=created,
-            corrected_by=corrected_by,
             relationship_type=relationship_type,
             source_ref=source,
             target_ref=target,
@@ -185,13 +166,12 @@ class _Builder:
 
 def _preamble() -> list[dict[str, Any]]:
     """The objects every bundle needs: who publishes it, its markings, and the extensions."""
-    began = _timestamp(DATASET_BEGAN)
+    began = timestamp(DATASET_BEGAN)
     project = {
         "type": "identity",
         "spec_version": "2.1",
         "id": PROJECT_ID,
         "created": began,
-        "modified": _timestamp(MAPPING_MODIFIED),
         "name": "Compromise Ledger",
         "description": "An open dataset of security incidents and security-vendor product flaws.",
         "identity_class": "organization",
@@ -218,7 +198,6 @@ def _preamble() -> list[dict[str, Any]]:
             "id": info.id,
             "created_by_ref": PROJECT_ID,
             "created": began,
-            "modified": _timestamp(info.modified),
             "name": info.name,
             "description": " ".join((info.model.__doc__ or "").split()),
             "schema": f"{SCHEMA_URL}/{info.key}.schema.json",
@@ -335,7 +314,6 @@ def _add_incidents(out: _Builder, incidents: Iterable[Row], filings: Iterable[Ro
                 external_references=[{"source_name": "sec-cik", "external_id": row["sec_cik"]}],
             )
         own = sorted(by_incident[incident], key=lambda f: (f["disclosed_on"], f["sec_accession"]))
-        filing_ids = [f["filing_id"] for f in own]
         third_party = row["via_third_party"]
         where = (
             " The filing says it happened at a third party, not in the company's own systems."
@@ -355,7 +333,6 @@ def _add_incidents(out: _Builder, incidents: Iterable[Row], filings: Iterable[Ro
             ),
             provenance=provenance,
             created=row["first_disclosed_on"],
-            corrected_by=[organization, *filing_ids],
             name=f"{row['organization_name']}: incident disclosed {row['first_disclosed_on']}",
             description=f"A cybersecurity incident {row['organization_name']} disclosed to the SEC "
             f"on Form 8-K.{where}",
@@ -376,7 +353,6 @@ def _add_incidents(out: _Builder, incidents: Iterable[Row], filings: Iterable[Ro
             organization,
             provenance=provenance,
             created=row["first_disclosed_on"],
-            corrected_by=filing_ids,
         )
 
 
@@ -396,15 +372,15 @@ def _add_same_organization(out: _Builder, links: Iterable[Row], incidents: Itera
         )
 
 
-def build_bundle(gold: Mapping[str, pa.Table]) -> dict[str, Any]:
-    """Return the STIX 2.1 bundle for gold tables keyed by name (see :data:`INPUTS`)."""
+def build_objects(gold: Mapping[str, pa.Table]) -> list[dict[str, Any]]:
+    """Return the STIX objects for gold tables keyed by name (see :data:`INPUTS`), each after
+    the objects it refers to."""
     rows = {name: gold[name].to_pylist() for name in INPUTS}
-    out = _Builder(rows["corrections_log"])
+    out = _Builder()
     _add_vulnerabilities(out, rows["vulnerabilities"], rows["kev_vendor_advisories"])
     _add_vendors(out, rows["vendors"])
     _add_products(out, rows["kev_vendor_products"])
     _add_incidents(out, rows["incidents"], rows["incident_filings"])
     _add_same_organization(out, rows["entity_links"], rows["incidents"])
-    objects = [*_preamble(), *(out.objects[i] for i in sorted(out.objects))]
-    digest = hashlib.sha256(json.dumps(objects, sort_keys=True).encode()).hexdigest()
-    return {"type": "bundle", "id": make_id("bundle", digest), "objects": objects}
+    ordered = sorted(out.objects.values(), key=lambda o: (o["type"] == "relationship", o["id"]))
+    return [*_preamble(), *ordered]

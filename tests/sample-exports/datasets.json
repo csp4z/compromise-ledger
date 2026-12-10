@@ -1,7 +1,7 @@
 {
   "dataset": "compromise-ledger",
   "generated_at": "2026-12-10T04:42:22.387175+00:00",
-  "schema_version": "0.14.0",
+  "schema_version": "0.15.0",
   "license": "CC-BY-4.0",
   "attribution": "Compromise Ledger (https://github.com/csp4z/compromise-ledger), CC BY 4.0. Preserve source attribution and status labels; upstream sources keep their own terms.",
   "sources": [
@@ -553,7 +553,16 @@
       "format": "stix",
       "rows": 447,
       "bytes": 587476,
-      "sha256": "61d88e40d0d5acc31f6ebeb25d9680116bedd73a0aa7c2116f8a2c943fdf71ca",
+      "sha256": "bec9a144c5156de8ba45f54d47f0fefbbb730d15dcbc5a75ebfa43774787466f",
+      "iceberg_snapshot_id": null
+    },
+    {
+      "path": "stix_versions.parquet",
+      "table": "stix.versions",
+      "format": "parquet",
+      "rows": 447,
+      "bytes": 64533,
+      "sha256": "9d0acfd5a68c40f6d85a5c686bc9ed62a400440170a78f72594b26f30bc2ecdf",
       "iceberg_snapshot_id": null
     }
   ]

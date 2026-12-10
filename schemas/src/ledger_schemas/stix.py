@@ -2,11 +2,11 @@
 
 Each model is the content of one extension in an exported object, and its JSON Schema is the one
 its ``extension-definition`` object points to. Change a model additively, and bump the
-extension's ``version`` and ``modified`` in :data:`EXTENSIONS` when you do.
+extension's ``version`` in :data:`EXTENSIONS` when you do.
 """
 
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -118,14 +118,11 @@ class ExtensionInfo:
     model: type[StixExtension]
     name: str
     version: str
-    modified: datetime
 
     @property
     def id(self) -> str:
         return make_id("extension-definition", self.key)
 
-
-_FIRST_RELEASE = datetime(2026, 12, 10, tzinfo=UTC)
 
 EXTENSIONS: tuple[ExtensionInfo, ...] = (
     ExtensionInfo(
@@ -133,27 +130,23 @@ EXTENSIONS: tuple[ExtensionInfo, ...] = (
         StixProvenanceExtension,
         "Compromise Ledger provenance",
         "1.0.0",
-        _FIRST_RELEASE,
     ),
     ExtensionInfo(
         "stix_vulnerability_extension",
         StixVulnerabilityExtension,
         "Compromise Ledger vulnerability",
         "1.0.0",
-        _FIRST_RELEASE,
     ),
     ExtensionInfo(
         "stix_identity_extension",
         StixIdentityExtension,
         "Compromise Ledger identity",
         "1.0.0",
-        _FIRST_RELEASE,
     ),
     ExtensionInfo(
         "stix_incident_extension",
         StixIncidentExtension,
         "Compromise Ledger incident",
         "1.0.0",
-        _FIRST_RELEASE,
     ),
 )

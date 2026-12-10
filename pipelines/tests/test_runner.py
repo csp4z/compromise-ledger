@@ -231,11 +231,14 @@ def test_export_end_to_end(make_runner: MakeRunner, settings: Settings) -> None:
     manifest = json.loads((settings.exports_dir / "datasets.json").read_text())
     assert [s["id"] for s in manifest["sources"]] == ["example", "vendor-seeds"]
     without_snapshot = {f["path"] for f in manifest["files"] if f["iceberg_snapshot_id"] is None}
-    assert without_snapshot == {"stix-bundle.json"}  # made from several tables
+    assert without_snapshot == {"stix-bundle.json", "stix_versions.parquet"}
     kinds = [r["kind"] for r in rows(runner.lake, "ops.crawl_runs")]
     assert kinds.count("build") == 1 and kinds.count("export") == 1
-    # A second export rebuilds gold in place.
+    # A second export rebuilds gold in place, and publishes no new STIX versions: nothing changed.
+    published = runner.lake.read("ops.stix_versions")
+    assert published.num_rows > 0
     assert runner.export().status == "succeeded"
+    assert runner.lake.read("ops.stix_versions").equals(published)
 
 
 def test_corrections_file_applies_and_gold_keeps_no_history(

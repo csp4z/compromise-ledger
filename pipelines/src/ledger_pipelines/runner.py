@@ -10,7 +10,15 @@ from datetime import UTC, datetime
 import httpx
 from ledger_crawl import CrawlContext, Crawler, ParseContext, Parser
 from ledger_crawl.registry import discover_crawlers, discover_parsers
-from ledger_schemas import Correction, CrawlRun, EntityLink, ProductMention, Provenance, RawDocument
+from ledger_schemas import (
+    Correction,
+    CrawlRun,
+    EntityLink,
+    ProductMention,
+    Provenance,
+    RawDocument,
+    StixVersion,
+)
 from ledger_schemas.base import DomainObject
 from ledger_schemas.ops import RunKind
 from ledger_schemas.types import NameKind
@@ -36,6 +44,8 @@ from ledger_pipelines.resolve import (
     load_seeds,
     resolve,
 )
+from ledger_pipelines.stix import build_objects
+from ledger_pipelines.stix_versions import publish
 from ledger_pipelines.third_party import FILE_NAME as THIRD_PARTY_FILE
 from ledger_pipelines.third_party import load_third_party
 
@@ -343,7 +353,11 @@ class Runner:
                     )
                 )
             manifest = export(
-                tables, self._sources(), self.settings.exports_dir, generated_at=started
+                tables,
+                self._sources(),
+                self.settings.exports_dir,
+                generated_at=started,
+                stix=self._publish_stix(tables, started),
             )
             problems = verify(self.settings.exports_dir)
             if problems:
@@ -360,6 +374,23 @@ class Runner:
             documents=len(manifest["files"]),
             records=sum(t.table.num_rows for t in tables),
         )
+
+    def _publish_stix(self, tables: list[ExportTable], at: datetime) -> list[StixVersion]:
+        """Give changed STIX objects a new version, and remember what is published (ADR 0010).
+
+        Saved before the files are written. If writing then fails, the next export publishes the
+        same versions: nobody has seen them, so their dates are still right.
+        """
+        previous = self.lake.read("ops.stix_versions").to_pylist()
+        log = self.lake.read("silver.corrections").to_pylist()
+        versions = publish(
+            build_objects({t.name: t.table for t in tables}),
+            [StixVersion.model_validate(row) for row in previous],
+            suppressed=[row["target_id"] for row in log if row["action"] == "suppress"],
+            at=at,
+        )
+        self.lake.replace_all("ops.stix_versions", versions)
+        return versions
 
     def correction_targets(self) -> list[tuple[Correction, list[str]]]:
         """Each correction in the file, with the silver tables that hold its target."""

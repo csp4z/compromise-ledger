@@ -13,9 +13,10 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.csv as pa_csv
 import pyarrow.parquet as pq
-from ledger_schemas import SCHEMA_VERSION
+from ledger_schemas import SCHEMA_VERSION, StixVersion
 
-from ledger_pipelines import stix
+from ledger_pipelines import stix_versions
+from ledger_pipelines.arrow import to_table
 
 DATASET_LICENSE = "CC-BY-4.0"
 ATTRIBUTION = (
@@ -23,8 +24,9 @@ ATTRIBUTION = (
     "Preserve source attribution and status labels; upstream sources keep their own terms."
 )
 FORMATS = ("parquet", "csv", "json")
-STIX_TABLE = "stix.bundle"
-"""The bundle's ``table`` in the manifest. It is made from several gold tables."""
+STIX_BUNDLE = "stix-bundle.json"
+STIX_VERSIONS = "stix_versions.parquet"
+"""What the API's TAXII feed reads."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,20 +67,28 @@ def _write_format(table: pa.Table, fmt: str, path: Path) -> None:
         _write(path, lambda p: p.write_text(text + "\n", encoding="utf-8"))
 
 
-def _write_bundle(tables: Sequence[ExportTable], out_dir: Path) -> dict[str, Any]:
-    bundle = stix.build_bundle({item.name: item.table for item in tables})
-    path = out_dir / stix.FILE_NAME
-    text = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
-    _write(path, lambda p: p.write_text(text + "\n", encoding="utf-8"))
-    return {
-        "path": path.name,
-        "table": STIX_TABLE,
-        "format": "stix",
-        "rows": len(bundle["objects"]),
-        "bytes": path.stat().st_size,
-        "sha256": sha256_file(path),
-        "iceberg_snapshot_id": None,
-    }
+def _write_stix(versions: Sequence[StixVersion], out_dir: Path) -> list[dict[str, Any]]:
+    bundle = out_dir / STIX_BUNDLE
+    text = stix_versions.bundle(versions)
+    _write(bundle, lambda p: p.write_text(text, encoding="utf-8"))
+    feed = out_dir / STIX_VERSIONS
+    _write_format(to_table(StixVersion, versions), "parquet", feed)
+    current = sum(not v.revoked for v in versions)
+    return [
+        {
+            "path": path.name,
+            "table": table,
+            "format": fmt,
+            "rows": rows,
+            "bytes": path.stat().st_size,
+            "sha256": sha256_file(path),
+            "iceberg_snapshot_id": None,
+        }
+        for path, table, fmt, rows in (
+            (bundle, "stix.bundle", "stix", current),
+            (feed, "stix.versions", "parquet", len(versions)),
+        )
+    ]
 
 
 def sha256_file(path: Path) -> str:
@@ -95,9 +105,10 @@ def export(
     out_dir: Path,
     *,
     generated_at: datetime,
+    stix: Sequence[StixVersion] = (),
 ) -> dict[str, Any]:
-    """Write every table in every format, the STIX bundle if its tables are all there, and the
-    manifest last. Return the manifest."""
+    """Write every table in every format, the STIX files if there are published ``stix``
+    versions, and the manifest last. Return the manifest."""
     out_dir.mkdir(parents=True, exist_ok=True)
     files: list[dict[str, Any]] = []
     for item in tables:
@@ -115,8 +126,8 @@ def export(
                     "iceberg_snapshot_id": item.snapshot_id,
                 }
             )
-    if {item.name for item in tables}.issuperset(stix.INPUTS):
-        files.append(_write_bundle(tables, out_dir))
+    if stix:
+        files += _write_stix(stix, out_dir)
     manifest: dict[str, Any] = {
         "dataset": "compromise-ledger",
         "generated_at": generated_at.isoformat(),

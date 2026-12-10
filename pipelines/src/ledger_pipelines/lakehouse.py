@@ -20,6 +20,7 @@ from ledger_schemas import (
     ProductMention,
     RawDocument,
     Relationship,
+    StixVersion,
     ThirdPartyIncident,
     UnresolvedVendorName,
     Vendor,
@@ -54,6 +55,7 @@ TABLES: dict[str, type[BaseModel]] = {
     "silver.corrections": Correction,
     "ops.crawl_runs": CrawlRun,
     "ops.unresolved_vendor_names": UnresolvedVendorName,
+    "ops.stix_versions": StixVersion,
 }
 
 # Keep only the last few metadata.json files; each one lists every snapshot (ADR 0006).

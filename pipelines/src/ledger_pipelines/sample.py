@@ -14,6 +14,8 @@ import duckdb
 import pyarrow.parquet as pq
 
 from ledger_pipelines.export import ExportTable, Source, export
+from ledger_pipelines.stix import build_objects
+from ledger_pipelines.stix_versions import publish
 
 VENDORS = ("palo-alto-networks", "fortinet", "sonicwall", "microsoft", "cisco")
 ENTRIES_PER_VENDOR = 8
@@ -23,8 +25,8 @@ def make_sample(source: Path, out: Path) -> None:
     manifest = json.loads((source / "datasets.json").read_text(encoding="utf-8"))
     con = duckdb.connect()
     con.execute("SET TimeZone = 'UTC'")
-    parquet = [f for f in manifest["files"] if f["format"] == "parquet"]
-    for name in {f["table"].removeprefix("gold.") for f in parquet}:
+    gold = {f["table"] for f in manifest["files"] if f["table"].startswith("gold.")}
+    for name in (table.removeprefix("gold.") for table in gold):
         con.register(name, pq.read_table(source / f"{name}.parquet"))
     placeholders = ", ".join("?" for _ in VENDORS)
     con.execute(
@@ -72,7 +74,10 @@ def make_sample(source: Path, out: Path) -> None:
         Source(s["id"], s["description"], s["license"], s.get("attribution"))
         for s in manifest["sources"]
     ]
-    export(tables, sources, out, generated_at=datetime.fromisoformat(manifest["generated_at"]))
+    generated_at = datetime.fromisoformat(manifest["generated_at"])
+    objects = build_objects({t.name: t.table for t in tables})
+    versions = publish(objects, [], suppressed=[], at=generated_at)
+    export(tables, sources, out, generated_at=generated_at, stix=versions)
 
 
 if __name__ == "__main__":
