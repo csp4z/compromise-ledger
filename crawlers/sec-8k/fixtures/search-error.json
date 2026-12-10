@@ -1,0 +1,1 @@
+{"errorType":"ConnectionError","errorMessage":"getaddrinfo EBUSY search.example.invalid","trace":["ConnectionError: getaddrinfo EBUSY search.example.invalid"]}
