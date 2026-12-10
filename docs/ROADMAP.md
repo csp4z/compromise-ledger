@@ -334,6 +334,11 @@ new view (step 1)? Should search engines index organization pages (step 5)?
   healthchecks.io alerts within 2 hours when the job fails or doesn't report. Both verified by
   the 2026-10-28 drill.)
 
+Gate 2 closed on 2026-12-10, at the maintainer's call, with every planned step built and the
+server running them. Three deliverables were never planned as steps and stay deferred until
+their triggers occur (see "Deferred until a trigger occurs" above): LLM-assisted extraction,
+status transitions, and the `standard` profile components. Phase 3 is the current phase.
+
 ## Phase 3 — Credibility
 
 **Goal:** threat-intel interoperability and hardened security engineering.
@@ -344,6 +349,37 @@ new view (step 1)? Should search engines index organization pages (step 5)?
 - TAXII 2.1 feed; STIX bundle exports.
 - Supply-chain pipeline: SBOMs, cosign-signed multi-arch images, SLSA provenance.
 - OpenBao for secrets; observability stack with a public status page.
+
+**Order (proposed 2026-12-10, awaiting the maintainer's review)**
+
+Gate work first, smallest first. The leak-site crawlers come last because they may not start
+until the corrections process has handled a real request, and none has arrived yet.
+
+1. **Published, signed images (M).** Images are built on the server today, so there is nothing
+   to sign. A release workflow builds the `linux/amd64` and `linux/arm64` images, pushes them to
+   the GitHub Container Registry, signs them with cosign (keyless, through GitHub's OIDC token),
+   and attaches a Syft SBOM and SLSA build provenance as attestations. The server pulls images by
+   digest instead of building them. The README shows how to verify an image. Meets the second
+   gate check.
+2. **STIX 2.1 bundle export (M).** Generated from silver and gold after corrections, as
+   ADR 0004 intends: vulnerabilities, vendor and organization identities, incidents, and the
+   relationships between them, with provenance carried as external references and confidence.
+   Breach notices stay out, as statistics only. Published with the other exports and listed in
+   the manifest.
+3. **TAXII 2.1 feed (M).** Read-only, serving the STIX bundle as one collection from the
+   existing API, so no new service is added. Verified by a one-off OpenCTI or MISP run on a
+   machine other than the server, recorded here. Meets the first gate check.
+4. **Public status page (S).** Crawler freshness from `ops.crawl_runs`, prerendered with the
+   site. The observability stack (Prometheus, Grafana, Loki) waits for a need the status page
+   and ntfy alerts can't meet.
+5. **Leak-site crawlers (L).** Only after a real correction request has been handled. Tor
+   runner in its own container and network, listing pages only, tests proving file links are
+   never followed, post URLs stored as hashes, everything `claimed`. Needs an ADR for the runner
+   and a source assessment by the advisor. Meets the third gate check.
+
+OpenBao is left out: the server has a handful of secrets, all in its `.env`, and SOPS covers
+anything that has to be shared. It is added when there are enough secrets to need a server
+(ARCHITECTURE.md, Secrets).
 
 **Phase gate**
 

@@ -417,22 +417,22 @@ only when a written checklist (a "gate") is met.
 ```mermaid
 timeline
     accTitle: Project phases
-    accDescr: Phase 1, the lean launch, was completed in November 2026; Phase 2, depth, is under way; Phases 3 and 4 follow.
+    accDescr: Phase 1, the lean launch, was completed in November 2026, and Phase 2, depth, in December 2026; Phase 3, credibility, is under way; Phase 4 follows.
 
     title Compromise Ledger roadmap
     section Done
         Phase 1 · Launch (Oct–Nov 2026) : Exploited flaws in security products
                                          : SEC incident timeline
                                          : Public site, data files, API
+        Phase 2 · Depth (Nov–Dec 2026) : More sources and risk signals
+                                       : Daily scheduling with Dagster
+                                       : Matching names across sources
+                                       : Vendor and company profile pages
     section Now
-        Phase 2 · Depth : More sources and risk signals
-                        : Daily scheduling with Dagster
-                        : Matching names across sources
-                        : Vendor and company profile pages
-    section Next
-        Phase 3 · Credibility : Feeds for threat-intelligence tools
-                              : Signed, verifiable software
+        Phase 3 · Credibility : Signed, verifiable software
+                              : Feeds for threat-intelligence tools
                               : Ransomware leak-site listings, metadata only
+    section Next
         Phase 4 · Scale : Runs on Kubernetes and the cloud
                         : Event streaming and search
                         : Weekly trend report
@@ -464,8 +464,8 @@ flowchart LR
 | Phase | Goal | Status | The gate to finish it |
 |---|---|---|---|
 | 1. Launch | Real data, a public dashboard, downloadable files | **Done** (closed 2026-11-12) | Site live; daily updates ran for two weeks without help; files match their checksums |
-| 2. Depth | Better data quality and richer exploration | **In progress**: all 3 gate checks met (2026-11-16) and every planned step built (2026-12-10); closing it is the maintainer's call | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
-| 3. Credibility | Work with professional security tools; harden the software supply chain | Planned | Feed read by OpenCTI or MISP; signed software verifiable from the README; leak-site collectors proven to fetch listings only |
+| 2. Depth | Better data quality and richer exploration | **Done** (closed 2026-12-10) | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
+| 3. Credibility | Work with professional security tools; harden the software supply chain | **In progress**: step order proposed, awaiting review | Feed read by OpenCTI or MISP; signed software verifiable from the README; leak-site collectors proven to fetch listings only |
 | 4. Scale | Run anywhere, including the cloud | Planned | A full cloud environment created and torn down with one command |
 
 The full plan, with each step's reasoning: [ROADMAP.md](ROADMAP.md). Decisions are recorded in
