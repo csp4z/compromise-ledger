@@ -7,6 +7,7 @@ import {
 	vendorSignals,
 	vendors
 } from '#lib/server/gold.ts';
+import { profiledVendors } from '#lib/server/profiles.ts';
 import type { VendorCveCount } from '#lib/types.ts';
 
 const RECENT = 12;
@@ -29,6 +30,7 @@ export const load = () => {
 	const signals = groupSignals();
 
 	return {
+		vendorPages: profiledVendors().map((v) => v.slug),
 		security,
 		others,
 		months: monthly(),

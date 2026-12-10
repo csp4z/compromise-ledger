@@ -89,6 +89,30 @@ export interface Incident {
 	third_party?: string | null;
 }
 
+export interface IncidentFiling {
+	incident_id: string;
+	filing_id: string;
+	sec_cik: string;
+	disclosed_on: string;
+	sec_form: string;
+	sec_item: string;
+	sec_accession: string;
+	source_url: string;
+}
+
+// Names other sources use for a company, and the curated vendor or SEC filer each resolves to
+// (gold.entity_links). Breach-notice names are never in the export.
+export interface EntityLink {
+	name_kind: 'cna' | 'sec' | 'third-party';
+	name: string;
+	linked: boolean;
+	target_type: 'vendor' | 'org' | null;
+	target_key: string | null;
+	target_name: string | null;
+	rule: string | null;
+	confidence: number;
+}
+
 export interface IncidentMonth {
 	month: string;
 	material: number;
