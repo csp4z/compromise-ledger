@@ -1,12 +1,9 @@
 # Compromise Ledger: a visual tour
 
 What this project does, how it works, and where it is going, in pictures and plain language. No
-engineering background is needed. Each section starts with the big picture and then adds detail,
-and the [Technology map](#technology-map) names the open-source tools behind each part and why
-they were chosen.
+engineering background is needed.
 
-*State as of 2026-11-15 (roadmap updated 2026-12-10). Numbers come from the live site, <https://cl.kuricove.com/>, which
-refreshes every day.*
+*Numbers are from <https://cl.kuricove.com/> on 2026-12-10. The site refreshes every day.*
 
 **Contents:**
 [The idea](#the-idea) ·
@@ -41,13 +38,13 @@ The project has three goals:
 
 ## What it does
 
-The whole system in one picture: public records go in, are checked and combined, and come out as
-a website, downloadable files, and an API that other programs can query.
+Public records go in, are checked and combined, and come out as a website, downloadable files, and
+feeds that other programs can read.
 
 ```mermaid
 flowchart LR
     accTitle: What Compromise Ledger does
-    accDescr: Public records from government and regulators are collected daily, checked and combined, and published as a website, data files, and an API.
+    accDescr: Public records from government and regulators are collected daily, checked and combined, and published as a website, data files, and feeds for other programs.
 
     subgraph IN["Public records"]
         direction TB
@@ -65,7 +62,7 @@ flowchart LR
         direction TB
         W["Website with<br/>charts and tables"]
         D["Downloadable<br/>data files"]
-        P["API for<br/>other programs"]
+        P["API and feeds for<br/>other programs"]
     end
 
     IN --> LEDGER --> OUT
@@ -107,7 +104,7 @@ flowchart TB
 
 | Source | Publisher | What it adds | Updated |
 |---|---|---|---|
-| Known Exploited Vulnerabilities | CISA (US cybersecurity agency) | The core list: about 1,800 flaws confirmed as used in real attacks | Weekdays |
+| Known Exploited Vulnerabilities | CISA (US cybersecurity agency) | The core list: about 1,800 flaws known to be used in real attacks | Weekdays |
 | National Vulnerability Database | NIST | Severity scores, flaw types, publication dates | Continuously |
 | NVD vendor counts | NIST | Each vendor's total number of known flaws, to compare fairly | Daily |
 | CVE records | The CVE Program, with CISA | Who assigned each flaw its ID, and CISA's assessment of how dangerous it is | Continuously |
@@ -116,9 +113,9 @@ flowchart TB
 | Data breach notices | Washington State Attorney General | Breaches affecting more than 500 residents: when they began, were found, and were reported | Daily |
 | Security advisories (CSAF) | Palo Alto Networks, so far | When the vendor first published an advisory for each flaw, and which flaws it covers | Daily |
 
-Every source is a public record or openly licensed, except vendor advisories: those are the
-vendor's copyright, so only their facts (advisory numbers, dates, flaw IDs, scores) and a link
-are kept, never their text. Each source's license or terms are recorded with the data.
+Vendor advisories are the vendor's copyright, so only their facts (advisory numbers, dates, flaw IDs,
+scores) and a link are kept, never their text. Each source's license or terms are recorded with the
+data.
 
 ## One flaw, followed end to end
 
@@ -158,16 +155,15 @@ the project measures across every vendor.
 
 ## What the data shows so far
 
-Headline findings, as of 2026-11-15. CISA's list holds 1,781 exploited flaws; 156 of them are in
-security vendors' own products.
+CISA's list holds 1,824 exploited flaws; 158 of them are in security vendors' own products.
 
 | Question | Security vendors' products | Everyone else's |
 |---|---|---|
-| Flaws known to be used by ransomware | **35%** | 19% |
-| Typical days from going public to being listed as exploited | **3** | 8 |
-| Listed as exploited within a week of going public | **61%** | 49% |
+| Flaws known to be used by ransomware | **35%** | 18% |
+| Typical days from going public to being listed as exploited | **2** | 8 |
+| Listed as exploited within a week of going public | **62%** | 49% |
 | Can be attacked automatically, with total control | **52%** | 31% |
-| Had no public risk prediction the day before listing | **31%** | 17% |
+| Had no public risk prediction the day before listing | **32%** | 18% |
 
 In short: when security products are attacked, the flaws tend to be **severe, fast, and easy to
 automate**, and often **already exploited before the world knows they exist**.
@@ -192,13 +188,6 @@ xychart-beta
 
 *Blue, falling: days from a breach starting to the organization noticing it. Orange, rising: days
 from noticing to notifying the Attorney General. State law asks for 30 days, with exceptions.*
-
-| Year | Notices | Days to notice | Days to report |
-|---|---|---|---|
-| 2016 | 49 | 120 | 34 |
-| 2020 | 204 | 160 | 36 |
-| 2023 | 252 | 11 | 67 |
-| 2025 | 209 | 7 | 134 |
 
 The caveats matter, and the site states them next to every chart: CISA's list reflects what CISA
 sees, groups of security vendors are small, and a late notice is not necessarily a violation.
@@ -234,18 +223,18 @@ alarm.
 
 ## Raw, cleaned, published
 
-Data moves through three stages, so that every published number can be traced back to the exact
-document it came from, and everything can be rebuilt from the original records.
+Data moves through three stages, so every published number can be traced to the document it came
+from, and everything can be rebuilt from the original records.
 
 ```mermaid
 flowchart LR
     accTitle: Three stages of data
-    accDescr: Raw documents are stored exactly as received; cleaned records are standardized with their source attached; published tables are built after corrections are applied.
+    accDescr: Raw documents are stored with when and where they were fetched; cleaned records are standardized with their source attached; published tables are built after corrections are applied.
 
     SRC["Public<br/>sources"] --> RAW
 
     subgraph RAW["Stage 1: Raw"]
-        R1["Every document<br/>exactly as received,<br/>with when and where"]
+        R1["Each source document,<br/>with when and where<br/>it was fetched"]
     end
 
     subgraph CLEAN["Stage 2: Cleaned"]
@@ -266,8 +255,7 @@ link, when it was collected, a confidence score from 0 to 100, and the source's 
 
 ## Trust and safety
 
-This dataset names real organizations, so it is built to be careful by design, not just by
-policy.
+This dataset names real organizations, so care is built into the design, not left to policy.
 
 ```mermaid
 flowchart TB
@@ -307,36 +295,8 @@ Details: [data policy](DATA_POLICY.md) and [corrections process](../CORRECTIONS.
 
 ## Technology map
 
-### What the parts do
-
-The same system as in [What it does](#what-it-does), now split into its working parts.
-
-```mermaid
-flowchart LR
-    accTitle: The working parts
-    accDescr: Collectors fetch sources into a versioned data store; a query engine builds the published files, which the API and website serve through a web server. A scheduler runs it, monitoring watches it, and backups protect the store.
-
-    SRC["Public<br/>sources"] --> COL["Collectors<br/><i>fetch politely</i>"]
-    COL --> STORE[("Data store<br/><i>versioned tables</i>")]
-    STORE --> ENG["Query engine<br/><i>combine and count</i>"]
-    ENG --> FILES["Published<br/>data files"]
-    FILES --> API["API"]
-    FILES --> SITE["Website"]
-    API --> WEB["Web server<br/><i>HTTPS</i>"]
-    SITE --> WEB
-    WEB --> V(["Visitors"])
-
-    ORCH["Scheduler<br/><i>runs it daily, in order</i>"] -.-> COL
-    ORCH -.-> ENG
-    MON["Monitoring<br/><i>alerts on failure</i>"] -.-> ORCH
-    BAK["Backups<br/><i>copied off the server</i>"] -.-> STORE
-```
-
-### The tools behind them
-
-Every tool is open source under a license approved by the Open Source Initiative. That is a
-hard rule: tools whose licenses restrict use, such as Terraform and Vault, are avoided in favor of
-open alternatives (OpenTofu and OpenBao).
+Every tool is open source under a license approved by the Open Source Initiative. That is a hard
+rule: tools whose licenses restrict use, such as Terraform and Vault, are avoided.
 
 ```mermaid
 flowchart LR
@@ -346,8 +306,8 @@ flowchart LR
     PY["<b>Python + httpx</b><br/><i>collect</i>"] --> ICE[("<b>Apache Iceberg</b><br/>Parquet files<br/><i>store</i>")]
     CAT["<b>PyIceberg + SQLite</b><br/><i>catalog</i>"] --- ICE
     ICE --> DUCK["<b>DuckDB</b><br/>SQL files<br/><i>combine</i>"]
-    DUCK --> FILES["<b>Parquet · CSV · JSON</b><br/><i>publish</i>"]
-    FILES --> FAST["<b>FastAPI</b><br/><i>API</i>"]
+    DUCK --> FILES["<b>Parquet · CSV · JSON · STIX</b><br/><i>publish</i>"]
+    FILES --> FAST["<b>FastAPI</b><br/><i>API and feed</i>"]
     FILES --> SVK["<b>SvelteKit</b><br/>Observable Plot<br/><i>website</i>"]
     FAST --> CAD["<b>Caddy</b><br/><i>HTTPS</i>"]
     SVK --> CAD
@@ -363,21 +323,21 @@ flowchart LR
 | Catalog | **PyIceberg** with **SQLite** | Remembers which files make up each table | The lightest option that works, a single file; a catalog server comes only when needed |
 | Combine | **DuckDB** and SQL files | Joins and counts the data to build the published tables | Fast analytics in a single library, no database server; each published table is one readable SQL file |
 | Data model | **STIX 2.1**-style records | Describes flaws, vendors, and incidents in a standard shape | The common language of threat-intelligence tools, so the data can feed them |
-| Serve data | **FastAPI** | The read-only API, with interactive documentation | Generates its own documentation from the code |
+| Serve data | **FastAPI** | The read-only API, with interactive documentation, and the feed threat-intelligence tools subscribe to | Generates its own documentation from the code |
 | Website | **SvelteKit** and **Observable Plot** | Builds the site as plain pages from the published files, with charts | Pages are prebuilt, so the site is fast and has almost nothing to attack |
 | Web server | **Caddy** | Serves the site and API over HTTPS | Gets and renews security certificates on its own |
 | Run | **Docker Compose** on **Debian** | Packages every part and runs them on one server | The same setup runs on a laptop and the server; nothing installed by hand |
 | Watch | **ntfy**, **healthchecks.io**, GitHub issues | Sends a phone alert when a source breaks, and notices if the daily run never happens | Simple, free, and independent of the server, so a dead server still raises an alarm |
-| Protect | **gitleaks**, **Trivy**, **Renovate**, **OpenSSF Scorecard** | Blocks leaked secrets, scans for known flaws, keeps dependencies current, and grades the project's practices | A project about security flaws should practice what it measures |
+| Protect | **gitleaks**, **Trivy**, **Renovate**, **OpenSSF Scorecard**, **cosign** | Blocks leaked secrets, scans for known flaws, keeps dependencies current, grades the project's practices, and signs each release so the server can check it | A project about security flaws should practice what it measures |
 
-**Lean first:** heavier tools (a message broker, a search engine, Kubernetes) are on the roadmap,
-but each is added only when a real need appears, and the reason is written down. Data volumes
-are small, about 300,000 flaws in total, so a laptop-sized engine is enough for now.
+**Lean first:** heavier tools (a message broker, a search engine, Kubernetes) are added only when a
+real need appears, and the reason is written down. The data is small, so a laptop-sized engine is
+enough.
 
 ## Where it runs
 
-Everything runs on one small rented server, each part in its own Docker container. It uses about 1.5 GB of its 8 GB of memory during a
-daily run.
+Everything runs on one small rented server, each part in its own container. A daily run uses about
+1.5 GB of memory.
 
 ```mermaid
 flowchart LR
@@ -404,8 +364,8 @@ flowchart LR
   reachable only through an encrypted connection from the maintainer's machine.
 - **Backups leave the server.** Another machine pulls the newest nightly backup each day, and a
   restore has been rehearsed.
-- **Everything can be rebuilt.** The original documents are kept, so every table, file, and page
-  can be regenerated from them.
+- **Everything can be rebuilt.** The source records are kept, so every table, file, and page can be
+  made again from them.
 
 Setup steps: [SELF_HOSTING.md](SELF_HOSTING.md).
 
@@ -431,6 +391,7 @@ timeline
     section Now
         Phase 3 · Credibility : Signed, verifiable software
                               : Feeds for threat-intelligence tools
+                              : Public status page
                               : Ransomware leak-site listings, metadata only
     section Next
         Phase 4 · Scale : Runs on Kubernetes and the cloud
@@ -438,38 +399,12 @@ timeline
                         : Weekly trend report
 ```
 
-### Phase 2 in detail
+Phase 3 has met two of its three checks: a professional security tool has read the feed, and anyone
+can verify the project's signed software. Still to come: proof that the leak-site collectors read
+listings only.
 
-```mermaid
-flowchart LR
-    accTitle: Phase 2 progress
-    accDescr: Every Phase 2 step is done: provenance, third-party incidents, CVE records, risk predictions, breach notices, Dagster, name matching, profile pages and vendor advisories.
-
-    P1["Source and date<br/>on every fact"]:::done --> P2["Mark breaches that<br/>happened at a supplier"]:::done
-    P2 --> P3["CVE records and<br/>CISA risk ratings"]:::done
-    P3 --> X1["Risk predictions<br/>EPSS"]:::done
-    P3 --> X2["State breach<br/>notices"]:::done
-    P3 --> X3["Daily scheduling<br/>with Dagster"]:::done
-    P3 --> P4["Match names across<br/>sources"]:::done
-    P4 --> P5["Vendor and company<br/>profile pages"]:::done
-    P5 --> P6["Vendor security<br/>advisories"]:::done
-
-    classDef done fill:#d1fae5,stroke:#047857,color:#064e3b
-    classDef next fill:#fef3c7,stroke:#b45309,color:#78350f
-    classDef later fill:#f1f5f9,stroke:#64748b,color:#334155
-```
-
-*Green: done. Amber: next. Grey: later.*
-
-| Phase | Goal | Status | The gate to finish it |
-|---|---|---|---|
-| 1. Launch | Real data, a public dashboard, downloadable files | **Done** (closed 2026-11-12) | Site live; daily updates ran for two weeks without help; files match their checksums |
-| 2. Depth | Better data quality and richer exploration | **Done** (closed 2026-12-10) | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
-| 3. Credibility | Work with professional security tools; harden the software supply chain | **In progress**: 2 of 3 gate checks met (2026-12-10) | Feed read by OpenCTI or MISP (met); signed software verifiable from the README (met); leak-site collectors proven to fetch listings only |
-| 4. Scale | Run anywhere, including the cloud | Planned | A full cloud environment created and torn down with one command |
-
-The full plan, with each step's reasoning: [ROADMAP.md](ROADMAP.md). Decisions are recorded in
-[architecture decision records](adr/).
+The full plan is in [ROADMAP.md](ROADMAP.md), and decisions are explained in the
+[decision records](adr/).
 
 ## Glossary
 
@@ -488,13 +423,3 @@ The full plan, with each step's reasoning: [ROADMAP.md](ROADMAP.md). Decisions a
 | **Bronze, silver, gold** | The three stages of data: raw, cleaned, published. |
 | **API** | A way for other programs to request the data directly. |
 | **Open source** | Software whose code anyone may read, use, and change. |
-
----
-
-### Keeping this page current
-
-The diagrams are written in [Mermaid](https://mermaid.js.org/), plain text that GitHub draws
-automatically, so they are edited like any other text and reviewed in the same change as the
-code. When a change affects what this page shows (a new source, a new component, a roadmap
-step), update the matching diagram and table in the same change, and refresh the numbers and
-the date at the top. To preview, use GitHub's preview or the [Mermaid live editor](https://mermaid.live/).
