@@ -157,7 +157,7 @@ Gate 1b closed on 2026-11-12, which completes Phase 1. Phase 2 is the current ph
 - A generic CSAF 2.0 advisory crawler, covering many vendors through their `provider-metadata.json`
   (moved from 1b).
 - Organization and vendor profile pages.
-- DuckDB-WASM in-browser SQL.
+- ~~DuckDB-WASM in-browser SQL.~~ Dropped 2026-12-10 (see below).
 - `standard` profile components (ClickHouse, NATS, Lakekeeper) and GraphQL, each added when its ADR 0002 need appears rather than by default.
 
 **Order (accepted 2026-11-13)**
@@ -267,10 +267,12 @@ week or two, L longer.
   evaluation set.
 - **Status transitions:** every current source is `confirmed`; they come with the first
   `reported` or `claimed` source. Corroboration scoring is built with step 3.
-- **DuckDB-WASM:** the data is about 1 MB and already downloadable; to be dropped or kept when
-  the profile pages are done.
 - **ClickHouse, NATS, Lakekeeper, GraphQL:** none of their ADR 0002 needs has appeared.
 
+**Decided 2026-12-10:** DuckDB-WASM is dropped. The published data is about 1 MB and every
+table is already downloadable as Parquet, CSV, and JSON, so in-browser SQL would add a large
+client bundle (and a looser content security policy for WebAssembly) for little a visitor can't
+do with the downloads and a local DuckDB. Revisit only if visitors ask for it.
 **Decided 2026-11-15** (for step 4): the gate's labelled set includes names of different kinds
 (CNA to vendor, SEC filer to vendor, third party to vendor or filer), with precision reported per
 kind; labels are drafted with their evidence and reviewed by the maintainer; existing gold views
