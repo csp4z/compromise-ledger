@@ -7,7 +7,12 @@ Compromise Ledger is a reference dataset about security incidents and vendor pro
 - **Incident metadata:** affected organization, sector, dates (occurred, disclosed, reported), attack type, claimed or attributed threat actor.
 - **Vendor and product metadata:** vendor, product, version ranges, advisory identifiers, CVEs, known exploitation status.
 - **Provenance:** source URL (or, for leak sites, a hash of the post URL), source type, crawl timestamp, parser version, upstream license, and confidence score for every fact.
-- **Third-party advisory text:** vendor advisories are copyrighted. We store structured metadata and a link to the original, not a republished copy of the text. When the facts are only available inside the advisory document (CSAF), the crawler reduces each document to an allowlist of facts before anything is stored, so the text is never kept, not even in raw storage or backups ([ADR 0009](adr/0009-keep-extracted-facts-for-copyrighted-documents.md)). A provider whose terms forbid automated access is not crawled.
+
+**Copyrighted text is never kept.** Vendor advisories are copyrighted, so only their facts and a link to
+the original are stored. Where the facts exist only inside the advisory, the crawler reduces each
+document to an allowlist of facts before storing anything, so the text isn't in raw storage or backups
+either ([ADR 0009](adr/0009-keep-extracted-facts-for-copyrighted-documents.md)). A provider whose terms
+forbid automated access is not crawled.
 
 ## What we never collect
 
@@ -16,7 +21,8 @@ Compromise Ledger is a reference dataset about security incidents and vendor pro
 - Credentials, secrets, or access details of any kind.
 - Content from leak sites beyond the listing metadata above.
 
-Crawlers are built so that downloading leaked files is not possible by design, not merely by policy: they parse listing pages only and do not follow file links.
+Downloading leaked files is impossible by design, not only by policy: crawlers parse listing pages only
+and do not follow file links.
 
 ## Claims vs. confirmed facts
 
@@ -39,53 +45,47 @@ Two further flags can apply at any status:
 
 ## Confidence scores
 
-Each fact carries a confidence score from 0 to 100. In Phase 1 it is set by source type, in
-each parser's code:
+Each fact carries a confidence score from 0 to 100, set by its source. Scores don't yet rise when a
+second source agrees.
 
 | Source | Confidence |
 | --- | --- |
 | NVD | 97 |
 | CVE List (CNA fields, CISA's SSVC) | 96 |
 | CISA KEV, NVD CVE counts, EPSS (the score FIRST published for a day) | 95 |
-| Washington Attorney General breach notices | 90 |
-| Entity links (a name matched to a vendor or SEC filer), by rule | 75–95; 0 for no match |
-| SEC 8-K, Item 1.05 | 90 |
+| Vendor advisories (CSAF), Washington breach notices, SEC 8-K Item 1.05 | 90 |
+| The project's own curation (vendor list, third-party incidents) | 90 |
+| A name matched to a vendor or SEC filer, by rule | 75–95; 0 for no match |
 | SEC 8-K, Item 8.01 (found by text matching) | 75 |
 
-Scoring that also counts independent corroborating sources comes in Phase 2, when a fact can
-have more than one source.
+## Breach notices filed with regulators
 
-## Breach notifications filed with regulators
+State attorneys general publish the breach notices that organizations must file with them. A notice is
+the organization's own statement to a regulator, so it supports **Confirmed**: its data was breached.
+It does not say that its own systems were attacked, since the data's owner files the notice even when a
+service provider was breached.
 
-State attorneys general publish the breach notifications that organizations must file with them.
-A notice is the organization's own statement to a regulator, so it supports **Confirmed**: it
-confirms that the notifier's data was breached, not that its own systems were attacked, since
-the data's owner files the notice even when a service provider was breached.
+- **Only statistics are published.** No published table, API response, or page names a notifying
+  organization, because a list of names would read as a list of organizations that were attacked. The
+  Washington dataset also states no license.
+- **What is kept:** the notifier's name, the dates it reported, the cause, the industry, and the number
+  of residents affected. Nothing about those residents.
+- **Individuals' practices:** a notifier can be one person's professional practice, so names with a marker
+  such as PLLC, DDS, or "Law Office of" are withheld when the notice is parsed. This is a first cut.
+- **Matching** notifier names to each other, to SEC filers, and to vendors happens inside the pipeline,
+  and only the counts are published. Hand-labelled name pairs stay out of the repository.
 
-- Only the notice's metadata is kept: the notifier's name, the dates it reported, the cause,
-  the industry, and the number of residents affected. Nothing about those residents.
-- A notifier can be one person's professional practice. Names with a professional-practice
-  marker (PLLC, P.S., DDS, "Law Office of") are withheld when the notice is parsed.
-- **Only statistics are published** (decided 2026-11-14). No published table, API response, or
-  page names a notifying organization. A notice confirms that the notifier's data was breached,
-  not where, so a list of names would read as a list of organizations that were attacked. The
-  Washington dataset also states no license, and the name rule above is a first cut.
-- Notifier names are matched to each other and to SEC filers and vendors inside the pipeline,
-  and only the counts are published. Hand-labelled name pairs used to measure that matching
-  are kept out of the repository.
-- Revisit no earlier than the organization profile pages (roadmap Phase 2, step 5), once entity
-  resolution can match notices to SEC filers, and only after asking the Attorney General's
-  office about reuse terms. Record the new decision here first.
+This may be reconsidered only after asking the Attorney General's office about reuse terms, and any new
+decision is recorded here first.
 
 ## Corrections and takedowns
 
-Anyone may request a correction or review of an entry:
+Anyone may request a correction or removal, publicly or in private. [CORRECTIONS.md](../CORRECTIONS.md)
+says how, with response targets. Outcomes are logged publicly without exposing the requester.
 
-1. Open an issue using the corrections template, or use the private contact in [CORRECTIONS.md](../CORRECTIONS.md) if a public issue would cause harm.
-2. Include the entry and the reason (inaccurate, outdated, misattributed).
-3. Requests are acknowledged within 5 business days and decided within 14 days; outcomes are logged publicly without exposing private details of the requester.
-
-Entries that are accurate and sourced from public records are generally retained, but may be updated, re-labeled, or annotated with the organization's response. A removal takes the record out of every published table, which keep no earlier versions, so it is not reachable through time travel. The full process is in [CORRECTIONS.md](../CORRECTIONS.md).
+Entries that are accurate and sourced from public records are generally kept, but may be updated,
+re-labelled, or annotated with the organization's response. A removed record leaves every published
+table, and those keep no earlier versions.
 
 ## Dark-web collection safeguards
 

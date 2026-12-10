@@ -1,12 +1,15 @@
 # STIX 2.1 bundle and TAXII feed
 
-The same STIX objects are published in two ways: one file, replaced daily, and a
-[TAXII 2.1 feed](#taxii-21-feed) that sends only what changed. Every export includes `stix-bundle.json`: the dataset as one [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html)
-bundle, for threat-intelligence tools. Download it from
-<https://cl.kuricove.com/files/stix-bundle.json>; `datasets.json` lists its checksum and object count.
+The dataset is also published as [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html)
+objects, for threat-intelligence tools, in two ways:
 
-It is a projection of the gold tables ([ADR 0004](adr/0004-stix-aligned-columnar-model.md)), built by
-`pipelines/src/ledger_pipelines/stix.py` after corrections are applied.
+- **A TAXII 2.1 feed** that sends only what changed ([below](#taxii-21-feed)).
+- **One file, replaced daily:** <https://cl.kuricove.com/files/stix-bundle.json>. `datasets.json` lists
+  its checksum and object count.
+
+Both are generated from the gold tables after corrections are applied
+([ADR 0004](adr/0004-stix-aligned-columnar-model.md)), by
+[`stix.py`](../pipelines/src/ledger_pipelines/stix.py).
 
 ## TAXII 2.1 feed
 
@@ -21,11 +24,11 @@ In **OpenCTI**, add a TAXII feed under Data → Ingestion with version 2.1, the 
 the collection ID, and no authentication. Any other TAXII 2.1 client works the same way.
 
 The server implements every read endpoint of TAXII 2.1 with its filters. It returns at most 1,000
-objects at a time and keeps the latest version of each object only. The data changes once a day, so
-polling more often than hourly gains nothing.
+objects at a time, and only the latest version of each. The data changes once a day, so polling more
+often than hourly gains nothing.
 
-**Tested** with OASIS's [`taxii2-client`](https://github.com/oasis-open/cti-taxii-client) and with
-OpenCTI 7.261124.0, which behave as follows:
+**Tested** with OASIS's [`taxii2-client`](https://github.com/oasis-open/cti-taxii-client) and OpenCTI
+7.261124.0. Two things to know about OpenCTI:
 
 - OpenCTI doesn't allow `duplicate-of` between organizations and logs an error for each. Everything
   else is imported.
@@ -49,9 +52,8 @@ OpenCTI 7.261124.0, which behave as follows:
 | `incident` **related-to** `identity` | The company disclosed an incident that happened at a third party. It was affected, but its own systems weren't the ones attacked |
 | `identity` **duplicate-of** `identity` | An SEC filer that is also a curated vendor, matched by name |
 
-**Not in it:** breach notices filed with state attorneys general. They are published as
-statistics only ([DATA_POLICY.md](DATA_POLICY.md)), and the bundle reads no table that names a
-notifier.
+**Not in it:** breach notices filed with state attorneys general, which are published as statistics
+only ([DATA_POLICY.md](DATA_POLICY.md#breach-notices-filed-with-regulators)).
 
 ## Extensions
 
@@ -65,8 +67,8 @@ What STIX has no field for is in property extensions, each described by an
 | Identity | `identity` | Vendor or SEC filer; slug, security-vendor flag, CIK, tickers |
 | Incident | `incident` | Status (claimed, reported, confirmed), dates, materiality, third party |
 
-Keep an incident's status and the source attribution when you reuse the data. The bundle's own license,
-CC BY 4.0, is a marking on every object, next to TLP:WHITE (TLP 2.0's CLEAR).
+Keep an incident's status and the source attribution when you reuse the data. Every object is marked
+CC BY 4.0 and TLP:WHITE (TLP 2.0's CLEAR).
 
 ## Versions and withdrawn records
 
@@ -86,9 +88,9 @@ CC BY 4.0, is a marking on every object, next to TLP:WHITE (TLP 2.0's CLEAR).
 
 ## Validation
 
-A test checks the bundle with the OASIS [`stix2-validator`](https://github.com/oasis-open/cti-stix-validator)
-and checks each extension against its schema. The bundle has no errors. The validator also
-reports three recommendations it doesn't follow, on purpose:
+A test checks the bundle with the OASIS [`stix2-validator`](https://github.com/oasis-open/cti-stix-validator),
+which finds no errors, and each extension against its schema. The validator also warns about three
+recommendations the bundle doesn't follow, on purpose:
 
 - IDs are UUIDv5, so that they are stable (ADR 0004). STIX recommends UUIDv4 for most objects.
 - External references carry no hash of the page they link to. The provenance extension has the ID

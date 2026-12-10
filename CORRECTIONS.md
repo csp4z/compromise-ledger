@@ -1,7 +1,6 @@
 # Corrections and takedown process
 
-This dataset names real organizations, so every record has to be accurate, sourced, and
-correctable. This document describes how to request a change and what happens next.
+This dataset names real organizations, so every record has to be accurate, sourced, and correctable.
 
 ## What you can request
 

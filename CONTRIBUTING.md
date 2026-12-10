@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest. The project is at an early stage, and its conventions are being set now.
+Thanks for your interest.
 
 ## Ground rules
 
