@@ -1,9 +1,11 @@
 // Joins for the vendor and organization profile pages, all at build time from the gold export.
 import {
+	advisories,
 	cveCounts,
 	entityLinks,
 	incidentFilings,
 	incidents,
+	kevAdvisories,
 	kevEntries,
 	vendorSignals,
 	vendors
@@ -75,6 +77,31 @@ export function profiledVendors(): Vendor[] {
 export const organizationEntries = () => [...organizationCiks()].sort().map((cik) => ({ cik }));
 export const vendorEntries = () => profiledVendors().map((v) => ({ slug: v.slug }));
 
+/** What the vendor's own CSAF advisories say about its KEV entries, or null if it publishes none. */
+function advisorySummary(slug: string) {
+	const own = advisories().filter((a) => a.vendor_slug === slug);
+	if (!own.length) return null;
+	const kev = kevAdvisories().filter((k) => k.vendor_slug === slug);
+	const timed = kev
+		.map((k) => k.days_advisory_before_kev)
+		.filter((d): d is number => d !== null)
+		.sort((a, b) => a - b);
+	const median = timed.length
+		? (timed[Math.floor((timed.length - 1) / 2)]! + timed[Math.ceil((timed.length - 1) / 2)]!) / 2
+		: null;
+	return {
+		count: own.length,
+		first: own.reduce((min, a) => (a.initial_release < min ? a.initial_release : min), own[0]!.initial_release),
+		kevCovered: timed.length,
+		kevTotal: kev.length,
+		before: timed.filter((d) => d > 0).length,
+		sameDay: timed.filter((d) => d === 0).length,
+		after: timed.filter((d) => d < 0).length,
+		medianDaysBefore: median,
+		byCve: Object.fromEntries(kev.map((k) => [k.cve_id, k]))
+	};
+}
+
 export function vendorProfile(slug: string) {
 	const vendor = vendors().find((v) => v.slug === slug);
 	if (!vendor) return null;
@@ -94,7 +121,8 @@ export function vendorProfile(slug: string) {
 			name: own.find((i) => i.sec_cik === cik)?.organization_name ?? cik,
 			incidents: own.filter((i) => i.sec_cik === cik).length
 		})),
-		namedIn: namedAsThirdParty('vendor', slug)
+		namedIn: namedAsThirdParty('vendor', slug),
+		advisories: advisorySummary(slug)
 	};
 }
 

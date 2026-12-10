@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type {
+	Advisory,
 	BreachNoticeGroup,
 	BreachNoticeYear,
 	EntityLink,
@@ -9,6 +10,7 @@ import type {
 	GroupSummary,
 	Incident,
 	IncidentFiling,
+	KevAdvisory,
 	KevEntry,
 	Manifest,
 	Month,
@@ -40,6 +42,8 @@ export const cveCounts = () => read<VendorCveCount[]>('vendor_cve_counts.json');
 export const incidents = () => read<Incident[]>('incidents.json');
 export const incidentFilings = () => read<IncidentFiling[]>('incident_filings.json');
 export const entityLinks = () => readIfPresent<EntityLink>('entity_links.json');
+export const advisories = () => readIfPresent<Advisory>('advisories.json');
+export const kevAdvisories = () => readIfPresent<KevAdvisory>('kev_vendor_advisories.json');
 export const groupSignals = () => readIfPresent<GroupSignals>('security_vendor_signals.json');
 export const vendorSignals = () => readIfPresent<VendorSignals>('vendor_signals.json');
 export const breachYears = () => readIfPresent<BreachNoticeYear>('breach_notice_yearly.json');

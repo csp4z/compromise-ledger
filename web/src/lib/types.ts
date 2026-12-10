@@ -113,6 +113,27 @@ export interface EntityLink {
 	confidence: number;
 }
 
+// A vendor's CSAF advisories (gold.advisories) and, per KEV entry of a vendor that publishes
+// them, the earliest covering advisory (gold.kev_vendor_advisories). Facts and links only.
+export interface Advisory {
+	vendor_slug: string;
+	tracking_id: string;
+	initial_release: string;
+	current_release: string;
+	cves: number;
+	document_url: string;
+}
+
+export interface KevAdvisory {
+	cve_id: string;
+	vendor_slug: string;
+	kev_date_added: string;
+	advisory_tracking_id: string | null;
+	advisory_released: string | null;
+	advisory_url: string | null;
+	days_advisory_before_kev: number | null;
+}
+
 export interface IncidentMonth {
 	month: string;
 	material: number;
