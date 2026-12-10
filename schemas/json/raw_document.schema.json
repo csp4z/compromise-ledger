@@ -32,6 +32,21 @@
       "title": "Id",
       "type": "string"
     },
+    "reduced_by": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+/\\d+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When set, the stored body is not what the server sent but the output of this projection (name/version), which keeps an allowlist of facts; the original body was never stored (ADR 0009). Null: the body as served.",
+      "title": "Reduced By"
+    },
     "size_bytes": {
       "minimum": 0,
       "title": "Size Bytes",
@@ -63,5 +78,5 @@
   ],
   "title": "RawDocument",
   "type": "object",
-  "x-ledger-schema-version": "0.12.0"
+  "x-ledger-schema-version": "0.13.0"
 }
