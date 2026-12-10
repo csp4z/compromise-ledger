@@ -72,14 +72,18 @@ issuer=https://token.actions.githubusercontent.com
 # The signature: built by this repository's release workflow, from main.
 cosign verify --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" "$image"
 
-# The SBOM (SPDX, made by Syft), signed by the same workflow. The verified attestation is
-# printed as JSON; the SBOM is its predicate.
+# The SBOM (SPDX, made by Syft), signed by the same workflow. The output is a signed envelope;
+# jq takes the SBOM out of it.
 cosign verify-attestation --type spdxjson --certificate-identity "$identity" \
-  --certificate-oidc-issuer "$issuer" "$image"
+  --certificate-oidc-issuer "$issuer" "$image" \
+  | jq '.payload | @base64d | fromjson | .predicate' > sbom.spdx.json
 
 # The SLSA build provenance: the commit and workflow run that built it (needs the GitHub CLI).
 gh attestation verify "oci://$image" --repo csp4z/compromise-ledger
 ```
+
+The signature and provenance cover both architectures. The SBOM lists the contents of the amd64
+image; the arm64 one is built from the same Dockerfile and lock files.
 
 A self-hosted server checks the signature itself: `make deploy` refuses an image whose signature
 doesn't name the release workflow ([self-hosting](docs/SELF_HOSTING.md)).
