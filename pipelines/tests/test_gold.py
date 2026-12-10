@@ -12,6 +12,7 @@ from ledger_pipelines.export import ExportTable, Source, export, verify
 from ledger_pipelines.gold import build_gold, gold_files
 from ledger_pipelines.lakehouse import TABLES
 from ledger_schemas import (
+    Advisory,
     BreachNotice,
     Correction,
     CveCount,
@@ -114,6 +115,19 @@ def silver() -> dict[str, Sequence[BaseModel]]:
         "silver.third_party_incidents": [],
         "silver.epss_scores": [],
         "silver.breach_notices": [],
+        "silver.advisories": [
+            advisory(
+                fortinet, "FG-IR-24-015", ["CVE-2024-21762"], datetime(2024, 2, 8, tzinfo=UTC)
+            ),
+            # A later bulletin covering the same CVE, and one that is only not affected.
+            advisory(
+                fortinet,
+                "FG-IR-24-099",
+                ["CVE-2024-21762", "CVE-2024-9999"],
+                datetime(2024, 3, 1, tzinfo=UTC),
+                not_affected=["CVE-2024-0002"],
+            ),
+        ],
         "silver.entity_links": [
             EntityLink(
                 name_kind="cna",
@@ -134,6 +148,36 @@ def silver() -> dict[str, Sequence[BaseModel]]:
             cve_count("microsoft", "kev", 300),
         ],
     }
+
+
+def advisory(
+    vendor: Vendor,
+    tracking_id: str,
+    cves: list[str],
+    released: datetime,
+    *,
+    not_affected: Sequence[str] = (),
+) -> Advisory:
+    return Advisory(
+        vendor_id=vendor.id,
+        vendor_slug=vendor.slug,
+        tracking_id=tracking_id,
+        title=f"Advisory {tracking_id}",
+        status="final",
+        version="1",
+        initial_release=released,
+        current_release=released,
+        tlp="CLEAR",
+        document_url=f"https://security.example.com/csaf/{tracking_id.lower()}.json",
+        cve_ids=cves,
+        not_affected_cve_ids=list(not_affected),
+        cvss_base_score=9.8,
+        cvss_version="3.1",
+        cvss_severity="CRITICAL",
+        provenance=prov("csaf", 90).model_copy(
+            update={"source_url": f"https://security.example.com/csaf/{tracking_id.lower()}.json"}
+        ),
+    )
 
 
 def cve_count(cpe_vendor: str, scope: str, count: int) -> CveCount:
@@ -682,3 +726,56 @@ def test_breach_notifier_summary_counts_without_names() -> None:
     assert "breach-notice" not in {r["name_kind"] for r in gold["entity_links"].to_pylist()}
     kinds = {r["name_kind"]: r for r in gold["entity_resolution_summary"].to_pylist()}
     assert (kinds["breach-notice"]["names"], kinds["breach-notice"]["resolved"]) == (4, 2)
+
+
+def test_advisories_publish_facts_and_a_link() -> None:
+    rows = {r["tracking_id"]: r for r in build_gold(inputs())["advisories"].to_pylist()}
+    later = rows["FG-IR-24-099"]
+    assert (later["vendor_slug"], later["cves"], later["cve_ids"]) == (
+        "fortinet",
+        2,
+        "CVE-2024-21762;CVE-2024-9999",
+    )
+    assert later["not_affected_cve_ids"] == "CVE-2024-0002"
+    assert later["document_url"] == "https://security.example.com/csaf/fg-ir-24-099.json"
+    assert later["is_security_vendor"] is True
+
+
+def test_kev_entries_get_the_earliest_covering_advisory() -> None:
+    rows = build_gold(inputs())["kev_vendor_advisories"].to_pylist()
+    # Only vendors that publish CSAF: Fortinet here, not Microsoft.
+    assert {r["vendor_slug"] for r in rows} == {"fortinet"}
+    (forti,) = rows
+    assert (forti["cve_id"], forti["advisory_tracking_id"]) == ("CVE-2024-21762", "FG-IR-24-015")
+    assert forti["days_advisory_before_kev"] == 1  # advisory 2024-02-08, KEV 2024-02-09
+    assert forti["licenses"] == "CC0-1.0;CC0-1.0"
+
+
+def test_a_kev_entry_no_advisory_covers_has_none() -> None:
+    records = silver()
+    fortinet = Vendor(
+        slug="fortinet",
+        name="Fortinet",
+        is_security_vendor=True,
+        provenance=prov("vendor-resolution", 90),
+    )
+    records["silver.advisories"] = [
+        advisory(fortinet, "FG-IR-24-100", ["CVE-2024-7777"], datetime(2024, 1, 1, tzinfo=UTC))
+    ]
+    extra = tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    (row,) = build_gold(apply_corrections(tables(records), []) | extra)[
+        "kev_vendor_advisories"
+    ].to_pylist()
+    assert (row["advisory_tracking_id"], row["days_advisory_before_kev"]) == (None, None)
+    assert row["source_urls"] == "https://www.cisa.gov/feed.json"
+
+
+def test_suppressing_an_advisory_or_its_vendor_removes_it() -> None:
+    first = make_id("x-ledger-advisory", "fortinet", "FG-IR-24-015")
+    gold = build_gold(inputs([correction("suppress", first)]))
+    assert [r["tracking_id"] for r in gold["advisories"].to_pylist()] == ["FG-IR-24-099"]
+    (row,) = gold["kev_vendor_advisories"].to_pylist()
+    assert row["advisory_tracking_id"] == "FG-IR-24-099"
+    gold = build_gold(inputs([correction("suppress", make_id("identity", "fortinet"))]))
+    assert gold["advisories"].num_rows == 0
+    assert gold["kev_vendor_advisories"].num_rows == 0
