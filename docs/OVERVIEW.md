@@ -77,13 +77,13 @@ Two promises shape everything else: **every fact links back to where it came fro
 
 ## Where the data comes from
 
-Seven public sources, all collected automatically every day. They fall into two groups: facts
+Eight public sources, all collected automatically every day. They fall into two groups: facts
 about **flaws in products**, and reports about **organizations that were attacked**.
 
 ```mermaid
 flowchart TB
-    accTitle: The seven data sources
-    accDescr: Five sources describe vulnerabilities, centered on the CISA list of exploited flaws; two describe organizations that reported incidents.
+    accTitle: The eight data sources
+    accDescr: Six sources describe vulnerabilities, centered on the CISA list of exploited flaws, plus vendors' own advisories; two describe organizations that reported incidents.
 
     subgraph FLAWS["Flaws in products"]
         KEV["<b>CISA exploited-flaws list</b><br/>Which flaws attackers are<br/>actually using"]
@@ -91,6 +91,7 @@ flowchart TB
         CVE["<b>CVE records</b><br/>Who reported the flaw, and<br/>CISA's own risk assessment"]
         EPSS["<b>EPSS</b><br/>A model's prediction of<br/>which flaws will be attacked"]
         CNT["<b>NVD counts</b><br/>How many flaws each<br/>vendor has in total"]
+        ADV["<b>Vendor advisories</b><br/>When the vendor itself<br/>announced each flaw"]
     end
 
     subgraph ORGS["Organizations attacked"]
@@ -113,8 +114,11 @@ flowchart TB
 | Exploit Prediction Scoring System (EPSS) | FIRST | The predicted chance of attack, the day before CISA confirmed one | Daily |
 | Form 8-K filings | US Securities and Exchange Commission | Cybersecurity incidents that listed companies disclose | Daily |
 | Data breach notices | Washington State Attorney General | Breaches affecting more than 500 residents: when they began, were found, and were reported | Daily |
+| Security advisories (CSAF) | Palo Alto Networks, so far | When the vendor first published an advisory for each flaw, and which flaws it covers | Daily |
 
-Every source is a public record or openly licensed, and each license is recorded with the data.
+Every source is a public record or openly licensed, except vendor advisories: those are the
+vendor's copyright, so only their facts (advisory numbers, dates, flaw IDs, scores) and a link
+are kept, never their text. Each source's license or terms are recorded with the data.
 
 ## One flaw, followed end to end
 
@@ -439,7 +443,7 @@ timeline
 ```mermaid
 flowchart LR
     accTitle: Phase 2 progress
-    accDescr: Completed steps are provenance, third-party incidents, CVE records, risk predictions, breach notices, Dagster and name matching; profile pages are next, then vendor advisories.
+    accDescr: Every Phase 2 step is done: provenance, third-party incidents, CVE records, risk predictions, breach notices, Dagster, name matching, profile pages and vendor advisories.
 
     P1["Source and date<br/>on every fact"]:::done --> P2["Mark breaches that<br/>happened at a supplier"]:::done
     P2 --> P3["CVE records and<br/>CISA risk ratings"]:::done
@@ -447,8 +451,8 @@ flowchart LR
     P3 --> X2["State breach<br/>notices"]:::done
     P3 --> X3["Daily scheduling<br/>with Dagster"]:::done
     P3 --> P4["Match names across<br/>sources"]:::done
-    P4 --> P5["Vendor and company<br/>profile pages"]:::next
-    P5 --> P6["Vendor security<br/>advisories"]:::later
+    P4 --> P5["Vendor and company<br/>profile pages"]:::done
+    P5 --> P6["Vendor security<br/>advisories"]:::done
 
     classDef done fill:#d1fae5,stroke:#047857,color:#064e3b
     classDef next fill:#fef3c7,stroke:#b45309,color:#78350f
@@ -460,7 +464,7 @@ flowchart LR
 | Phase | Goal | Status | The gate to finish it |
 |---|---|---|---|
 | 1. Launch | Real data, a public dashboard, downloadable files | **Done** (closed 2026-11-12) | Site live; daily updates ran for two weeks without help; files match their checksums |
-| 2. Depth | Better data quality and richer exploration | **In progress**: all 3 gate checks met (2026-11-16); profile pages and vendor advisories still to do | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
+| 2. Depth | Better data quality and richer exploration | **In progress**: all 3 gate checks met (2026-11-16) and every planned step built (2026-12-10); closing it is the maintainer's call | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
 | 3. Credibility | Work with professional security tools; harden the software supply chain | Planned | Feed read by OpenCTI or MISP; signed software verifiable from the README; leak-site collectors proven to fetch listings only |
 | 4. Scale | Run anywhere, including the cloud | Planned | A full cloud environment created and torn down with one command |
 

@@ -155,7 +155,7 @@ Gate 1b closed on 2026-11-12, which completes Phase 1. Phase 2 is the current ph
   ([ADR 0007](adr/0007-dagster-trigger-after-declared-source-order.md)).
 - Additional CVE sources: CVE List V5 and CISA Vulnrichment, to fill gaps in NVD enrichment.
 - A generic CSAF 2.0 advisory crawler, covering many vendors through their `provider-metadata.json`
-  (moved from 1b).
+  (moved from 1b). **Built 2026-12-10** (step 6); one security vendor publishes CSAF and allows it.
 - Organization and vendor profile pages.
 - ~~DuckDB-WASM in-browser SQL.~~ Dropped 2026-12-10 (see below).
 - `standard` profile components (ClickHouse, NATS, Lakekeeper) and GraphQL, each added when its ADR 0002 need appears rather than by default.
@@ -249,6 +249,18 @@ week or two, L longer.
    list link to the profiles.
 6. **CSAF 2.0 crawler (L).** Start with a handful of security vendors, checking each provider's
    terms; metadata and links only, never advisory text.
+   **Built 2026-12-10** (`csaf`, schema 0.13.0, [ADR 0009](adr/0009-keep-extracted-facts-for-copyrighted-documents.md)).
+   Of the 21 curated security vendors, only Palo Alto Networks (about 570 documents) and Trend
+   Micro (9) publish CSAF, and Trend Micro's website terms forbid automated access, so one
+   provider is crawled. Both publish a bare directory listing rather than ROLIE feeds, so release
+   dates and CVEs exist only inside the documents, which also carry the vendor's text. Decided
+   with the maintainer: fetch each document and keep only its facts. The SDK gained
+   `ctx.get(url, keep=Reduction)`, which stores a reduced body instead of the served one and
+   records it in `RawDocument.reduced_by`; the text is never written, not even to bronze or
+   backups. `gold.advisories` lists each advisory's ID, dates, CVEs, highest CVSS score, and link;
+   `gold.kev_vendor_advisories` matches each of the vendor's KEV entries to its earliest covering
+   advisory and counts the days before CISA's listing, shown on the vendor's profile page.
+   Palo Alto's documents are VEX, so CVEs its products are not affected by are kept apart.
 
 **Deferred until a trigger occurs**
 
