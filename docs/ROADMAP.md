@@ -225,8 +225,10 @@ week or two, L longer.
    labelled names, 123 of them with no match): precision 1.000 (73 of 73), recall 0.890 against
    0.671 for the alias table alone. A check on CISA's 295 vendor names, which the rules were not
    tuned on, found one false merge (`D-Link and TRENDnet`); the prefix rule now skips names that
-   join two parties. The 9 names still missed (Chrome, NetScaler, `BT`, `3DS`, `HITVAN`,
-   `brocade`, `facebook`, `Meta`, `SN`) need curated aliases. F5, Microsoft, and HPE now link as
+   join two parties. Of the 9 names still missed, 7 got curated aliases on 2026-12-10 (Chrome,
+   NetScaler, `3DS`, `HITVAN`, `brocade`, `facebook`, `hpe`): with the current seeds, recall on
+   the frozen names is 0.976 at precision 1.000. `BT` and `SN` stay unresolved, since an alias
+   matches every source and `BT` is as likely to be British Telecom. F5, Microsoft, and HPE now link as
    both vendors and SEC filers, and Evertec, named in Popular's filing, links to its own filings.
    **Breach-notice names, deployed 2026-11-16** ([ADR 0008](adr/0008-rule-based-name-grouping-before-probabilistic-linkage.md),
    schema 0.12.0): the 1,612 notifier names are grouped by core name and linked to vendors and

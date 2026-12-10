@@ -1,10 +1,17 @@
 alias,vendor_slug,note
+3DS,dassault-systemes,CNA short name; the company's own brand
 Android,google,Google's operating system
+brocade,broadcom,CNA short name; Brocade is a Broadcom company
 ChakraCore,microsoft,Microsoft's JavaScript engine
+Chrome,google,CNA short name; Google's browser team
 DotNetNuke (DNN),dnn,KEV spelling
+facebook,meta-platforms,CNA short name; Meta's former name
 Hewlett Packard (HP),hp,KEV spelling
 Hewlett Packard Enterprise (HPE),hpe,KEV spelling
+HITVAN,hitachi-vantara,CNA short name
+HPE,hpe,CNA short name; Hewlett Packard Enterprise
 Meta,meta-platforms,Same company
+NetScaler,citrix,CNA short name; Citrix's NetScaler product line
 PHP Group,php,Same project
 QNAP Systems,qnap,Same company
 Soliton Systems K.K,soliton-systems,KEV spelling
