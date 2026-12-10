@@ -72,6 +72,17 @@ after a failure, and later crawls fetch only what is new. Two rules keep such a 
   itself is down. `nvd-cve-counts` does this per vendor.
 - **Slow sources** can wait longer for a response with `timeout_seconds` (default 30).
 
+## Documents whose text may not be kept
+
+Some documents mix facts with copyrighted text: a vendor advisory's IDs, dates, and CVEs are
+facts, its prose is not (DATA_POLICY.md). For these, pass a `Reduction` to `ctx.get(url,
+keep=...)`: a named, versioned (`name/version`), deterministic function from the served body to
+an allowlist of its fields. Only its output is stored, its SHA-256 is the raw document ID, and
+the bronze row records it in `reduced_by`, so the text is never written anywhere
+([ADR 0009](../docs/adr/0009-keep-extracted-facts-for-copyrighted-documents.md)). The parser
+reads the reduced document. A body the reduction can't handle raises `ReductionError`, which a
+crawler may pass to `ctx.skip`. Bump the version whenever the reduction keeps different fields.
+
 ## What the SDK enforces
 
 All network access goes through `CrawlContext`, so these hold for every crawler:
@@ -83,7 +94,8 @@ All network access goes through `CrawlContext`, so these hold for every crawler:
 | robots.txt | Checked once per host. Per RFC 9309, a 4xx means no restrictions, and a 5xx or unreachable file means disallow everything. |
 | Host allowlist | HTTPS only, to `allowed_hosts`, redirects included. A link off the allowlist can't be followed. |
 | No file downloads | Only the declared `content_types` are accepted, and bodies over `max_bytes` are aborted mid-stream. |
-| IDs | The raw document ID is the SHA-256 of the body, computed by the SDK. |
+| IDs | The raw document ID is the SHA-256 of the body (of the reduced body, with `keep`), computed by the SDK. |
+| Copyrighted text | With `keep=Reduction(...)`, only the reduction's output is stored, and the bronze row names it. |
 | Retries | Off unless `retries` is set. Then dropped or timed-out responses, 429, and 5xx are retried with backoff (10 s, 20 s, 40 s...). Policy failures (host, robots.txt, content type, size) never are. Failed connections are always retried twice. |
 | Tor isolation | `discover_crawlers()` returns clearnet crawlers only; Tor crawlers load only when the isolated Tor runner asks for them. |
 

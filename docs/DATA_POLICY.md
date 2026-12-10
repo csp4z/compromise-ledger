@@ -7,7 +7,7 @@ Compromise Ledger is a reference dataset about security incidents and vendor pro
 - **Incident metadata:** affected organization, sector, dates (occurred, disclosed, reported), attack type, claimed or attributed threat actor.
 - **Vendor and product metadata:** vendor, product, version ranges, advisory identifiers, CVEs, known exploitation status.
 - **Provenance:** source URL (or, for leak sites, a hash of the post URL), source type, crawl timestamp, parser version, upstream license, and confidence score for every fact.
-- **Third-party advisory text:** vendor advisories are copyrighted. We store structured metadata and a link to the original, not a republished copy of the text.
+- **Third-party advisory text:** vendor advisories are copyrighted. We store structured metadata and a link to the original, not a republished copy of the text. When the facts are only available inside the advisory document (CSAF), the crawler reduces each document to an allowlist of facts before anything is stored, so the text is never kept, not even in raw storage or backups ([ADR 0009](adr/0009-keep-extracted-facts-for-copyrighted-documents.md)). A provider whose terms forbid automated access is not crawled.
 
 ## What we never collect
 

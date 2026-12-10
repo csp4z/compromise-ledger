@@ -20,6 +20,7 @@ from ledger_crawl.errors import (
 from ledger_crawl.inputs import CrawlInputs, InputName, KevCve, UndeclaredInputError
 from ledger_crawl.meta import CrawlerMeta, UserAgentStyle
 from ledger_crawl.ratelimit import RateLimiter
+from ledger_crawl.reduce import Reduction, ReductionError
 from ledger_crawl.robots import RobotsPolicy
 
 UA_PRODUCT = "compromise-ledger"
@@ -113,7 +114,8 @@ class CrawlContext:
 
         For sources fetched one item at a time, so one slow or failing item doesn't throw away
         the rest. The run is recorded as partial and the health check reports the items. Only
-        for transient failures (:data:`TRANSIENT_ERRORS`); policy failures must still raise.
+        for transient failures (:data:`TRANSIENT_ERRORS`) and documents that can't be reduced
+        (:class:`ReductionError`); other policy failures must still raise.
         """
         self.skipped.append(f"{item} ({type(error).__name__}: {error})")
 
@@ -152,7 +154,14 @@ class CrawlContext:
         *,
         params: Mapping[str, str | int] | None = None,
         headers: Mapping[str, str] | None = None,
+        keep: Reduction | None = None,
     ) -> FetchedDocument:
+        """Fetch ``url`` under the crawler's policy.
+
+        With ``keep``, only the reduction's output is returned for storage, and the bronze row
+        names it (ADR 0009): the served body never leaves this method. A body the reduction
+        can't handle raises :class:`ReductionError`.
+        """
         request_url = str(httpx.URL(url, params=params))
         self._check_host_of(request_url)
         if not self._robots.allowed(request_url):
@@ -170,6 +179,15 @@ class CrawlContext:
                     raise
                 self._sleep(RETRY_BACKOFF_SECONDS * 2**attempt)
                 attempt += 1
+        reduced_by = None
+        if keep is not None:
+            try:
+                body = keep.apply(body)
+            except ReductionError:
+                raise
+            except Exception as exc:
+                raise ReductionError(f"{keep.id} could not reduce {final_url}: {exc}") from exc
+            content_type, reduced_by = keep.content_type, keep.id
         raw = RawDocument(
             id=hashlib.sha256(body).hexdigest(),
             source_id=self.meta.id,
@@ -179,6 +197,7 @@ class CrawlContext:
             http_status=status,
             content_type=content_type,
             size_bytes=len(body),
+            reduced_by=reduced_by,
         )
         return FetchedDocument(raw=raw, body=body)
 
