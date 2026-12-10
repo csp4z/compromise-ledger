@@ -7,6 +7,7 @@ from datetime import datetime
 
 import pyarrow as pa
 from ledger_schemas import (
+    Advisory,
     BreachNotice,
     Correction,
     CrawlRun,
@@ -49,6 +50,7 @@ TABLES: dict[str, type[BaseModel]] = {
     "silver.epss_scores": EpssScore,
     "silver.breach_notices": BreachNotice,
     "silver.entity_links": EntityLink,
+    "silver.advisories": Advisory,
     "silver.corrections": Correction,
     "ops.crawl_runs": CrawlRun,
     "ops.unresolved_vendor_names": UnresolvedVendorName,
