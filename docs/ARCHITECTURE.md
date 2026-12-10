@@ -257,7 +257,8 @@ The lakehouse is the single source of truth. Every store to its right is a **pro
 
 - **Does:** builds, tests, scans for vulnerabilities and leaked secrets, generates SBOMs, signs multi-architecture (amd64 + arm64) images, attests to provenance, and keeps dependencies current.
 - **Serves:** the project practices what it catalogs. A database of vendor security failures built with exemplary supply-chain security makes the point on its own.
-- **Phase:** 1 (CI, actions pinned by commit SHA, least-privilege tokens, gitleaks, Trivy, Renovate with a 14-day minimum release age, OpenSSF Scorecard), 3 (SBOMs, signing, SLSA) · **Profile:** CI
+- **How:** every push to `main` runs the Release images workflow (`.github/workflows/release.yml`). It builds `api`, `job`, and `caddy` for amd64 and arm64, pushes them to the GitHub Container Registry tagged with the commit, signs each with cosign (keyless, through the workflow's OIDC identity, recorded in Sigstore's public transparency log), attaches a cosign-signed SPDX SBOM made by Syft, and adds SLSA build provenance through GitHub's attestation service. The server runs `make deploy`, which pulls the images for its checked-out commit and refuses any whose signature doesn't name that workflow. Verification by hand: README.md.
+- **Phase:** 1 (CI, actions pinned by commit SHA, least-privilege tokens, gitleaks, Trivy, Renovate with a 14-day minimum release age, OpenSSF Scorecard), 3 (SBOMs, signing, SLSA; built 2026-12-10) · **Profile:** CI
 
 ## How it fits together
 

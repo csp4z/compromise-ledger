@@ -20,11 +20,13 @@ Live now:
 - **Incidents disclosed to the SEC** — a timeline of 8-K cybersecurity filings (Items 1.05 and 8.01).
 - **Breach notices** — how long organizations take to notice a breach and to report it, from
   notifications filed with the Washington State Attorney General (statistics only).
+- **Vendor and organization profiles** — each vendor's KEV entries, CVE share and signals, and
+  its own security advisories where it publishes them; each SEC filer's incidents.
 - **Open data** — every published table as Parquet, CSV, and JSON, with a checksummed manifest.
 - **REST API** — read-only, with OpenAPI docs.
 
-Planned (see the [roadmap](docs/ROADMAP.md)): more incident sources, trends by sector and threat
-actor, organization and vendor profiles, STIX 2.1 bundles, and a TAXII 2.1 feed.
+Planned (see the [roadmap](docs/ROADMAP.md)): STIX 2.1 bundles and a TAXII 2.1 feed, a public
+status page, more incident sources, and trends by sector and threat actor.
 
 ## Principles
 
@@ -52,7 +54,35 @@ actor, organization and vendor profiles, STIX 2.1 bundles, and a TAXII 2.1 feed.
 
 ## Status
 
-Phase 1a (CISA KEV and NVD, through the lens of security vendors' own products) is live at <https://cl.kuricove.com/>, with the API at `/api` and downloads under `/files`. Phase 1b (organizations attacked) added SEC 8-K incident filings. Phase 1 is complete, and Phase 2 (data quality and depth) is next. See the [roadmap](docs/ROADMAP.md).
+Live at <https://cl.kuricove.com/>, with the API at `/api` and downloads under `/files`. Phase 1 (security vendors' flaws in CISA KEV, SEC incident filings) and Phase 2 (data quality and depth: name matching, more sources, vendor and organization profiles) are complete. Phase 3 (interoperability and supply-chain security) is under way. See the [roadmap](docs/ROADMAP.md).
+
+## Verify the images
+
+Every commit on `main` publishes three images, `api`, `job`, and `caddy`, for amd64 and arm64:
+`ghcr.io/csp4z/compromise-ledger-<image>:sha-<commit>` (and `:main` for the newest). Each is
+signed by the project's release workflow, with a signed SBOM and SLSA build provenance. To check
+one with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (version 3 or
+later):
+
+```sh
+image=ghcr.io/csp4z/compromise-ledger-api:main
+identity=https://github.com/csp4z/compromise-ledger/.github/workflows/release.yml@refs/heads/main
+issuer=https://token.actions.githubusercontent.com
+
+# The signature: built by this repository's release workflow, from main.
+cosign verify --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" "$image"
+
+# The SBOM (SPDX, made by Syft), signed by the same workflow. The verified attestation is
+# printed as JSON; the SBOM is its predicate.
+cosign verify-attestation --type spdxjson --certificate-identity "$identity" \
+  --certificate-oidc-issuer "$issuer" "$image"
+
+# The SLSA build provenance: the commit and workflow run that built it (needs the GitHub CLI).
+gh attestation verify "oci://$image" --repo csp4z/compromise-ledger
+```
+
+A self-hosted server checks the signature itself: `make deploy` refuses an image whose signature
+doesn't name the release workflow ([self-hosting](docs/SELF_HOSTING.md)).
 
 ## License
 
