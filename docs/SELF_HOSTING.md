@@ -99,6 +99,10 @@ sudo systemctl restart docker
 Add yourself to the `docker` group (`sudo usermod -aG docker you`, then log in again). Membership
 is equivalent to root, so give it only to admins.
 
+Install **cosign**, which checks that the images you run were built and signed by this project's
+release workflow ([installation](https://docs.sigstore.dev/cosign/system_config/installation/):
+a Debian package or a single binary; version 3 or later). Check with `cosign version`.
+
 ## 6. Deploy
 
 ```sh
@@ -115,9 +119,16 @@ Edit `deploy/compose/.env`: set `CL_DOMAIN=ledger.example.org` and
 [DEVELOPMENT.md](DEVELOPMENT.md)). Then:
 
 ```sh
-make up
+make deploy
 make logs
 ```
+
+`make deploy` starts the stack from the images the project publishes for the commit you have
+checked out. It pulls each one, checks its cosign signature against the release workflow, and
+only then starts it, so nothing is built on the server. A commit's images appear a few minutes
+after it reaches `main`; until then `make deploy` stops without changing anything. `make up`
+builds the images on the server instead: use it for a checkout with local changes or a fork
+that doesn't publish images. Either way, the rest of this guide works the same.
 
 On the first start, the Dagster daemon runs the whole pipeline once and publishes the site. That takes
 about 75 minutes, nearly all of it waiting on rate limits: NVD's first fetch and vendor counts,
@@ -159,7 +170,7 @@ Set up two channels, so a broken source or a job that never ran doesn't go unnot
   through a Dagster sensor. Create a check with the cron schedule `30 4 * * *`, time zone UTC, and a grace
   time of 2 hours.
 
-Add both to `deploy/compose/.env` (they are secrets), then run `make up` to apply them:
+Add both to `deploy/compose/.env` (they are secrets), then run `make deploy` to apply them:
 
 ```sh
 CL_NTFY_URL=https://ntfy.sh/<topic>
@@ -182,16 +193,16 @@ $c ledger resolve && $c ledger check --notify     # healthchecks.io back up
 ```sh
 cd /srv/compromise-ledger/app
 git pull
-make up        # rebuilds the images and restarts what changed
+make deploy    # pulls and verifies this commit's images, and restarts what changed
 ```
 
 **Upgrading to Dagster (once).** The supercronic `job` service moved behind the `cron` profile,
-and `make up` doesn't stop a service it no longer starts. Stop it first, or both would run at
+and `make deploy` doesn't stop a service it no longer starts. Stop it first, or both would run at
 04:30 and one would fail on the run lock:
 
 ```sh
 docker compose -f deploy/compose/compose.yaml --profile cron rm -sf job
-make up
+make deploy
 ```
 
 The site already exists, so the daemon doesn't run a first-start build; the next scheduled run
@@ -257,7 +268,7 @@ On the same server, after losing or damaging the data:
 make down
 docker compose -f deploy/compose/compose.yaml run --rm --no-deps dagster-daemon sh -c \
   'cd /data && rm -rf catalog.db warehouse raw && tar -xzf /backups/ledger-<time>.tar.gz'
-make up
+make deploy
 # Optional: catch up on missed days and rebuild the site now instead of at 04:30 UTC.
 docker compose -f deploy/compose/compose.yaml exec dagster-daemon \
   dagster job launch -w /dagster/workspace.yaml -j daily
@@ -267,7 +278,7 @@ Pick the newest archive that predates the problem.
 
 On a new server, follow sections 1–6 up to editing `.env` (it isn't in the backup; keep your own
 copy), copy an archive into the backups directory, and run the restore command above **before
-the first `make up`**. The daemon decides it is a first start by the missing site, not the
+the first `make deploy`**. The daemon decides it is a first start by the missing site, not the
 missing data: started first, it would crawl from scratch into an empty lakehouse. Restored first, its
 first-start run builds gold, the exports, and the site from your data and fetches the days since
 the backup.
@@ -292,6 +303,6 @@ $c stop dagster-daemon dagster-webserver
 $c --profile cron up -d job
 ```
 
-Undo with `$c --profile cron rm -sf job` and `make up`.
+Undo with `$c --profile cron rm -sf job` and `make deploy`.
 
 Reporting a security problem with the project: see [SECURITY.md](../SECURITY.md).
