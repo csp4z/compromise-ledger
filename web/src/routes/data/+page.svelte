@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { NVD_NOTICE, bytes, count, date } from '#lib/format.ts';
+	import { NVD_NOTICE, REPO_URL, bytes, count, date } from '#lib/format.ts';
 	import type { Manifest } from '#lib/types.ts';
 
 	let { data } = $props();
@@ -7,6 +7,8 @@
 	const DESCRIPTIONS: Record<string, string> = {
 		'stix.bundle':
 			'For threat-intelligence tools: vulnerabilities, vendors, products, SEC filers and incidents as one STIX 2.1 bundle.',
+		'stix.versions':
+			'The same objects as the TAXII feed serves them: when each version was added, and which are withdrawn.',
 		'gold.kev_vendor_products': 'One row per KEV entry and affected vendor product. Start here.',
 		'gold.vulnerabilities':
 			'One row per CVE, merging CISA KEV, NVD, the CVE List (assigner, SSVC) and EPSS before listing.',
@@ -33,7 +35,10 @@
 			'Counts only: organizations behind the breach notices, repeat notifiers, and overlap with SEC filers.'
 	};
 
-	const TITLES: Record<string, string> = { 'stix.bundle': 'STIX 2.1 bundle' };
+	const TITLES: Record<string, string> = {
+		'stix.bundle': 'STIX 2.1 bundle',
+		'stix.versions': 'STIX object versions'
+	};
 
 	type File = Manifest['files'][number];
 	const tables = $derived(
@@ -62,12 +67,17 @@
 	against it; the table below shows the first characters.
 </p>
 
+<p>
+	Threat-intelligence tools can subscribe to the TAXII 2.1 feed at <code>/taxii2/</code> instead
+	(<a href="{REPO_URL}/blob/main/docs/STIX.md#taxii-21-feed">how to subscribe</a>).
+</p>
+
 {#each tables as [table, files] (table)}
 	<section class="card dataset">
 		<h2>{TITLES[table] ?? table.replace('gold.', '')}</h2>
 		<p class="muted">{DESCRIPTIONS[table] ?? ''}
 			{count(files[0]?.rows ?? 0)}
-			{table === 'stix.bundle' ? 'objects' : 'rows'}.</p>
+			{table.startsWith('stix.') ? 'objects' : 'rows'}.</p>
 		<div class="table-wrap">
 			<table>
 				<thead>
