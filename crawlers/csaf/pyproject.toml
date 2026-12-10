@@ -1,0 +1,25 @@
+[project]
+name = "ledger-crawler-csaf"
+version = "0.1.0"
+description = "Vendor security advisories in CSAF 2.0: identifiers, dates, and CVEs, never the advisory text (ADR 0009)."
+authors = [{ name = "Chris Peck" }]
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ledger-crawl",
+    "ledger-schemas",
+]
+
+[project.entry-points."ledger.crawlers"]
+csaf = "ledger_crawler_csaf:CsafCrawler"
+
+[project.entry-points."ledger.parsers"]
+csaf = "ledger_crawler_csaf:CsafParser"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+ledger-crawl = { workspace = true }
+ledger-schemas = { workspace = true }

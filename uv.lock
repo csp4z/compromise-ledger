@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -16,6 +16,7 @@ members = [
     "ledger-api",
     "ledger-crawl",
     "ledger-crawler-cisa-kev",
+    "ledger-crawler-csaf",
     "ledger-crawler-cve-list",
     "ledger-crawler-epss",
     "ledger-crawler-nvd",
@@ -831,6 +832,21 @@ requires-dist = [
 name = "ledger-crawler-cisa-kev"
 version = "0.1.0"
 source = { editable = "crawlers/cisa-kev" }
+dependencies = [
+    { name = "ledger-crawl" },
+    { name = "ledger-schemas" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ledger-crawl", editable = "crawlers/sdk" },
+    { name = "ledger-schemas", editable = "schemas" },
+]
+
+[[package]]
+name = "ledger-crawler-csaf"
+version = "0.1.0"
+source = { editable = "crawlers/csaf" }
 dependencies = [
     { name = "ledger-crawl" },
     { name = "ledger-schemas" },
