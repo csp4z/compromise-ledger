@@ -2,9 +2,10 @@
 # Start the stack from the published images for the checked-out commit (`make deploy`).
 #
 # For each image (api, job, caddy): pull the one the Release workflow published for this commit,
-# check its cosign signature against that workflow's identity, and tag the verified digest as the
-# local name Compose uses. Then start the stack without building. A commit's images exist a few
-# minutes after it reaches main; until then the pull fails and nothing is changed.
+# and check its cosign signature against that workflow's identity. Only when all three pass, tag
+# the verified digests as the local names Compose uses and start the stack without building. A
+# commit's images are signed a few minutes after it reaches main; until then the script stops and
+# the local names still point at the images that were running.
 #
 # CL_IMAGE_REPO overrides the registry path (a fork publishes under its own). Signature checking
 # needs cosign (https://docs.sigstore.dev/cosign/system_config/installation/); CL_VERIFY_IMAGES=0
@@ -32,6 +33,7 @@ if [ "$verify" != 0 ] && ! command -v cosign >/dev/null 2>&1; then
     exit 1
 fi
 
+verified=""
 for target in api job caddy; do
     ref="$image_repo-$target:sha-$commit"
     if ! docker pull --quiet "$ref" >/dev/null; then
@@ -42,13 +44,22 @@ for target in api job caddy; do
     pinned="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$ref" \
         | grep -m 1 "^$image_repo-$target@")"
     if [ "$verify" != 0 ]; then
-        cosign verify --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" \
-            "$pinned" >/dev/null
+        if ! cosign verify --certificate-identity "$identity" \
+            --certificate-oidc-issuer "$issuer" "$pinned" >/dev/null; then
+            echo "deploy: $pinned has no valid signature from the release workflow." >&2
+            echo "deploy: nothing was started. If that workflow is still running on this commit," >&2
+            echo "deploy: wait for it and try again; otherwise don't use the image." >&2
+            exit 1
+        fi
         echo "deploy: $pinned signature verified"
     else
         echo "deploy: $pinned (signature not checked)"
     fi
-    docker tag "$pinned" "compromise-ledger-$target:local"
+    verified="$verified $target=$pinned"
+done
+
+for entry in $verified; do
+    docker tag "${entry#*=}" "compromise-ledger-${entry%%=*}:local"
 done
 
 docker compose -f deploy/compose/compose.yaml up -d --no-build
