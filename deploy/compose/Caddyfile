@@ -31,6 +31,12 @@ http://{$CL_DOMAIN:localhost} {
 		reverse_proxy api:8000
 	}
 
+	# TAXII clients look for the feed here, so the path reaches the API unchanged.
+	@taxii path /taxii2 /taxii2/*
+	handle @taxii {
+		reverse_proxy api:8000
+	}
+
 	handle {
 		root * /srv/site/current
 		try_files {path} {path}.html {path}/index.html

@@ -30,6 +30,7 @@ from ledger_api.models import (
     Vulnerability,
     VulnerabilityDetail,
 )
+from ledger_api.taxii import add_taxii
 
 DESCRIPTION = """\
 Read-only access to the Compromise Ledger dataset: security vendors' own products in CISA's
@@ -39,6 +40,9 @@ to the SEC; and statistics on breach notifications filed with the Washington Att
 
 Data is CC BY 4.0; upstream sources keep their own terms and notices (see `/v1/datasets`). This
 product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+Threat-intelligence tools can subscribe to the TAXII 2.1 feed instead. Its discovery address is
+`/taxii2/` on the site itself, not under `/api`.
 """
 CACHE_SECONDS = 300
 MAX_LIMIT = 1000
@@ -270,4 +274,5 @@ def create_app(exports_dir: Path | None = None) -> FastAPI:
             )
         ]
 
+    add_taxii(app, gold)
     return app

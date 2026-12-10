@@ -21,6 +21,7 @@ TABLES = frozenset(
         "security_vendor_signals",
         "breach_notice_yearly",
         "breach_notice_groups",
+        "stix_versions",
     }
 )
 
