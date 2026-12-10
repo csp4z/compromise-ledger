@@ -34,7 +34,7 @@ A phase is the *earliest* point a component can arrive. Components in Phases 1�
                                                  ▼
                                 FastAPI REST · GraphQL · TAXII 2.1
                                                  ▼
-                                Web app · visualizations · DuckDB-WASM
+                                Web app · visualizations
 ```
 
 The lakehouse is the single source of truth. Every store to its right is a **projection** that can be rebuilt from it at any time.
@@ -206,11 +206,11 @@ The lakehouse is the single source of truth. Every store to its right is a **pro
 - **Serves:** insight made shareable. A good chart travels further than any README.
 - **Phase:** 1 · **Profile:** all
 
-**DuckDB-WASM**
+**DuckDB-WASM** (dropped 2026-12-10)
 
-- **Does:** lets visitors run SQL against the published Parquet in their own browser.
-- **Serves:** a memorable technical demo that also cuts hosting load.
-- **Phase:** 2 · **Profile:** all
+- Was planned to let visitors run SQL against the published Parquet in their own browser.
+  Dropped: the data is about 1 MB and fully downloadable, so it would add a large client bundle
+  for little gain. See the Phase 2 decisions in [ROADMAP.md](ROADMAP.md).
 
 ## 9. Platform and operations
 
