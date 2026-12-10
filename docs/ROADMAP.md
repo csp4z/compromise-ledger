@@ -350,7 +350,7 @@ status transitions, and the `standard` profile components. Phase 3 is the curren
 - Supply-chain pipeline: SBOMs, cosign-signed multi-arch images, SLSA provenance.
 - OpenBao for secrets; observability stack with a public status page.
 
-**Order (proposed 2026-12-10, awaiting the maintainer's review)**
+**Order (accepted 2026-12-10)**
 
 Gate work first, smallest first. The leak-site crawlers come last because they may not start
 until the corrections process has handled a real request, and none has arrived yet.
