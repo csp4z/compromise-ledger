@@ -361,13 +361,21 @@ until the corrections process has handled a real request, and none has arrived y
    and attaches a Syft SBOM and SLSA build provenance as attestations. The server pulls images by
    digest instead of building them. The README shows how to verify an image. Meets the second
    gate check.
-   **Built 2026-12-10**, not yet run: `.github/workflows/release.yml` publishes
+   **Built and verified 2026-12-10.** `.github/workflows/release.yml` publishes
    `ghcr.io/csp4z/compromise-ledger-{api,job,caddy}`, tagged `sha-<commit>` and `main`, built
    under QEMU for arm64. Signatures and the SBOM attestation are cosign's; provenance is
    `actions/attest-build-provenance`. `make deploy` pulls the images for the checked-out commit,
    checks each signature against the workflow's identity, and tags the verified digest as the
    local name Compose already uses, so the Compose file is unchanged and `make up` still builds
-   locally. The gate check is ticked once the first images verify from the README's commands.
+   locally. The first release run (commit `76f01a6`) published all three images in about six
+   minutes, each for both architectures. The README's commands verified the signature, SBOM and
+   provenance of each without registry credentials, and a signature check against another
+   workflow's identity failed, as it should. On a clean checkout in a local arm64 VM,
+   `make deploy` verified the images and started the stack with its health checks passing; it
+   refused a checkout with local changes, a missing cosign, and a commit with no images. Stopping
+   on a partly published commit left one new image tagged for Compose, so the script now verifies
+   all three before tagging any. The SBOM lists the amd64 image only. The server still runs
+   images it built itself; moving it to `make deploy` is the maintainer's step.
 2. **STIX 2.1 bundle export (M).** Generated from silver and gold after corrections, as
    ADR 0004 intends: vulnerabilities, vendor and organization identities, incidents, and the
    relationships between them, with provenance carried as external references and confidence.
@@ -391,8 +399,8 @@ anything that has to be shared. It is added when there are enough secrets to nee
 **Phase gate**
 
 - [ ] TAXII feed consumed successfully by OpenCTI or MISP.
-- [ ] Signed images and SBOMs verifiable from the README instructions. (Built 2026-12-10, awaiting
-  the first release run.)
+- [x] Signed images and SBOMs verifiable from the README instructions. (Verified 2026-12-10 on
+  the first published images, commit `76f01a6`.)
 - [ ] Leak-site crawlers verified to fetch listing pages only (tests prove file links are never followed).
 
 ## Phase 4 — Scale and portability
