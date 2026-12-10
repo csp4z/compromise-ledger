@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A row of ``ops.stix_versions``: the version of a STIX object last published, and when it\nwas added to the feed (ADR 0010). A later version replaces it.",
+  "properties": {
+    "date_added": {
+      "description": "When this version joined the feed. Unique, in whole milliseconds.",
+      "format": "date-time",
+      "title": "Date Added",
+      "type": "string"
+    },
+    "object": {
+      "description": "The STIX object, as JSON.",
+      "minLength": 2,
+      "title": "Object",
+      "type": "string"
+    },
+    "object_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Object Id",
+      "type": "string"
+    },
+    "revoked": {
+      "description": "Withdrawn by a correction. Permanent in STIX.",
+      "title": "Revoked",
+      "type": "boolean"
+    },
+    "stix_type": {
+      "maxLength": 250,
+      "minLength": 1,
+      "title": "Stix Type",
+      "type": "string"
+    },
+    "version": {
+      "description": "`modified`; else `created`; else `date_added`, for objects with neither.",
+      "format": "date-time",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "object_id",
+    "stix_type",
+    "version",
+    "date_added",
+    "revoked",
+    "object"
+  ],
+  "title": "StixVersion",
+  "type": "object",
+  "x-ledger-schema-version": "0.15.0"
+}

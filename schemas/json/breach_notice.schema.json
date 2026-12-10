@@ -270,5 +270,5 @@
   ],
   "title": "BreachNotice",
   "type": "object",
-  "x-ledger-schema-version": "0.14.0"
+  "x-ledger-schema-version": "0.15.0"
 }

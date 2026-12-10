@@ -23,6 +23,7 @@ from ledger_schemas import (
     Provenance,
     RawDocument,
     Relationship,
+    StixVersion,
     ThirdPartyIncident,
     UnresolvedVendorName,
     Vendor,
@@ -49,6 +50,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "breach_notice": BreachNotice,
     "entity_link": EntityLink,
     "advisory": Advisory,
+    "stix_version": StixVersion,
     **{info.key: info.model for info in EXTENSIONS},
 }
 

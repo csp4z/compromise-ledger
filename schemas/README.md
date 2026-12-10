@@ -23,6 +23,7 @@ the JSON Schema files in [`json/`](json/) are generated from them and committed.
 | `BreachNotice` | `silver.breach_notices` | `incident` | `"breach-notice"`, `jurisdiction`, `notice_id` |
 | `Correction` | `silver.corrections` | `x-ledger-correction` | `request_ref`, `target_id`, `amend_field` (if set) |
 | `CrawlRun` | `ops.crawl_runs` | — | `run_id` (operational, not a STIX ID) |
+| `StixVersion` | `ops.stix_versions` | any | `object_id` (the published STIX object's ID) |
 | `UnresolvedVendorName` | `ops.unresolved_vendor_names` | — | `vendor_name` (rebuilt on every resolution) |
 
 `Provenance` is a struct embedded in every silver model. Corrections are the exception: they are
