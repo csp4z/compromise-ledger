@@ -57,6 +57,12 @@ Other names for a vendor: `alias`, `vendor_slug`, `note`. Matching is exact afte
 normalization, case folding, and whitespace collapsing, so `QNAP Systems` needs an alias but
 `qnap ` does not. Each name may map to only one vendor.
 
+Aliases also hold the short names CNAs go by (`Chrome`, `NetScaler`, `HITVAN`), which entity
+resolution (`ledger_pipelines.entities`) matches against CVE records. An alias matches that exact
+name from every source, including SEC filers and breach notices, so a short name that could
+mean another organization stays out: `BT` (BeyondTrust's CNA name, but also British Telecom) and
+`SN` (ServiceNow) are left unresolved.
+
 Some names are left unresolved on purpose. `D-Link and TRENDnet` names two vendors, and
 `Npm package` names none. They appear in `ops.unresolved_vendor_names` with every other name that
 doesn't match, which is published so the gaps are visible.

@@ -14,6 +14,9 @@ scores.
 - `seeds/`: copies of `data/seeds/vendors.csv` and `vendor_aliases.csv` as of that date, so later
   seed changes don't move the measurement.
 
+`test_current_seeds_keep_the_gate_on_the_frozen_names` also scores the live `data/seeds/` on
+these names, so a later alias can raise recall but never cost precision.
+
 Change these files only to fix a wrong label, or to take a new snapshot on purpose (and say so
 in the commit). Never edit them to make the test pass.
 

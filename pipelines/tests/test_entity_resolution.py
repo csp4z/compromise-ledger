@@ -32,10 +32,13 @@ def pairs() -> list[Pair]:
         return [Pair(r["kind"], r["name"], r["expected"]) for r in csv.DictReader(f)]  # type: ignore[arg-type]
 
 
-def index() -> EntityIndex:
+def organizations() -> list[tuple[str, str]]:
     with (SNAPSHOT / "organizations.csv").open(encoding="utf-8") as f:
-        orgs = [(r["sec_cik"], r["name"]) for r in csv.DictReader(f)]
-    return EntityIndex(load_seeds(SNAPSHOT / "seeds"), orgs)
+        return [(r["sec_cik"], r["name"]) for r in csv.DictReader(f)]
+
+
+def index() -> EntityIndex:
+    return EntityIndex(load_seeds(SNAPSHOT / "seeds"), ORGS)
 
 
 @dataclass(frozen=True)
@@ -77,6 +80,7 @@ def alias_table_alone(pair: Pair) -> str:
     return f"vendor:{slug}" if slug else ""
 
 
+ORGS = organizations()
 INDEX = index()
 SEEDS = load_seeds(SNAPSHOT / "seeds")
 PAIRS = pairs()
@@ -187,3 +191,22 @@ def test_breach_notice_names_link_by_core_name_and_carry_a_group() -> None:
     assert INDEX.resolve("Example Housing Authority", "breach-notice") is None
     # The core rule is for notices only: other kinds keep the rules the gate measured.
     assert INDEX.resolve("Microsoft Corporation (Supplier Co, Inc.)", "sec") is None
+
+
+def test_current_seeds_keep_the_gate_on_the_frozen_names() -> None:
+    """Seed changes after the freeze (new aliases) may raise recall but never cost precision.
+
+    ``BT`` (BeyondTrust) and ``SN`` (ServiceNow) stay unresolved on purpose: an alias matches
+    that exact name from every source, and ``BT`` is as likely to be British Telecom.
+    """
+    current = EntityIndex(load_seeds(Path(__file__).parents[2] / "data" / "seeds"), ORGS)
+
+    def predict(pair: Pair) -> str:
+        match = current.resolve(pair.name, pair.kind)
+        return match.target if match else ""
+
+    now, frozen = score(predict, PAIRS), score(resolver, PAIRS)
+    assert now.precision >= MIN_PRECISION, [p for p in PAIRS if predict(p) not in ("", p.expected)]
+    assert now.recall >= frozen.recall
+    missed = {p.name for p in PAIRS if p.expected and not predict(p)}
+    assert missed == {"BT", "SN"}
