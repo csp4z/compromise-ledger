@@ -11,6 +11,7 @@ from ledger_pipelines.corrections import apply_corrections
 from ledger_pipelines.export import ExportTable, Source, export, verify
 from ledger_pipelines.gold import build_gold, gold_files
 from ledger_pipelines.lakehouse import TABLES
+from ledger_pipelines.stix import build_bundle
 from ledger_schemas import (
     Advisory,
     BreachNotice,
@@ -258,6 +259,14 @@ def test_suppressing_a_vendor_removes_its_products_and_links() -> None:
     assert len(gold["vulnerabilities"]) == 3
 
 
+def test_a_suppressed_vendor_leaves_the_stix_bundle() -> None:
+    target = make_id("identity", "fortinet")
+    assert target in json.dumps(build_bundle(build_gold(inputs())))
+    bundle = build_bundle(build_gold(inputs([correction("suppress", target)])))
+    assert target not in json.dumps(bundle)
+    assert "Fortinet" not in {o.get("vendor") for o in bundle["objects"]}
+
+
 def test_corrections_log_lists_decisions_without_amended_values() -> None:
     amend = correction(
         "amend",
@@ -388,8 +397,11 @@ def test_export_writes_files_and_a_verifiable_manifest(tmp_path: Path) -> None:
     items = [ExportTable(name, table, snapshot_id=7) for name, table in gold.items()]
     sources = [Source("cisa-kev", "CISA KEV", "CC0-1.0")]
     manifest = export(items, sources, tmp_path, generated_at=NOW)
-    assert {f["format"] for f in manifest["files"]} == {"parquet", "csv", "json"}
-    assert len(manifest["files"]) == 3 * len(gold)
+    assert {f["format"] for f in manifest["files"]} == {"parquet", "csv", "json", "stix"}
+    assert len(manifest["files"]) == 3 * len(gold) + 1
+    (bundle,) = (f for f in manifest["files"] if f["format"] == "stix")
+    assert (bundle["path"], bundle["table"]) == ("stix-bundle.json", "stix.bundle")
+    assert bundle["rows"] == len(json.loads((tmp_path / bundle["path"]).read_text())["objects"])
     on_disk = json.loads((tmp_path / "datasets.json").read_text())
     assert on_disk == manifest and on_disk["license"] == "CC-BY-4.0"
     vulns = json.loads((tmp_path / "vulnerabilities.json").read_text())
@@ -680,6 +692,9 @@ def test_breach_notice_groups_and_no_names_in_gold() -> None:
             assert not any(isinstance(v, str) and v.startswith("Example ") for v in values), (
                 f"gold.{name}.{column} names a notifying organization"
             )
+    bundle = build_bundle(gold)
+    assert "Example " not in json.dumps(bundle)
+    assert [o["type"] for o in bundle["objects"]].count("incident") == 1  # the SEC filing only
 
 
 def test_suppressing_a_breach_notice_removes_it_from_the_counts() -> None:

@@ -1,4 +1,5 @@
-"""Writes gold tables as Parquet, CSV, and JSON files with a checksummed ``datasets.json``."""
+"""Writes gold tables as Parquet, CSV, and JSON files, and the STIX bundle made from them, with a
+checksummed ``datasets.json``."""
 
 import hashlib
 import json
@@ -14,12 +15,16 @@ import pyarrow.csv as pa_csv
 import pyarrow.parquet as pq
 from ledger_schemas import SCHEMA_VERSION
 
+from ledger_pipelines import stix
+
 DATASET_LICENSE = "CC-BY-4.0"
 ATTRIBUTION = (
     "Compromise Ledger (https://github.com/csp4z/compromise-ledger), CC BY 4.0. "
     "Preserve source attribution and status labels; upstream sources keep their own terms."
 )
 FORMATS = ("parquet", "csv", "json")
+STIX_TABLE = "stix.bundle"
+"""The bundle's ``table`` in the manifest. It is made from several gold tables."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,6 +65,22 @@ def _write_format(table: pa.Table, fmt: str, path: Path) -> None:
         _write(path, lambda p: p.write_text(text + "\n", encoding="utf-8"))
 
 
+def _write_bundle(tables: Sequence[ExportTable], out_dir: Path) -> dict[str, Any]:
+    bundle = stix.build_bundle({item.name: item.table for item in tables})
+    path = out_dir / stix.FILE_NAME
+    text = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
+    _write(path, lambda p: p.write_text(text + "\n", encoding="utf-8"))
+    return {
+        "path": path.name,
+        "table": STIX_TABLE,
+        "format": "stix",
+        "rows": len(bundle["objects"]),
+        "bytes": path.stat().st_size,
+        "sha256": sha256_file(path),
+        "iceberg_snapshot_id": None,
+    }
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as f:
@@ -75,7 +96,8 @@ def export(
     *,
     generated_at: datetime,
 ) -> dict[str, Any]:
-    """Write every table in every format, then the manifest last, and return the manifest."""
+    """Write every table in every format, the STIX bundle if its tables are all there, and the
+    manifest last. Return the manifest."""
     out_dir.mkdir(parents=True, exist_ok=True)
     files: list[dict[str, Any]] = []
     for item in tables:
@@ -93,6 +115,8 @@ def export(
                     "iceberg_snapshot_id": item.snapshot_id,
                 }
             )
+    if {item.name for item in tables}.issuperset(stix.INPUTS):
+        files.append(_write_bundle(tables, out_dir))
     manifest: dict[str, Any] = {
         "dataset": "compromise-ledger",
         "generated_at": generated_at.isoformat(),

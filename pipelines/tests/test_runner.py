@@ -230,8 +230,8 @@ def test_export_end_to_end(make_runner: MakeRunner, settings: Settings) -> None:
     assert run.status == "succeeded", run.error
     manifest = json.loads((settings.exports_dir / "datasets.json").read_text())
     assert [s["id"] for s in manifest["sources"]] == ["example", "vendor-seeds"]
-    snapshot_ids = {f["iceberg_snapshot_id"] for f in manifest["files"]}
-    assert None not in snapshot_ids
+    without_snapshot = {f["path"] for f in manifest["files"] if f["iceberg_snapshot_id"] is None}
+    assert without_snapshot == {"stix-bundle.json"}  # made from several tables
     kinds = [r["kind"] for r in rows(runner.lake, "ops.crawl_runs")]
     assert kinds.count("build") == 1 and kinds.count("export") == 1
     # A second export rebuilds gold in place.

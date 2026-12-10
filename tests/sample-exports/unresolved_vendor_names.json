@@ -1,11 +1,26 @@
 [
  {
+  "vendor_name": "Danfoss",
+  "mentions": 3,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "Ping Identity",
+  "mentions": 2,
+  "sources": "cisa-kev"
+ },
+ {
   "vendor_name": "D-Link and TRENDnet",
   "mentions": 1,
   "sources": "cisa-kev"
  },
  {
   "vendor_name": "GPUStack",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "Idunno",
   "mentions": 1,
   "sources": "cisa-kev"
  },
@@ -20,12 +35,47 @@
   "sources": "cisa-kev"
  },
  {
+  "vendor_name": "Optimizely",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "Perforce",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "Project MONAI",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
   "vendor_name": "SignalWire",
   "mentions": 1,
   "sources": "cisa-kev"
  },
  {
+  "vendor_name": "Synology",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "TYPO3",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
   "vendor_name": "UnrealIRCd",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "Vanderbilt University",
+  "mentions": 1,
+  "sources": "cisa-kev"
+ },
+ {
+  "vendor_name": "Vates",
   "mentions": 1,
   "sources": "cisa-kev"
  }

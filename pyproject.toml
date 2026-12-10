@@ -19,6 +19,7 @@ dev = [
     "pyright>=1.1.414",
     "pytest>=9.1.1",
     "ruff>=0.17.0",
+    "stix2-validator>=3.3.2",
 ]
 
 [tool.uv]

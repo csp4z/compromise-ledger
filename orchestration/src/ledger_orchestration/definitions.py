@@ -150,7 +150,7 @@ def build_assets(crawlers: Mapping[str, Crawler]) -> list[dg.AssetsDefinition]:
         group_name="pipeline",
         deps=[vendor_resolution],
         required_resource_keys={"ledger"},
-        description="Apply corrections, build gold, write Parquet, CSV, JSON and datasets.json.",
+        description="Apply corrections, build gold, write the export files and datasets.json.",
         kinds={"duckdb", "parquet"},
     )
     def exports(context: dg.AssetExecutionContext) -> dg.MaterializeResult:

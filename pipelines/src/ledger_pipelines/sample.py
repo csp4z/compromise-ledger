@@ -23,7 +23,8 @@ def make_sample(source: Path, out: Path) -> None:
     manifest = json.loads((source / "datasets.json").read_text(encoding="utf-8"))
     con = duckdb.connect()
     con.execute("SET TimeZone = 'UTC'")
-    for name in {f["table"].removeprefix("gold.") for f in manifest["files"]}:
+    parquet = [f for f in manifest["files"] if f["format"] == "parquet"]
+    for name in {f["table"].removeprefix("gold.") for f in parquet}:
         con.register(name, pq.read_table(source / f"{name}.parquet"))
     placeholders = ", ".join("?" for _ in VENDORS)
     con.execute(
@@ -37,8 +38,11 @@ def make_sample(source: Path, out: Path) -> None:
         "vulnerabilities": "SELECT * FROM vulnerabilities WHERE cve_id IN "
         "(SELECT cve_id FROM sample_kev) ORDER BY cve_id",
         "kev_vendor_products": "SELECT * FROM sample_kev ORDER BY kev_date_added DESC, cve_id",
+        # Vendors that SEC filers resolve to are kept too: the STIX bundle links the two.
         "vendors": f"SELECT * FROM vendors WHERE slug IN ({placeholders}) "  # noqa: S608
-        "OR is_security_vendor ORDER BY kev_count DESC, slug",
+        "OR is_security_vendor OR vendor_id IN "
+        "(SELECT target_id FROM entity_links WHERE name_kind = 'sec') "
+        "ORDER BY kev_count DESC, slug",
         "security_vendor_summary": "SELECT * FROM security_vendor_summary",
         "security_vendor_kev_monthly": "SELECT * FROM security_vendor_kev_monthly",
         "unresolved_vendor_names": "SELECT * FROM unresolved_vendor_names",
@@ -54,6 +58,8 @@ def make_sample(source: Path, out: Path) -> None:
         "incidents": "SELECT * FROM incidents",
         "incident_filings": "SELECT * FROM incident_filings",
         "corrections_log": "SELECT * FROM corrections_log",
+        "kev_vendor_advisories": "SELECT * FROM kev_vendor_advisories WHERE cve_id IN "
+        "(SELECT cve_id FROM sample_kev) ORDER BY vendor_slug, kev_date_added DESC, cve_id",
     }
     tables = []
     for name, sql in queries.items():

@@ -1,7 +1,7 @@
 {
   "dataset": "compromise-ledger",
-  "generated_at": "2026-11-15T20:49:25.222401+00:00",
-  "schema_version": "0.12.0",
+  "generated_at": "2026-12-10T04:42:22.387175+00:00",
+  "schema_version": "0.14.0",
   "license": "CC-BY-4.0",
   "attribution": "Compromise Ledger (https://github.com/csp4z/compromise-ledger), CC BY 4.0. Preserve source attribution and status labels; upstream sources keep their own terms.",
   "sources": [
@@ -10,6 +10,12 @@
       "description": "CISA Known Exploited Vulnerabilities catalog (full JSON feed).",
       "license": "CC0-1.0",
       "attribution": null
+    },
+    {
+      "id": "csaf",
+      "description": "Vendor security advisories in CSAF 2.0: advisory IDs, release dates, the CVEs they cover, and the vendor's CVSS scores. Never the advisory text (ADR 0009).",
+      "license": "LicenseRef-Vendor-CSAF-Facts",
+      "attribution": "Vendor advisories: facts (IDs, dates, CVEs, scores) from each vendor's CSAF documents, which remain the vendor's copyright. Each record links to its document."
     },
     {
       "id": "cve-list",
@@ -60,81 +66,81 @@
       "table": "gold.vulnerabilities",
       "format": "parquet",
       "rows": 40,
-      "bytes": 24031,
-      "sha256": "14ece19830bae969da9f04a36c2040702ae2044024fd6105ef97672ecf6e4e81",
-      "iceberg_snapshot_id": 4989370069316129114
+      "bytes": 24386,
+      "sha256": "f9f2537b3fa33d015f5b596b550f15e8e40897343cbc39fca508863ec84cadb1",
+      "iceberg_snapshot_id": 2939657046799625700
     },
     {
       "path": "vulnerabilities.csv",
       "table": "gold.vulnerabilities",
       "format": "csv",
       "rows": 40,
-      "bytes": 50623,
-      "sha256": "110a5812d3366a03f536acaa0b658ec43947e5fe2b6f77fb9858de5885c5cfef",
-      "iceberg_snapshot_id": 4989370069316129114
+      "bytes": 50618,
+      "sha256": "ec26b8421f838abcf2502d6c106b83a0aec7226a41339a5e819c688b23148208",
+      "iceberg_snapshot_id": 2939657046799625700
     },
     {
       "path": "vulnerabilities.json",
       "table": "gold.vulnerabilities",
       "format": "json",
       "rows": 40,
-      "bytes": 77078,
-      "sha256": "caedd72704b818cec240631123695f6b94c96fb3449460b327a3f054590f835b",
-      "iceberg_snapshot_id": 4989370069316129114
+      "bytes": 77117,
+      "sha256": "8c8d4471e1074e708586f9237fb99b08d5e24cd42555fef5dddddc446b856f9e",
+      "iceberg_snapshot_id": 2939657046799625700
     },
     {
       "path": "kev_vendor_products.parquet",
       "table": "gold.kev_vendor_products",
       "format": "parquet",
       "rows": 40,
-      "bytes": 10218,
-      "sha256": "e29e98771b17344013d613f60f34f62dd27b46e77aa87be80d1d34b417f286d8",
-      "iceberg_snapshot_id": 4741630972347686023
+      "bytes": 10155,
+      "sha256": "3b87e609985d15ed8d7670b1e6543178771593e84fe153ee5f4e637df6ca4afb",
+      "iceberg_snapshot_id": 8633976783501952750
     },
     {
       "path": "kev_vendor_products.csv",
       "table": "gold.kev_vendor_products",
       "format": "csv",
       "rows": 40,
-      "bytes": 20510,
-      "sha256": "6d002732418a0181fc40e587b819b6a1924c38f11945a0d531022199f5946afa",
-      "iceberg_snapshot_id": 4741630972347686023
+      "bytes": 20353,
+      "sha256": "dba077afa65fae66c96ba2d810007b1a3bb46dec7074fb69caa8b62dc673a64f",
+      "iceberg_snapshot_id": 8633976783501952750
     },
     {
       "path": "kev_vendor_products.json",
       "table": "gold.kev_vendor_products",
       "format": "json",
       "rows": 40,
-      "bytes": 36047,
-      "sha256": "5d9441901227733e67b128e76c3168f09ebd1e7fe06c705b4b54b824c2178cde",
-      "iceberg_snapshot_id": 4741630972347686023
+      "bytes": 35897,
+      "sha256": "15a3aa10a7093b83c12a75f85d078ac753a4f6a6a8b7cb1135b48d1bd4073487",
+      "iceberg_snapshot_id": 8633976783501952750
     },
     {
       "path": "vendors.parquet",
       "table": "gold.vendors",
       "format": "parquet",
-      "rows": 23,
-      "bytes": 6970,
-      "sha256": "b34bd9f1fc1a413fe530edf7b82b8e9c901dfbf4f9a5933635429ab6c747aac4",
-      "iceberg_snapshot_id": 5010829356976154325
+      "rows": 25,
+      "bytes": 7091,
+      "sha256": "8eacd7057862d09a527be38472dccc48066c673ad8326673ce1ba18940027836",
+      "iceberg_snapshot_id": 7856258229026474188
     },
     {
       "path": "vendors.csv",
       "table": "gold.vendors",
       "format": "csv",
-      "rows": 23,
-      "bytes": 7681,
-      "sha256": "b226806886ef7f62f1e18c855c4a9928ef1b053e90fa037dfa6d3e488b6647ad",
-      "iceberg_snapshot_id": 5010829356976154325
+      "rows": 25,
+      "bytes": 8325,
+      "sha256": "6a4f77149958d676b1a827ced0ab034d94ff096a2ae79302c6edec053c250dc4",
+      "iceberg_snapshot_id": 7856258229026474188
     },
     {
       "path": "vendors.json",
       "table": "gold.vendors",
       "format": "json",
-      "rows": 23,
-      "bytes": 14519,
-      "sha256": "3fdf19e5866aae861808589fb0411fe53c85545fbea9b28746083890e9e613bf",
-      "iceberg_snapshot_id": 5010829356976154325
+      "rows": 25,
+      "bytes": 15777,
+      "sha256": "e389c5a10cfd27d66fc55de50de9d056ddb0b60747f2de810b98e9eeac11ab56",
+      "iceberg_snapshot_id": 7856258229026474188
     },
     {
       "path": "security_vendor_summary.parquet",
@@ -142,107 +148,107 @@
       "format": "parquet",
       "rows": 2,
       "bytes": 3990,
-      "sha256": "d3b8795da688f56df1222c3286bbd93860d45ba8c553f0d3f3d20008fe52454a",
-      "iceberg_snapshot_id": 3890980685201279993
+      "sha256": "0db63dbf2da89567e8312594311584fe3d61bdc71bc5ae83566ee4af058134bc",
+      "iceberg_snapshot_id": 8011961661048693284
     },
     {
       "path": "security_vendor_summary.csv",
       "table": "gold.security_vendor_summary",
       "format": "csv",
       "rows": 2,
-      "bytes": 393,
-      "sha256": "149324c9ac7bd420d3767214b712879fc97c32b482291921b7135ba341f74f7f",
-      "iceberg_snapshot_id": 3890980685201279993
+      "bytes": 390,
+      "sha256": "4d55f256b419bc2301d742f9dcfb115900040081b1390e99d26bd0972bc5283b",
+      "iceberg_snapshot_id": 8011961661048693284
     },
     {
       "path": "security_vendor_summary.json",
       "table": "gold.security_vendor_summary",
       "format": "json",
       "rows": 2,
-      "bytes": 708,
-      "sha256": "8cb414999459e638e4ad2ddaf34a5fbe7aac35a71e0db267ce7a5df0709b7115",
-      "iceberg_snapshot_id": 3890980685201279993
+      "bytes": 707,
+      "sha256": "7a05b2ab3d000f2a27b1f2496c9b615ab301f2bef000877584b2812fa2a04b5f",
+      "iceberg_snapshot_id": 8011961661048693284
     },
     {
       "path": "security_vendor_kev_monthly.parquet",
       "table": "gold.security_vendor_kev_monthly",
       "format": "parquet",
-      "rows": 61,
-      "bytes": 2580,
-      "sha256": "9e21941c4bb8a14392ee16e79bcf9d76f5d84f0ff0cedf81cb4417242aa50ced",
-      "iceberg_snapshot_id": 6447727903322190920
+      "rows": 62,
+      "bytes": 2594,
+      "sha256": "915c3d963d5fb5ca106bbb77e48c529d4270b775f2f717fecf73974bfd66c089",
+      "iceberg_snapshot_id": 8146835926453901339
     },
     {
       "path": "security_vendor_kev_monthly.csv",
       "table": "gold.security_vendor_kev_monthly",
       "format": "csv",
-      "rows": 61,
-      "bytes": 3154,
-      "sha256": "3467c750c3b7f360cb5ffc5da2aacb4f7616d9c99c3ec254209b0f01609118ef",
-      "iceberg_snapshot_id": 6447727903322190920
+      "rows": 62,
+      "bytes": 3201,
+      "sha256": "54171cf8dd4a96c37e93c1995f897d73a593813c3fd9b544fd348ba1d5b04f49",
+      "iceberg_snapshot_id": 8146835926453901339
     },
     {
       "path": "security_vendor_kev_monthly.json",
       "table": "gold.security_vendor_kev_monthly",
       "format": "json",
-      "rows": 61,
-      "bytes": 9813,
-      "sha256": "795558d792c53209d0f586d78209bd270291ae2d15e3f9f24dae1c9bc2c756ce",
-      "iceberg_snapshot_id": 6447727903322190920
+      "rows": 62,
+      "bytes": 9972,
+      "sha256": "bfe5f46ebab56a088fe9118e713ea4b8003d4b96f50e8267b552d1c1c71a91b9",
+      "iceberg_snapshot_id": 8146835926453901339
     },
     {
       "path": "unresolved_vendor_names.parquet",
       "table": "gold.unresolved_vendor_names",
       "format": "parquet",
-      "rows": 6,
-      "bytes": 1197,
-      "sha256": "9c9d28c963d3620d77b70ee1e50093464af0ca8514150e75db02ca5a81b08c4d",
-      "iceberg_snapshot_id": 6748139155664475391
+      "rows": 16,
+      "bytes": 1304,
+      "sha256": "a7ae9e3f42813a3a80023b9123535688ff46518dfb22578be19dd259dab67c63",
+      "iceberg_snapshot_id": 8673389518000810721
     },
     {
       "path": "unresolved_vendor_names.csv",
       "table": "gold.unresolved_vendor_names",
       "format": "csv",
-      "rows": 6,
-      "bytes": 215,
-      "sha256": "3e4fc581e4a391c8b07878b82d3a13ada0fd18525a096cd7ae8c3217de129501",
-      "iceberg_snapshot_id": 6748139155664475391
+      "rows": 16,
+      "bytes": 471,
+      "sha256": "257f32db4479e0472dff5c6642440581227e142f411e87207ce17bced34a6a41",
+      "iceberg_snapshot_id": 8673389518000810721
     },
     {
       "path": "unresolved_vendor_names.json",
       "table": "gold.unresolved_vendor_names",
       "format": "json",
-      "rows": 6,
-      "bytes": 501,
-      "sha256": "de0ef5f465e0d04544833aa5ec48a158815e2ac5e288e8ae618570fa98bc0998",
-      "iceberg_snapshot_id": 6748139155664475391
+      "rows": 16,
+      "bytes": 1287,
+      "sha256": "4a734686444c9dba7d893e7e54d252f170e0a6e17067933c3f92252755bf4a5c",
+      "iceberg_snapshot_id": 8673389518000810721
     },
     {
       "path": "vendor_cve_counts.parquet",
       "table": "gold.vendor_cve_counts",
       "format": "parquet",
       "rows": 41,
-      "bytes": 12480,
-      "sha256": "180d9d72b3ce546945fddaf7b70197908a2c6b3b8319c72b2f87da30a8e33e64",
-      "iceberg_snapshot_id": 1438377747254813026
+      "bytes": 12444,
+      "sha256": "80e37ede5ecf68ded276aa738325c248255d2c930946b037d405415273121755",
+      "iceberg_snapshot_id": 2792313730790275398
     },
     {
       "path": "vendor_cve_counts.csv",
       "table": "gold.vendor_cve_counts",
       "format": "csv",
       "rows": 41,
-      "bytes": 23197,
-      "sha256": "c51deee7ccb2921f839780a9f81082e2f265cb287566153d52065e520af893d2",
-      "iceberg_snapshot_id": 1438377747254813026
+      "bytes": 23198,
+      "sha256": "d725e4a3e1a467780205f613a8c672e6f9b1b06ddbb8e471e6991aef8e9dff13",
+      "iceberg_snapshot_id": 2792313730790275398
     },
     {
       "path": "vendor_cve_counts.json",
       "table": "gold.vendor_cve_counts",
       "format": "json",
       "rows": 41,
-      "bytes": 33393,
-      "sha256": "0c9af6730aabd58bf9a92b6691aaf3edcb41287ee854956678e1e21a8395492e",
-      "iceberg_snapshot_id": 1438377747254813026
+      "bytes": 33394,
+      "sha256": "43fc1d199445b5ca57b59049cb0bee65bf28417a11b6da27f93a895cf167d8ed",
+      "iceberg_snapshot_id": 2792313730790275398
     },
     {
       "path": "vendor_signals.parquet",
@@ -250,17 +256,17 @@
       "format": "parquet",
       "rows": 23,
       "bytes": 8350,
-      "sha256": "a18540712b9d8604014168ca1101dfc9783598f20d3bf5cb9ec7694365a336af",
-      "iceberg_snapshot_id": 7063184637187899912
+      "sha256": "dd6554f28fce1cf19c25a195741338874b9b957913e32de0dac47baefcbb2d1e",
+      "iceberg_snapshot_id": 2540694553693714218
     },
     {
       "path": "vendor_signals.csv",
       "table": "gold.vendor_signals",
       "format": "csv",
       "rows": 23,
-      "bytes": 4077,
-      "sha256": "59d7a2ef522234c25bebc9ec23553eede15873e338300ed8578dba1beaeb3c2b",
-      "iceberg_snapshot_id": 7063184637187899912
+      "bytes": 4075,
+      "sha256": "4c8465e040345c3aa20b7da064f44d468d35d1e33c5897ed92b6316761591536",
+      "iceberg_snapshot_id": 2540694553693714218
     },
     {
       "path": "vendor_signals.json",
@@ -268,8 +274,8 @@
       "format": "json",
       "rows": 23,
       "bytes": 13022,
-      "sha256": "9fd405297dac7328b40a60e624c493819aaa5f026dcda3a26785aea723da8bb1",
-      "iceberg_snapshot_id": 7063184637187899912
+      "sha256": "e42ff86d77ca8de09b4c4c0a3c0ddae7263c59afc63d4e641404e2e236ec4e52",
+      "iceberg_snapshot_id": 2540694553693714218
     },
     {
       "path": "security_vendor_signals.parquet",
@@ -277,17 +283,17 @@
       "format": "parquet",
       "rows": 2,
       "bytes": 7299,
-      "sha256": "d8af91137e81b75cdf334bb04d21d76b92d3d948e836b5911f883f001c495f27",
-      "iceberg_snapshot_id": 5496728825992227037
+      "sha256": "d0b9df053f9cf127d725b81b31d78f367a70e0c54a7a4a5539d5c20a34531511",
+      "iceberg_snapshot_id": 3683243660714725374
     },
     {
       "path": "security_vendor_signals.csv",
       "table": "gold.security_vendor_signals",
       "format": "csv",
       "rows": 2,
-      "bytes": 686,
-      "sha256": "f49512f7dc97c80c702ff7f5eaeba2c1e251738afc9b2f113562f9b5cf63600d",
-      "iceberg_snapshot_id": 5496728825992227037
+      "bytes": 688,
+      "sha256": "7290e0070eb2454f0311e2fa1b9bc8b8324ea17a7d7e48ba538c21d110bec888",
+      "iceberg_snapshot_id": 3683243660714725374
     },
     {
       "path": "security_vendor_signals.json",
@@ -295,17 +301,17 @@
       "format": "json",
       "rows": 2,
       "bytes": 1250,
-      "sha256": "d5979f62b32d89d96998eee7960f67d03971c439f1fdcffea2ae86087863f5a2",
-      "iceberg_snapshot_id": 5496728825992227037
+      "sha256": "19b3b385f6f467b285833d5974bf26f55770aac2969ecef31d03a9bc825a6d38",
+      "iceberg_snapshot_id": 3683243660714725374
     },
     {
       "path": "breach_notice_yearly.parquet",
       "table": "gold.breach_notice_yearly",
       "format": "parquet",
       "rows": 12,
-      "bytes": 5138,
-      "sha256": "c2afb80f9b155cce9d015d0c657373b10024a6c520cce2958e6f2b363e3950ec",
-      "iceberg_snapshot_id": 3625299154056653656
+      "bytes": 5133,
+      "sha256": "7f0f80aef1a111efe48c4cae3f3cf93b6b45d8981102df3f54d860de0846d428",
+      "iceberg_snapshot_id": 5516953542007978946
     },
     {
       "path": "breach_notice_yearly.csv",
@@ -313,8 +319,8 @@
       "format": "csv",
       "rows": 12,
       "bytes": 1199,
-      "sha256": "99650a52c111cb3c2c78b735f4f721c5d7dcb66c1c6f86eee49d33e704d3e7c3",
-      "iceberg_snapshot_id": 3625299154056653656
+      "sha256": "5ae5173bb27dfc1ef1229759afd87747a6d62110e522be7a26b7bdd26d26801c",
+      "iceberg_snapshot_id": 5516953542007978946
     },
     {
       "path": "breach_notice_yearly.json",
@@ -322,62 +328,62 @@
       "format": "json",
       "rows": 12,
       "bytes": 4529,
-      "sha256": "a1d2171e458c2ea12e3c1b2c8b5f9a6a50bc0c1c43930ab66a37fc4a85c8f311",
-      "iceberg_snapshot_id": 3625299154056653656
+      "sha256": "0ff99e81c6976ee500a4e6c712f8a0f58c20204bf4a4c4cc8f2bb783049f5fd4",
+      "iceberg_snapshot_id": 5516953542007978946
     },
     {
       "path": "breach_notice_groups.parquet",
       "table": "gold.breach_notice_groups",
       "format": "parquet",
       "rows": 15,
-      "bytes": 5678,
-      "sha256": "082c41629140c0a986bd8d80d3959a8f9b22943d12da8a34170bef48423d7c2c",
-      "iceberg_snapshot_id": 1281540103437976930
+      "bytes": 5690,
+      "sha256": "1bc63db8e6335c425ddda3786e26cf0ade74887e6ed250ee4d0f667e12078011",
+      "iceberg_snapshot_id": 4653896007374371896
     },
     {
       "path": "breach_notice_groups.csv",
       "table": "gold.breach_notice_groups",
       "format": "csv",
       "rows": 15,
-      "bytes": 1858,
-      "sha256": "9cc3d0ca4fc47ed1f0cbd949255e615b21e9f0b76c452ee12f7be98a1518ae8b",
-      "iceberg_snapshot_id": 1281540103437976930
+      "bytes": 1857,
+      "sha256": "6d272ea45440931ed88b6a08d48e53d04be9a386230646bd35ecb06c9418cdcd",
+      "iceberg_snapshot_id": 4653896007374371896
     },
     {
       "path": "breach_notice_groups.json",
       "table": "gold.breach_notice_groups",
       "format": "json",
       "rows": 15,
-      "bytes": 6399,
-      "sha256": "a9fb416ed36de7f6f2dcaca5620a476d7e4a31254972f6745636ce4b47eb50e2",
-      "iceberg_snapshot_id": 1281540103437976930
+      "bytes": 6396,
+      "sha256": "fef11100b93534a50ba423ae8ba8d323d50d9954676768924d6fc1d12bf2bbf5",
+      "iceberg_snapshot_id": 4653896007374371896
     },
     {
       "path": "entity_links.parquet",
       "table": "gold.entity_links",
       "format": "parquet",
-      "rows": 205,
-      "bytes": 15446,
-      "sha256": "a532ccf11d0ae8c95c264c0b03357be1462591fbc41546a4c1c6892f55c1e052",
-      "iceberg_snapshot_id": 4489678285943825817
+      "rows": 214,
+      "bytes": 15811,
+      "sha256": "3f9e7b2e0907e05f3a78e828e16977737a378e361fb13ce00bd67e55afb2b124",
+      "iceberg_snapshot_id": 8507307050998070331
     },
     {
       "path": "entity_links.csv",
       "table": "gold.entity_links",
       "format": "csv",
-      "rows": 205,
-      "bytes": 70005,
-      "sha256": "afec9fd135612b6e10d86f77268216cc712da8e087064b82f7046daa370a3795",
-      "iceberg_snapshot_id": 4489678285943825817
+      "rows": 214,
+      "bytes": 73447,
+      "sha256": "f45fddeff038f7937ae701fc30d297d0556df5476c2766a7b62f478ffa4ccda6",
+      "iceberg_snapshot_id": 8507307050998070331
     },
     {
       "path": "entity_links.json",
       "table": "gold.entity_links",
       "format": "json",
-      "rows": 205,
-      "bytes": 133645,
-      "sha256": "08f53435e66fc078790d774c0ab6dc542eced8b5781ddf3dbe653119f5301c26",
-      "iceberg_snapshot_id": 4489678285943825817
+      "rows": 214,
+      "bytes": 139799,
+      "sha256": "ff665b5d4332825c3eeadc310a83f4770310890be8bc21baef97697893b19e9f",
+      "iceberg_snapshot_id": 8507307050998070331
     },
     {
       "path": "entity_resolution_summary.parquet",
@@ -385,26 +391,26 @@
       "format": "parquet",
       "rows": 5,
       "bytes": 4068,
-      "sha256": "8c1b8dd7a7cf191f625bfbfde4b36e2b722fa6cfb5db1d729799ad283eb4ecb9",
-      "iceberg_snapshot_id": 6923162017343270853
+      "sha256": "085a53fb5a4b45c4fc4985e3e04ffdb37dc91cd4f1422436bf106f876d6c0541",
+      "iceberg_snapshot_id": 7035684362211088138
     },
     {
       "path": "entity_resolution_summary.csv",
       "table": "gold.entity_resolution_summary",
       "format": "csv",
       "rows": 5,
-      "bytes": 612,
-      "sha256": "5f499d31ad34aaa7d9193b458a8703bfb911fb656dbe18726becfbfb356f986c",
-      "iceberg_snapshot_id": 6923162017343270853
+      "bytes": 613,
+      "sha256": "ed374e1b5123f6190ca9800db50da8acf34927e938ba30e5bd0428a5172a0711",
+      "iceberg_snapshot_id": 7035684362211088138
     },
     {
       "path": "entity_resolution_summary.json",
       "table": "gold.entity_resolution_summary",
       "format": "json",
       "rows": 5,
-      "bytes": 1429,
-      "sha256": "743e9553adfb90f578144e2071a4d6cb9fec0ac5c79b4762dc16ae937fb38404",
-      "iceberg_snapshot_id": 6923162017343270853
+      "bytes": 1430,
+      "sha256": "16bed0be6ba5fc6aa07c441c2191a0247895a1446e543eb4258c376fad51756a",
+      "iceberg_snapshot_id": 7035684362211088138
     },
     {
       "path": "breach_notifier_summary.parquet",
@@ -412,8 +418,8 @@
       "format": "parquet",
       "rows": 1,
       "bytes": 3891,
-      "sha256": "b8c8be47d1455ff7b3038c250a10d2f88a8ffb75b610964ea45a7337f2b4659e",
-      "iceberg_snapshot_id": 6356089172930088790
+      "sha256": "f3efd5a61db4db4637ce3bd10ad587416f6cf919fc41dff46aea4a1d7447a2f7",
+      "iceberg_snapshot_id": 5364628095457565299
     },
     {
       "path": "breach_notifier_summary.csv",
@@ -421,8 +427,8 @@
       "format": "csv",
       "rows": 1,
       "bytes": 312,
-      "sha256": "02a393f529b68321e05eb1ac77891252d4de1b846c7eb9c65698d1279a18adc7",
-      "iceberg_snapshot_id": 6356089172930088790
+      "sha256": "298d72d265509bcf829e39b41b1edcc46483b874bf8959e8397027477db6fbcc",
+      "iceberg_snapshot_id": 5364628095457565299
     },
     {
       "path": "breach_notifier_summary.json",
@@ -430,62 +436,62 @@
       "format": "json",
       "rows": 1,
       "bytes": 361,
-      "sha256": "13d7a5e6d96964d61b836f41b49d5dfdcf98c1632ef8b40ac9ba162af3324566",
-      "iceberg_snapshot_id": 6356089172930088790
+      "sha256": "9988909ee89c6aa779cd2cb48887abefbc6ee43e65affb1e5734dd89d17c8946",
+      "iceberg_snapshot_id": 5364628095457565299
     },
     {
       "path": "incidents.parquet",
       "table": "gold.incidents",
       "format": "parquet",
-      "rows": 93,
-      "bytes": 17612,
-      "sha256": "5b70a4e36ccf1fa1baea80d062c5580be2266b5fe9dc9be3f39a2ed69121aea9",
-      "iceberg_snapshot_id": 1710826343477195676
+      "rows": 96,
+      "bytes": 18045,
+      "sha256": "98a4e13cb15730f677437d5409bf6fe041ef6356b9f396d5017be124864f1a33",
+      "iceberg_snapshot_id": 7944494860988155782
     },
     {
       "path": "incidents.csv",
       "table": "gold.incidents",
       "format": "csv",
-      "rows": 93,
-      "bytes": 45115,
-      "sha256": "9da79bb352f16a0eccc23aa3fd6611b2f8957dad88499ac440bbf1949e19aa9d",
-      "iceberg_snapshot_id": 1710826343477195676
+      "rows": 96,
+      "bytes": 46525,
+      "sha256": "6e9b5f98f881f4cdc560717fb9d52ff750f43b51f4abf9e47b735439ee8c5af6",
+      "iceberg_snapshot_id": 7944494860988155782
     },
     {
       "path": "incidents.json",
       "table": "gold.incidents",
       "format": "json",
-      "rows": 93,
-      "bytes": 81927,
-      "sha256": "624545cd71fe8cfc814fb9bc535cea60e618a53e8f53cbf7a6180ecd97959032",
-      "iceberg_snapshot_id": 1710826343477195676
+      "rows": 96,
+      "bytes": 84534,
+      "sha256": "77cf69bffd28294642820023605b7cb3f94534a578ceebead5151852d8fac175",
+      "iceberg_snapshot_id": 7944494860988155782
     },
     {
       "path": "incident_filings.parquet",
       "table": "gold.incident_filings",
       "format": "parquet",
-      "rows": 129,
-      "bytes": 20806,
-      "sha256": "9e3a48691ea73c49c5f833c56ea1b25e7943690d855bc692c96e000f7c2a6476",
-      "iceberg_snapshot_id": 3434298653331283225
+      "rows": 132,
+      "bytes": 21275,
+      "sha256": "63ead4a2b01bdacd6ccd1d342adb715af7bfb34fbdeddbc872f7e61d4612c558",
+      "iceberg_snapshot_id": 6626104795028825062
     },
     {
       "path": "incident_filings.csv",
       "table": "gold.incident_filings",
       "format": "csv",
-      "rows": 129,
-      "bytes": 65839,
-      "sha256": "cd03747ab66561daa0df04f7ba311a58b7e5dc309377b6d4a9d911e4e9146f16",
-      "iceberg_snapshot_id": 3434298653331283225
+      "rows": 132,
+      "bytes": 67353,
+      "sha256": "db8d1432aed9c56157f25e1ffa7d595fbeab04f555165211a5a2f2097c6586f8",
+      "iceberg_snapshot_id": 6626104795028825062
     },
     {
       "path": "incident_filings.json",
       "table": "gold.incident_filings",
       "format": "json",
-      "rows": 129,
-      "bytes": 113681,
-      "sha256": "17017b8c3d3098766ef9dbca6e5bde8d4f0d82696d999a5f54e8ade89b58f8bd",
-      "iceberg_snapshot_id": 3434298653331283225
+      "rows": 132,
+      "bytes": 116314,
+      "sha256": "7623d2a1fe62ecbb27730fa0ecffd5cebae25356399fb90e0e998e65f5ac9aba",
+      "iceberg_snapshot_id": 6626104795028825062
     },
     {
       "path": "corrections_log.parquet",
@@ -494,7 +500,7 @@
       "rows": 0,
       "bytes": 1499,
       "sha256": "e6169eb107109e86e3291c34ce77d27dcd028d934c41a0423e500d25d9e17f7c",
-      "iceberg_snapshot_id": 4458941198841271684
+      "iceberg_snapshot_id": 8478717964051326281
     },
     {
       "path": "corrections_log.csv",
@@ -503,7 +509,7 @@
       "rows": 0,
       "bytes": 101,
       "sha256": "4acaeaf66b9ad7032f9a5fce7d7ed25e7611d237f129c07465365bd40875e4ac",
-      "iceberg_snapshot_id": 4458941198841271684
+      "iceberg_snapshot_id": 8478717964051326281
     },
     {
       "path": "corrections_log.json",
@@ -512,7 +518,43 @@
       "rows": 0,
       "bytes": 3,
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "iceberg_snapshot_id": 4458941198841271684
+      "iceberg_snapshot_id": 8478717964051326281
+    },
+    {
+      "path": "kev_vendor_advisories.parquet",
+      "table": "gold.kev_vendor_advisories",
+      "format": "parquet",
+      "rows": 8,
+      "bytes": 7299,
+      "sha256": "28bad2c99a1120588c8f3cfe224b63a92e0dbf5c8e73faf2cc8a4cf88998dc30",
+      "iceberg_snapshot_id": 2269194241374021773
+    },
+    {
+      "path": "kev_vendor_advisories.csv",
+      "table": "gold.kev_vendor_advisories",
+      "format": "csv",
+      "rows": 8,
+      "bytes": 4682,
+      "sha256": "e491e5117245b7d60e7b7a570b88362225599dab162212293ea5fb96551d999b",
+      "iceberg_snapshot_id": 2269194241374021773
+    },
+    {
+      "path": "kev_vendor_advisories.json",
+      "table": "gold.kev_vendor_advisories",
+      "format": "json",
+      "rows": 8,
+      "bytes": 7190,
+      "sha256": "f44a76a1bed45d070919ef161d3b3215cbbe730b5bb505cbda886c9a69b03567",
+      "iceberg_snapshot_id": 2269194241374021773
+    },
+    {
+      "path": "stix-bundle.json",
+      "table": "stix.bundle",
+      "format": "stix",
+      "rows": 447,
+      "bytes": 587476,
+      "sha256": "61d88e40d0d5acc31f6ebeb25d9680116bedd73a0aa7c2116f8a2c943fdf71ca",
+      "iceberg_snapshot_id": null
     }
   ]
 }

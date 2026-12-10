@@ -14,14 +14,14 @@
  },
  {
   "vendor_group": "all_other_vendors",
-  "kev_count": 1625,
-  "ransomware_known": 306,
-  "ransomware_share": 0.1883,
-  "recent_cves": 787,
+  "kev_count": 1665,
+  "ransomware_known": 308,
+  "ransomware_share": 0.185,
+  "recent_cves": 827,
   "median_days_to_kev": 8.0,
-  "p25_days_to_kev": 0.5,
+  "p25_days_to_kev": 1.0,
   "p75_days_to_kev": 88.0,
-  "share_within_7_days": 0.4854,
+  "share_within_7_days": 0.4921,
   "time_to_kev_published_since": "2021-11-03",
   "sources": "cisa-kev;nvd;vendor-resolution"
  }

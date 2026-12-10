@@ -421,9 +421,16 @@
  },
  {
   "month": "2026-11-01",
-  "kev_added": 15,
+  "kev_added": 44,
   "security_vendor_kev_added": 4,
-  "security_vendor_share": 0.2667,
+  "security_vendor_share": 0.0909,
+  "sources": "cisa-kev;vendor-resolution"
+ },
+ {
+  "month": "2026-12-01",
+  "kev_added": 11,
+  "security_vendor_kev_added": 0,
+  "security_vendor_share": 0.0,
   "sources": "cisa-kev;vendor-resolution"
  }
 ]

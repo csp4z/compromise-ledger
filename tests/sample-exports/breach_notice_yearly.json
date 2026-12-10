@@ -166,17 +166,17 @@
  },
  {
   "year": 2026,
-  "notices": 179,
-  "cyberattacks": 118,
-  "ransomware": 68,
-  "ransomware_share": 0.3799,
-  "discover_measured": 167,
-  "median_days_to_discover": 6.0,
-  "notify_measured": 179,
-  "median_days_to_notify": 99.0,
-  "share_notified_after_30_days": 0.8939,
-  "residents_affected": 2564692,
-  "latest_notice_on": "2026-11-09",
+  "notices": 204,
+  "cyberattacks": 132,
+  "ransomware": 73,
+  "ransomware_share": 0.3578,
+  "discover_measured": 192,
+  "median_days_to_discover": 5.0,
+  "notify_measured": 204,
+  "median_days_to_notify": 92.0,
+  "share_notified_after_30_days": 0.8676,
+  "residents_affected": 4393232,
+  "latest_notice_on": "2026-12-01",
   "sources": "wa-breach-notices"
  }
 ]
