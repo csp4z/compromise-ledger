@@ -40,7 +40,7 @@ actor, organization and vendor profiles, STIX 2.1 bundles, and a TAXII 2.1 feed.
 | Doc | What's in it |
 | --- | --- |
 | [Visual tour](docs/OVERVIEW.md) | The project in diagrams and plain language: what it does, how it works, the roadmap |
-| [Project brief](docs/PROJECT_BRIEF.md) | Why this exists, scope, and constraints |
+| [Project brief](docs/PROJECT_BRIEF.md) | Why this exists — scope and constraints |
 | [Architecture](docs/ARCHITECTURE.md) | Every component: what it does, can do, and why it's there |
 | [Roadmap](docs/ROADMAP.md) | Phases, deliverables, and phase gates |
 | [Development](docs/DEVELOPMENT.md) | Runtime profiles and environment setup |
