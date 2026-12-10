@@ -220,13 +220,6 @@ host gave no clear answer, including hosts of Ivanti, SonicWall and WatchGuard.
 Intel, Oracle) cannot be discovered by the standard method. They came from public lists, searches and
 advisory pages, so others may have been missed.
 
-## Suggested corrections to ADR 0009
-
-- It says only Palo Alto Networks and Trend Micro publish CSAF among the security vendors. **Fortinet does
-  too**, without provider metadata.
-- Trend Micro's documents carry a CC BY 4.0 notice, which the ADR does not mention.
-- The three Palo Alto Networks bulletins sampled declare CSAF **2.1**; the ADR and crawler describe 2.0.
-
 ## How it was checked
 
 - **Lists:** the [BSI lister](https://wid.cert-bund.de/.well-known/csaf-aggregator/aggregator.json),

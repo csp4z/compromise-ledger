@@ -81,13 +81,12 @@ exploited. Gold joins the list to incidents by accession number, so the whole in
 | `third_party` | The vendor's name, **only when the filing itself names it**. Otherwise empty. |
 | `note` | What the filing says, in a sentence. No quotes beyond a few words, and no names of people. |
 
-The parser sees only EDGAR's search metadata, not filing text, so nothing finds these
-automatically: read each new Item 8.01 incident's filing and add a row when it fits. `make check`
-validates the file (`pipelines/tests/test_third_party.py`).
+The parser sees only EDGAR's search metadata, not filing text, so nothing finds these automatically:
+read each new Item 8.01 incident's filing and add a row when it fits.
 
 ## Changing seeds
 
 - Add a vendor when a source introduces a new name: check `ops.unresolved_vendor_names` after
   `ledger resolve`.
 - Cite a source for every `true`, and give the reason for any borderline call.
-- `make check` validates both files (`pipelines/tests/test_resolve.py`).
+- `make check` validates the files (`pipelines/tests/test_resolve.py`, `test_third_party.py`).

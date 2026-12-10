@@ -58,7 +58,7 @@ kind of input is one field in `ledger_crawl.inputs` and one provider in
 `ledger_pipelines.inputs`.
 
 Use `ctx.seen` to skip what is already stored: the first crawl then resumes where it stopped
-after a failure, and later crawls fetch only what is new. Two rules keep such a source healthy:
+after a failure, and later crawls fetch only what is new. Four rules keep such a source healthy:
 
 - **Never return nothing.** Health checks fail an empty crawl, so always fetch something:
   `epss` re-reads the newest listing date, and `cve-list` re-reads a twenty-eighth of its
@@ -70,7 +70,7 @@ after a failure, and later crawls fetch only what is new. Two rules keep such a 
   recorded as `partial`, its documents are still parsed, the skipped items keep their last good
   data, and `ledger check` reports them. Raise instead when most items fail: then the source
   itself is down. `nvd-cve-counts` does this per vendor.
-- **Slow sources** can wait longer for a response with `timeout_seconds` (default 30).
+- **Give slow sources time.** They can wait longer for a response with `timeout_seconds` (default 30).
 
 ## Documents whose text may not be kept
 

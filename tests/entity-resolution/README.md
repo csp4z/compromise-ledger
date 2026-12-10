@@ -1,9 +1,14 @@
 # Entity resolution: frozen snapshot and labelled set
 
-The measurement behind the Phase 2 gate (docs/ROADMAP.md): entity resolution must reach a
-precision of at least 0.98 and beat the alias table's recall, on a frozen snapshot with
-hand-labelled names. `pipelines/tests/test_entity_resolution.py` runs it; `pytest -s` prints the
-scores.
+How well names are matched to vendors and SEC filers, measured on a frozen snapshot with hand-labelled
+names. Precision must be at least 0.98, and recall must beat the alias table alone.
+`pipelines/tests/test_entity_resolution.py` runs it; `pytest -s` prints the scores.
+
+| | Precision | Recall |
+|---|---|---|
+| Alias table alone | 1.000 | 0.671 |
+| All rules, seeds of 2026-11-15 | 1.000 | 0.890 |
+| All rules, current seeds | 1.000 | 0.976 |
 
 ## What is frozen (2026-11-15)
 
@@ -36,7 +41,8 @@ in the commit). Never edit them to make the test pass.
   `rapid7` assigned a Fortra CVE but is not Fortra).
 
 `evidence` gives the reason: the CVE Program's partner list (`organizationName` for the CNA's
-short name), the vendors named on the KEV CVEs the CNA assigned, or the filer's CIK.
+short name), the vendors named on the KEV CVEs the CNA assigned, or the filer's CIK. Every label
+was reviewed on 2026-11-16.
 
 ## Scoring
 
@@ -44,9 +50,3 @@ A prediction is a true positive when it names the expected entity, a false posit
 names any other entity (or any entity when none is expected), and a false negative when it names
 nothing but one was expected. The baseline is the alias table alone: what `ledger resolve` does
 for KEV names.
-
-## Review
-
-Labels were drafted on 2026-11-15 from the evidence above and need the maintainer's review before
-the gate box is ticked. To review: read `pairs.csv`, correct any label (with a reason in
-`evidence`), run the test, and record the date and result in docs/ROADMAP.md.

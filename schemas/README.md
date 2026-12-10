@@ -55,23 +55,18 @@ go through the vendor alias table instead.
   `ProductMention` rows. A resolution step maps them through the alias table in `data/seeds/`
   to `Vendor`, `Product`, and `has` relationships, and publishes the names it can't resolve.
 
-## Planned: flaws and incidents without a CVE
+## Planned: flaws without a CVE
 
-Phase 1a sources (KEV, NVD) always have a CVE, so `Vulnerability` is keyed by `cve_id` for now.
-Later sources won't: vendor advisories without a CVE, and flaws reported by researchers or the
-media that the vendor never acknowledged. When the first such source is added, these changes
-come with it, all of them additive:
+`Vulnerability` is keyed by `cve_id`, because every source so far has one. When the first source without
+CVEs is added, these additive changes come with it:
 
-- `cve_id` becomes optional, and records without one are keyed by another identifier: a vendor
-  advisory ID, a GHSA ID, or a project-assigned key for media reports. These formats can't
-  collide with CVE IDs, so existing IDs are unaffected.
-- When a CVE is assigned later, the two records are linked with a STIX `duplicate-of`
-  relationship and merged in gold.
-- Vulnerabilities get the same `claimed` / `reported` / `confirmed` status as incidents
-  (see [DATA_POLICY.md](../docs/DATA_POLICY.md#claims-vs-confirmed-facts)): a media report alone
-  is `reported`; a vendor advisory, CVE, or KEV entry is `confirmed`.
-- A vendor that was itself breached is an `Incident` with the vendor as the victim
-  organization, not a `Vulnerability`.
+- `cve_id` becomes optional, and other records are keyed by a vendor advisory ID, a GHSA ID, or a
+  project-assigned key. These can't collide with CVE IDs, so existing IDs don't change.
+- A CVE assigned later is linked with a STIX `duplicate-of` relationship and merged in gold.
+- Vulnerabilities get the same [status](../docs/DATA_POLICY.md#claims-vs-confirmed-facts) as incidents:
+  a media report alone is `reported`; a vendor advisory, CVE, or KEV entry is `confirmed`.
+
+A vendor that was itself breached is an `Incident` with the vendor as the victim, not a `Vulnerability`.
 
 ## Changing a schema
 
