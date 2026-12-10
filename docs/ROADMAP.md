@@ -361,6 +361,13 @@ until the corrections process has handled a real request, and none has arrived y
    and attaches a Syft SBOM and SLSA build provenance as attestations. The server pulls images by
    digest instead of building them. The README shows how to verify an image. Meets the second
    gate check.
+   **Built 2026-12-10**, not yet run: `.github/workflows/release.yml` publishes
+   `ghcr.io/csp4z/compromise-ledger-{api,job,caddy}`, tagged `sha-<commit>` and `main`, built
+   under QEMU for arm64. Signatures and the SBOM attestation are cosign's; provenance is
+   `actions/attest-build-provenance`. `make deploy` pulls the images for the checked-out commit,
+   checks each signature against the workflow's identity, and tags the verified digest as the
+   local name Compose already uses, so the Compose file is unchanged and `make up` still builds
+   locally. The gate check is ticked once the first images verify from the README's commands.
 2. **STIX 2.1 bundle export (M).** Generated from silver and gold after corrections, as
    ADR 0004 intends: vulnerabilities, vendor and organization identities, incidents, and the
    relationships between them, with provenance carried as external references and confidence.
@@ -384,7 +391,8 @@ anything that has to be shared. It is added when there are enough secrets to nee
 **Phase gate**
 
 - [ ] TAXII feed consumed successfully by OpenCTI or MISP.
-- [ ] Signed images and SBOMs verifiable from the README instructions.
+- [ ] Signed images and SBOMs verifiable from the README instructions. (Built 2026-12-10, awaiting
+  the first release run.)
 - [ ] Leak-site crawlers verified to fetch listing pages only (tests prove file links are never followed).
 
 ## Phase 4 — Scale and portability
