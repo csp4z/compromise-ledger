@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { REPO_URL, count, date, nvdUrl, percent } from '#lib/format.ts';
+	import { REPO_URL, count, date, days, nvdUrl, percent } from '#lib/format.ts';
 
 	let { data } = $props();
 	const vendor = $derived(data.vendor);
@@ -94,6 +94,23 @@
 		<a href="/method">How this is measured</a>.
 	</p>
 
+	{#if data.advisories}
+		{@const adv = data.advisories}
+		<h2>The vendor's own advisories</h2>
+		<p>
+			{vendor.name} publishes {count(adv.count)} machine-readable security advisories (CSAF), the
+			earliest from {date(adv.first)}. They cover {adv.kevCovered} of its {adv.kevTotal} KEV
+			entries{#if adv.kevCovered}: the advisory came before CISA's listing for {adv.before}, on
+			the same day for {adv.sameDay}, and after it for {adv.after}{#if adv.medianDaysBefore !== null},
+				a median of {days(adv.medianDaysBefore)} before{/if}{/if}.
+		</p>
+		<p class="small muted">
+			An entry with no advisory here may still have one on the vendor's website: only the CSAF
+			documents are counted. Days run from the advisory's first release to the day CISA listed the
+			flaw. Only the advisories' facts and links are kept, never their text.
+		</p>
+	{/if}
+
 	<h2>Products</h2>
 	<p>
 		{#each products as product, i (product.name)}{product.name} ({product.count}){i < products.length - 1
@@ -111,6 +128,7 @@
 					<th>Product</th>
 					<th>Ransomware</th>
 					<th class="num">Days from publication</th>
+					{#if data.advisories}<th>Vendor advisory</th>{/if}
 				</tr>
 			</thead>
 			<tbody>
@@ -121,6 +139,13 @@
 						<td>{entry.product_name}</td>
 						<td>{entry.kev_ransomware_use === 'known' ? 'Known' : '—'}</td>
 						<td class="num">{entry.days_to_kev ?? '—'}</td>
+						{#if data.advisories}
+							{@const adv = data.advisories.byCve[entry.cve_id]}
+							<td>
+								{#if adv?.advisory_url}<a href={adv.advisory_url}>{adv.advisory_tracking_id}</a>
+									<span class="muted">{date(adv.advisory_released)}</span>{:else}—{/if}
+							</td>
+						{/if}
 					</tr>
 				{/each}
 			</tbody>
