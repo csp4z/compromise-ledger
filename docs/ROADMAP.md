@@ -261,6 +261,13 @@ week or two, L longer.
    `gold.kev_vendor_advisories` matches each of the vendor's KEV entries to its earliest covering
    advisory and counts the days before CISA's listing, shown on the vendor's profile page.
    Palo Alto's documents are VEX, so CVEs its products are not affected by are kept apart.
+   First live run, 2026-12-10, into a scratch lake: 572 documents in under ten minutes, none
+   skipped, stored as 2.5 MB of reduced JSON with no notes, remediations, references, product
+   tree, or copyright text. 570 advisories (2012 to 2026): 470 per-CVE documents and 100
+   bulletins about third-party components, covering 3,185 affected CVEs, with 653 listed as not
+   affecting Palo Alto's products. Some KEV entries have no CSAF document (CVE-2024-0012), and
+   some advisories came the day CISA listed the flaw (CVE-2024-9474). The KEV timing numbers
+   come with the server's first run, which has the full KEV data.
 
 **Deferred until a trigger occurs**
 
