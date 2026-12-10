@@ -49,7 +49,8 @@
 				<tr>
 					<td>{date(incident.first_disclosed_on)}</td>
 					<td>
-						{incident.organization_name}{#if incident.tickers}<span class="muted ticker"
+						<a href={`/organizations/${incident.sec_cik}`}>{incident.organization_name}</a
+						>{#if incident.tickers}<span class="muted ticker"
 								>{incident.tickers.split(';').join(', ')}</span
 							>{/if}
 						{#if incident.via_third_party}<span

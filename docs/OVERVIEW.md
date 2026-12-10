@@ -5,7 +5,7 @@ engineering background is needed. Each section starts with the big picture and t
 and the [Technology map](#technology-map) names the open-source tools behind each part and why
 they were chosen.
 
-*State as of 2026-11-15. Numbers come from the live site, <https://cl.kuricove.com/>, which
+*State as of 2026-11-15 (roadmap updated 2026-12-10). Numbers come from the live site, <https://cl.kuricove.com/>, which
 refreshes every day.*
 
 **Contents:**
@@ -439,15 +439,15 @@ timeline
 ```mermaid
 flowchart LR
     accTitle: Phase 2 progress
-    accDescr: Completed steps are provenance, third-party incidents, CVE records, risk predictions, breach notices and Dagster; next are name matching, profile pages and vendor advisories.
+    accDescr: Completed steps are provenance, third-party incidents, CVE records, risk predictions, breach notices, Dagster and name matching; profile pages are next, then vendor advisories.
 
     P1["Source and date<br/>on every fact"]:::done --> P2["Mark breaches that<br/>happened at a supplier"]:::done
     P2 --> P3["CVE records and<br/>CISA risk ratings"]:::done
     P3 --> X1["Risk predictions<br/>EPSS"]:::done
     P3 --> X2["State breach<br/>notices"]:::done
     P3 --> X3["Daily scheduling<br/>with Dagster"]:::done
-    P3 --> P4["Match names across<br/>sources (in review)"]:::next
-    P4 --> P5["Vendor and company<br/>profile pages"]:::later
+    P3 --> P4["Match names across<br/>sources"]:::done
+    P4 --> P5["Vendor and company<br/>profile pages"]:::next
     P5 --> P6["Vendor security<br/>advisories"]:::later
 
     classDef done fill:#d1fae5,stroke:#047857,color:#064e3b
@@ -460,7 +460,7 @@ flowchart LR
 | Phase | Goal | Status | The gate to finish it |
 |---|---|---|---|
 | 1. Launch | Real data, a public dashboard, downloadable files | **Done** (closed 2026-11-12) | Site live; daily updates ran for two weeks without help; files match their checksums |
-| 2. Depth | Better data quality and richer exploration | **In progress**: 2 of 3 gate checks met | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
+| 2. Depth | Better data quality and richer exploration | **In progress**: all 3 gate checks met (2026-11-16); profile pages and vendor advisories still to do | Name matching measurably reduces duplicates; every fact carries its source (met); failures detected within a day (met) |
 | 3. Credibility | Work with professional security tools; harden the software supply chain | Planned | Feed read by OpenCTI or MISP; signed software verifiable from the README; leak-site collectors proven to fetch listings only |
 | 4. Scale | Run anywhere, including the cloud | Planned | A full cloud environment created and torn down with one command |
 

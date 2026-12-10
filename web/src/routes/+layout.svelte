@@ -7,6 +7,7 @@
 
 	const links = [
 		{ href: '/', label: 'Dashboard' },
+		{ href: '/vendors', label: 'Vendors' },
 		{ href: '/incidents', label: 'Incidents' },
 		{ href: '/breaches', label: 'Breaches' },
 		{ href: '/data', label: 'Data' },

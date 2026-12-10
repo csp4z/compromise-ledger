@@ -9,7 +9,12 @@
 	const cveShare = $derived(data.cveShare);
 	const topShare = $derived(cveShare.vendors[0]?.kev_share ?? 1);
 	const signals = $derived(data.signals);
+	const hasPage = $derived(new Set(data.vendorPages));
 </script>
+
+{#snippet vendorLink(slug: string, name: string)}
+	{#if hasPage.has(slug)}<a href={`/vendors/${slug}`}>{name}</a>{:else}{name}{/if}
+{/snippet}
 
 <svelte:head>
 	<title>Compromise Ledger: security vendors' own products in CISA KEV</title>
@@ -80,7 +85,7 @@
 		<tbody>
 			{#each data.leaderboard as vendor (vendor.slug)}
 				<tr>
-					<td>{vendor.name}</td>
+					<td>{@render vendorLink(vendor.slug, vendor.name)}</td>
 					<td class="num">{vendor.kev_count}</td>
 					<td class="bar-cell" aria-hidden="true">
 						<span class="bar" style:width={`${(vendor.kev_count / topCount) * 100}%`}></span>
@@ -120,7 +125,7 @@
 				{#each cveShare.vendors as vendor (vendor.slug)}
 					<tr>
 						<td>
-							{vendor.name}{#if vendor.is_security_vendor}<span class="security tag">security</span
+							{@render vendorLink(vendor.slug, vendor.name)}{#if vendor.is_security_vendor}<span class="security tag">security</span
 								>{/if}
 						</td>
 						<td class="num">{percent(vendor.kev_share, 1)}</td>
@@ -201,7 +206,7 @@
 			<tbody>
 				{#each signals.vendors as vendor (vendor.slug)}
 					<tr>
-						<td>{vendor.name}</td>
+						<td>{@render vendorLink(vendor.slug, vendor.name)}</td>
 						<td class="num">{vendor.kev_count}</td>
 						<td class="num">{vendor.automatable_total}</td>
 						<td class="num">{vendor.epss_unscored}</td>
@@ -241,7 +246,7 @@
 				<tr>
 					<td>{date(entry.kev_date_added)}</td>
 					<td><a href={nvdUrl(entry.cve_id)}>{entry.cve_id}</a></td>
-					<td>{entry.vendor_name}</td>
+					<td>{@render vendorLink(entry.vendor_slug, entry.vendor_name)}</td>
 					<td>{entry.product_name}</td>
 					<td>{entry.kev_ransomware_use === 'known' ? 'Known' : '—'}</td>
 					<td class="num">{entry.days_to_kev ?? '—'}</td>

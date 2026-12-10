@@ -238,6 +238,15 @@ week or two, L longer.
    more than once, and 17 SEC-incident companies that also filed a notice.
 5. **Vendor and organization profile pages (M).** Each organization page shows the incident
    status, the filings, the third-party mark, and the corrections link.
+   **Built 2026-12-10**, from the existing gold exports (no new table): `/vendors` lists every
+   vendor with KEV entries, a CVE count, or a link from an incident. `/vendors/<slug>` shows its
+   KEV entries and products, its CVE share and signals where measured, the names its CNA goes
+   by, and its SEC filer. `/organizations/<cik>` shows each incident with its status, filings,
+   and third-party mark, the vendor it also is, and other companies' incidents that name it as
+   the third party. Each page has a corrections link that quotes the record's ID. A company and a
+   vendor are linked only at a match confidence of 85 or more, which every rule allowed for SEC
+   and third-party names meets; organization pages carry `noindex`. The dashboard and incident
+   list link to the profiles.
 6. **CSAF 2.0 crawler (L).** Start with a handful of security vendors, checking each provider's
    terms; metadata and links only, never advisory text.
 
