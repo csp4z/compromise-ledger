@@ -47,11 +47,11 @@ Crawler plugins (`fetch → RawDocument`) write content-addressed blobs and a `b
 - `make check` — everything CI runs on Python code: `make lint`, `make typecheck`, `make test`
 - `make format` — apply ruff fixes and formatting
 - `uv run ledger sources` · `uv run ledger crawl <id>` · `uv run ledger parse <id>` · `uv run ledger resolve` — list sources, fetch into bronze, parse the latest raw document into silver, map vendor names to `data/seeds/` (settings: `CL_*`, see docs/DEVELOPMENT.md)
-- `uv run ledger build gold` · `uv run ledger export` — apply corrections and build `gold.*` from `pipelines/sql/gold/`; export rebuilds gold, then writes Parquet/CSV/JSON, the STIX bundle (mapping: docs/STIX.md), and `datasets.json`
+- `uv run ledger build gold` · `uv run ledger export` — apply corrections and build `gold.*` from `pipelines/sql/gold/`; export rebuilds gold, then writes Parquet/CSV/JSON, the STIX bundle and the versions behind the TAXII feed (docs/STIX.md), and `datasets.json`
 - `uv run ledger corrections` — validate `data/corrections/corrections.csv` and find each correction's target (see `data/corrections/README.md`)
 - `uv run ledger check [--notify]` · `uv run ledger run daily` — health checks over `ops.crawl_runs`; the daily job runs every step, then checks and alerts
 - `make schemas` — regenerate `schemas/json/` after changing a model (a test fails if it's stale)
-- `make api` — serve the read-only API (FastAPI over the gold exports; docs at `/docs`)
+- `make api` — serve the read-only API (FastAPI over the gold exports; docs at `/docs`, TAXII 2.1 at `/taxii2/`)
 - `make web` — build the static site into `web/build/` from the local export. In `/web`: `pnpm dev`, `pnpm check`, `pnpm build`; `CL_EXPORTS_DIR=../tests/sample-exports` builds from the committed sample. SvelteKit 3: config lives in `vite.config.ts`, and shared code is imported via `#lib/...` subpath imports with explicit `.ts` extensions (no `$lib`)
 - `make dagster` — the daily pipeline in Dagster locally (definitions in `orchestration/`; the server runs Dagster, ADR 0007). The `ledger` CLI stays the way to run single steps
 - `make up` / `make down` / `make logs` — the Compose stack (`deploy/compose/`, settings in `deploy/compose/.env`); `make up` builds the images locally. `make deploy` (the server) starts the published, signature-checked images for the checked-out commit instead; server setup in docs/SELF_HOSTING.md

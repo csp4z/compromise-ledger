@@ -1,12 +1,36 @@
-# STIX 2.1 bundle
+# STIX 2.1 bundle and TAXII feed
 
-Every export includes `stix-bundle.json`: the dataset as one [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html)
+The same STIX objects are published in two ways: one file, replaced daily, and a
+[TAXII 2.1 feed](#taxii-21-feed) that sends only what changed. Every export includes `stix-bundle.json`: the dataset as one [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html)
 bundle, for threat-intelligence tools. Download it from
 <https://cl.kuricove.com/files/stix-bundle.json>; `datasets.json` lists its checksum and object count.
 
 It is a projection of the gold tables ([ADR 0004](adr/0004-stix-aligned-columnar-model.md)), built by
-`pipelines/src/ledger_pipelines/stix.py` after corrections are applied. The same data always
-gives the same file.
+`pipelines/src/ledger_pipelines/stix.py` after corrections are applied.
+
+## TAXII 2.1 feed
+
+| | |
+|---|---|
+| Discovery URL | `https://cl.kuricove.com/taxii2/` |
+| API root | `https://cl.kuricove.com/taxii2/ledger/` |
+| Collection ID | `357a2658-8100-4aa0-a649-2c339b66e393` (alias `compromise-ledger`) |
+| Authentication | None. The feed is read-only |
+
+In **OpenCTI**, add a TAXII feed under Data → Ingestion with version 2.1, the API root as its URL,
+the collection ID, and no authentication. Any other TAXII 2.1 client works the same way.
+
+The server implements every read endpoint of TAXII 2.1 with its filters. It returns at most 1,000
+objects at a time and keeps the latest version of each object only. The data changes once a day, so
+polling more often than hourly gains nothing.
+
+**Tested** with OASIS's [`taxii2-client`](https://github.com/oasis-open/cti-taxii-client) and with
+OpenCTI 7.261124.0, which behave as follows:
+
+- OpenCTI doesn't allow `duplicate-of` between organizations and logs an error for each. Everything
+  else is imported.
+- OpenCTI marks a withdrawn record revoked and replaces its name and description, but keeps its old
+  name as an alias, and its old links. Delete revoked entities to remove them completely.
 
 ## What is in it
 
@@ -48,12 +72,17 @@ CC BY 4.0, is a marking on every object, next to TLP:WHITE (TLP 2.0's CLEAR).
 
 - **IDs never change** for the same CVE, vendor, company, or filing.
 - **`created`** is the date of the event (the KEV listing, the first filing), or the start of
-  the dataset for objects without one. **`modified`** is the latest of the source's last crawl, a
-  correction to the record, and the last change to this mapping. It can move when nothing else
-  in the object did.
-- **A withdrawn record is absent** from the next bundle; no `revoked` object is published for
-  it. Replace your copy with each new bundle rather than merging into it, or a withdrawn
-  record will stay. `corrections_log` lists the IDs of withdrawn records.
+  the dataset for objects without one. **`modified`** is the export that first published this
+  version. It moves only when the object's content changes: a source fetched again with the same
+  facts is not a new version, so the provenance's crawl time is that of the published version
+  ([ADR 0010](adr/0010-published-stix-versions.md)).
+- **A withdrawn record is revoked in the feed:** subscribers receive a last version with
+  `"revoked": true` and none of its former content. This covers records removed by a
+  [correction](../CORRECTIONS.md), their relationships, and a withdrawn organization's incidents.
+- **A withdrawn record is absent from the bundle.** Replace your copy with each new bundle rather
+  than merging into it. `corrections_log` lists the IDs of withdrawn records.
+- **Objects can also leave without being revoked**, when a source drops them, and `software` can't be
+  revoked in STIX. Reload the whole feed now and then if that matters to you.
 
 ## Validation
 

@@ -190,7 +190,8 @@ The lakehouse is the single source of truth. Every store to its right is a **pro
 - **Does:** serves STIX data in the protocol threat-intel platforms (OpenCTI, MISP) consume.
 - **Can:** let security teams subscribe to the feed directly.
 - **Serves:** real-world interoperability with practitioner tooling.
-- **Phase:** 3 · **Profile:** standard, full
+- **How:** read-only endpoints in the API at `/taxii2/`, with one collection, over the exported `stix_versions.parquet` ([STIX.md](STIX.md)). `ops.stix_versions` remembers what was published and when, so subscribers get only changes and withdrawals ([ADR 0010](adr/0010-published-stix-versions.md), proposed).
+- **Phase:** 3 (built 2026-12-10) · **Profile:** all
 
 ## 8. Presentation
 

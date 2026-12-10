@@ -48,7 +48,7 @@ All images are built for both `linux/amd64` and `linux/arm64`, so the stack runs
 /crawlers      crawler SDK (/crawlers/sdk) and plugins (one package per source)
 /pipelines     parsing, enrichment, and transformation jobs; gold views as SQL files
 /schemas       STIX-aligned data contracts (versioned)
-/api           FastAPI service (REST; later GraphQL, TAXII)
+/api           FastAPI service (REST, TAXII 2.1; later GraphQL)
 /web           SvelteKit site, prerendered from the gold exports (ADR 0005)
 /data/seeds    curated reference data (security-vendor list, vendor aliases), changed through PRs
 /data/corrections  accepted correction requests (see CORRECTIONS.md)

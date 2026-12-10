@@ -387,11 +387,22 @@ until the corrections process has handled a real request, and none has arrived y
    objects (1,821 vulnerabilities, 741 products, 380 identities, 96 incidents, 2,642
    relationships, 10 MB), and OASIS's validator finds no errors. An incident that happened at a
    supplier is linked to the filer with `related-to`, never `targets`. Importing it into
-   OpenCTI or MISP is checked in step 3. Open for step 3: a withdrawn record is absent from the
-   bundle but not `revoked`, and a feed's subscribers would need that.
+   OpenCTI or MISP is checked in step 3.
 3. **TAXII 2.1 feed (M).** Read-only, serving the STIX bundle as one collection from the
    existing API, so no new service is added. Verified by a one-off OpenCTI or MISP run on a
    machine other than the server, recorded here. Meets the first gate check.
+   **Built and verified 2026-12-10** (schema 0.15.0): the API serves the feed at `/taxii2/`
+   ([how to subscribe](STIX.md#taxii-21-feed)). `ops.stix_versions` remembers what was published
+   and when, so subscribers get only what changed, and a withdrawn record reaches them as
+   `revoked` ([ADR 0010](adr/0010-published-stix-versions.md), proposed). OpenCTI 7.261124.0, in a
+   disposable VM on a development machine, subscribed through the project's Caddy and API
+   images and read all 5,686 objects of that day's live export: 1,821 vulnerabilities, 741
+   products, 380 organizations, and 96 incidents, matching the export. It refused only the
+   `duplicate-of` links between organizations, a type it doesn't allow there. It then applied a
+   changed record and two withdrawn organizations with their incidents. Three problems found on
+   the way are fixed: `taxii2-client` paged the manifest forever, addresses without a
+   trailing slash were redirected to a wrong one behind Caddy, and OpenCTI merged withdrawn
+   organizations because they shared a name.
 4. **Public status page (S).** Crawler freshness from `ops.crawl_runs`, prerendered with the
    site. The observability stack (Prometheus, Grafana, Loki) waits for a need the status page
    and ntfy alerts can't meet.
@@ -406,7 +417,8 @@ anything that has to be shared. It is added when there are enough secrets to nee
 
 **Phase gate**
 
-- [ ] TAXII feed consumed successfully by OpenCTI or MISP.
+- [x] TAXII feed consumed successfully by OpenCTI or MISP. (OpenCTI 7.261124.0, 2026-12-10, from a
+  local copy of the live export.)
 - [x] Signed images and SBOMs verifiable from the README instructions. (Verified 2026-12-10 on
   the first published images, commit `76f01a6`.)
 - [ ] Leak-site crawlers verified to fetch listing pages only (tests prove file links are never followed).

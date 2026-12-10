@@ -25,10 +25,12 @@ Live now:
 - **Open data** — every published table as Parquet, CSV, and JSON, with a checksummed manifest.
 - **STIX 2.1 bundle** — vulnerabilities, vendors, products and incidents for threat-intelligence
   tools ([what is in it](docs/STIX.md)).
+- **TAXII 2.1 feed** — the same objects as a subscription, for tools such as OpenCTI
+  ([how to subscribe](docs/STIX.md#taxii-21-feed)).
 - **REST API** — read-only, with OpenAPI docs.
 
-Planned (see the [roadmap](docs/ROADMAP.md)): a TAXII 2.1 feed, a public status
-page, more incident sources, and trends by sector and threat actor.
+Planned (see the [roadmap](docs/ROADMAP.md)): a public status page, more incident
+sources, and trends by sector and threat actor.
 
 ## Principles
 
