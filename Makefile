@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help dev lint format typecheck test check schemas sample-exports web api dagster up down logs schedule unschedule
+.PHONY: help dev lint format typecheck test check schemas sample-exports web api dagster up deploy down logs schedule unschedule
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -45,6 +45,9 @@ COMPOSE := docker compose -f deploy/compose/compose.yaml
 
 up: ## Build and start the lite stack (Caddy, API, daily job); settings in deploy/compose/.env
 	$(COMPOSE) up -d --build
+
+deploy: ## Server: start the stack from this commit's published, signature-checked images
+	deploy/scripts/deploy.sh
 
 down: ## Stop the stack (data volumes are kept)
 	$(COMPOSE) down
