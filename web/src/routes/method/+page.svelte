@@ -53,8 +53,12 @@
 		publish in the OASIS CSAF format: each advisory's ID, first release and latest revision, and
 		the CVEs it covers, with the vendor's highest CVSS score and a link to the document. Advisory
 		text is the vendor's copyright, so each document is reduced to these facts before anything is
-		stored. Of the curated security vendors, only Palo Alto Networks publishes CSAF and allows it
-		to be collected; Trend Micro publishes it, but its terms forbid automated access.
+		stored. Of the curated security vendors, Palo Alto Networks, Fortinet, and Trend Micro publish
+		CSAF, and only Palo Alto Networks' is collected: Trend Micro's terms forbid automated access,
+		and Fortinet's robots.txt disallows the links to its files. Each KEV entry of Palo Alto
+		Networks links to the earliest advisory covering it. Palo Alto Networks assigns its own CVE
+		IDs, so an advisory's release date is usually the CVE's publication date, which Time to KEV
+		below already measures.
 	</li>
 </ul>
 <p>All are fetched daily. Every row in the downloads names its source, crawl time, and license.</p>
@@ -166,15 +170,6 @@
 		violation. The notifier is the owner of the data, which is not always the organization that
 		was breached, and one breach at a service provider can produce many notices. Only breaches
 		involving more than 500 Washington residents are in the data.
-	</dd>
-	<dt>Vendor advisory before KEV listing</dt>
-	<dd>
-		For a vendor that publishes CSAF advisories, each of its KEV entries is matched to the earliest
-		advisory that lists the CVE with an affected or fixed product, and the days are counted from
-		that advisory's first release to the day CISA added the CVE. A VEX document can also list CVEs
-		that do not affect the vendor's products; those are not matched. An entry with no matching
-		advisory may still have been announced elsewhere, such as on the vendor's website, so the
-		count of entries without one is an upper bound on missing advisories, not a measure of them.
 	</dd>
 	<dt>Security-vendor share per month</dt>
 	<dd>

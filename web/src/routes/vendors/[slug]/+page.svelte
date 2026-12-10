@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { REPO_URL, count, date, days, nvdUrl, percent } from '#lib/format.ts';
+	import { REPO_URL, count, date, nvdUrl, percent } from '#lib/format.ts';
 
 	let { data } = $props();
 	const vendor = $derived(data.vendor);
@@ -99,15 +99,12 @@
 		<h2>The vendor's own advisories</h2>
 		<p>
 			{vendor.name} publishes {count(adv.count)} machine-readable security advisories (CSAF), the
-			earliest from {date(adv.first)}. They cover {adv.kevCovered} of its {adv.kevTotal} KEV
-			entries{#if adv.kevCovered}: the advisory came before CISA's listing for {adv.before}, on
-			the same day for {adv.sameDay}, and after it for {adv.after}{#if adv.medianDaysBefore !== null},
-				a median of {days(adv.medianDaysBefore)} before{/if}{/if}.
+			earliest from {date(adv.first)}. The KEV table below links each entry to the earliest
+			advisory that lists the flaw as affecting a product.
 		</p>
 		<p class="small muted">
 			An entry with no advisory here may still have one on the vendor's website: only the CSAF
-			documents are counted. Days run from the advisory's first release to the day CISA listed the
-			flaw. Only the advisories' facts and links are kept, never their text.
+			documents are counted. Only the advisories' facts and links are kept, never their text.
 		</p>
 	{/if}
 

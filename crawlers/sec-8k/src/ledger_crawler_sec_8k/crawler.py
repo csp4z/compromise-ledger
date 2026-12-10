@@ -10,6 +10,7 @@ import json
 from collections.abc import Iterator
 from datetime import date, timedelta
 from importlib.metadata import version
+from typing import Any, cast
 
 from ledger_crawl import CrawlContext, CrawlerMeta, FetchedDocument, RateLimit
 from ledger_schemas.types import SecForm
@@ -39,6 +40,18 @@ FORMS: tuple[SecForm, ...] = ("8-K", "8-K/A")
 # Filings can appear in the index a day or two after their filing date.
 OVERLAP = timedelta(days=3)
 MAX_RESULTS = 10_000  # EDGAR search can't page past this
+
+
+class SearchFailedError(Exception):
+    """EDGAR answered a search with an error report instead of results."""
+
+
+def search_error(data: Any) -> str | None:
+    """The error EDGAR reported in place of results, if any. It comes with status 200, so only
+    the body shows it: ``{"errorType": "ConnectionError", ...}`` and no ``hits``."""
+    if isinstance(data, dict) and "errorType" in data and "hits" not in data:
+        return str(cast("dict[str, Any]", data)["errorType"])
+    return None
 
 
 def search_params(
@@ -88,9 +101,14 @@ class Sec8kCrawler:
         offset = 0
         while True:
             doc = ctx.get(SEARCH_URL, params=search_params(phrase, form, start, end, offset))
+            # Reading the totals to page, and spotting an error report, is the only parsing a
+            # crawler does. An error report is never stored: the run fails, and the next one
+            # searches the same dates again.
+            data = json.loads(doc.body)
+            if (error := search_error(data)) is not None:
+                raise SearchFailedError(f"{phrase} in {form}: EDGAR search reported {error}")
+            hits = data["hits"]
             yield doc
-            # Reading the totals to page is the only parsing a crawler does.
-            hits = json.loads(doc.body)["hits"]
             total = hits["total"]["value"]
             if total > MAX_RESULTS:
                 raise ValueError(f"{phrase} in {form}: {total} hits, more than search can page")

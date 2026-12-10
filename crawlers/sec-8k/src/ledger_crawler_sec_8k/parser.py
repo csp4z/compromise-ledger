@@ -22,6 +22,8 @@ from ledger_schemas import Incident, Organization
 from ledger_schemas.types import SecItem
 from pydantic import BaseModel, ConfigDict, Field
 
+from ledger_crawler_sec_8k.crawler import search_error
+
 # The company's own filing: the disclosure itself is certain.
 ITEM_105_CONFIDENCE = 90
 # Also the company's own filing, but found by text match, so it may not describe a new incident:
@@ -102,7 +104,13 @@ class Sec8kParser:
     )
 
     def parse(self, body: bytes, ctx: ParseContext) -> Iterator[Organization | Incident]:
-        page = Page.model_validate(json.loads(body))
+        data = json.loads(body)
+        # Bronze holds one error report, stored on 2026-11-23 before the crawler refused them.
+        # It has no results to lose: the next crawl searched the same dates. Any other
+        # unexpected body still fails.
+        if search_error(data) is not None:
+            return
+        page = Page.model_validate(data)
         for hit in page.hits.hits:
             source = hit.source
             item = disclosure_item(source)

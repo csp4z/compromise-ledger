@@ -9,15 +9,17 @@ from ledger_crawl import FetchedDocument, ParseContext
 from ledger_crawl.registry import discover_crawlers, discover_parsers
 from ledger_crawl.testing import FIXED_NOW, Fixture, offline_context
 from ledger_crawler_sec_8k import SEARCH_URL, Sec8kCrawler, Sec8kParser, search_params
-from ledger_crawler_sec_8k.crawler import FORMS, OVERLAP, PHRASES, RULE_START
+from ledger_crawler_sec_8k.crawler import FORMS, OVERLAP, PHRASES, RULE_START, SearchFailedError
 from ledger_crawler_sec_8k.parser import ITEM_105_CONFIDENCE, ITEM_801_CONFIDENCE
 from ledger_schemas import Incident, Organization, make_id
+from pydantic import ValidationError
 
 FIXTURES = Path(__file__).parents[1] / "fixtures"
 IDENTIFIED = FIXTURES / "identified-incident-8k.json"
 CYBER = FIXTURES / "cybersecurity-incident-8k.json"
 AMENDMENTS = FIXTURES / "item-105-8ka.json"
 EMPTY = FIXTURES / "empty.json"
+SEARCH_ERROR = FIXTURES / "search-error.json"
 TODAY = FIXED_NOW.date()
 
 
@@ -134,6 +136,38 @@ def test_amendments_keep_their_form() -> None:
 
 def test_empty_page_yields_nothing() -> None:
     assert parse(EMPTY.read_bytes()) == []
+
+
+def test_error_report_fails_the_crawl_and_is_not_stored() -> None:
+    # EDGAR sent this with status 200 on 2026-11-23.
+    routes = {
+        **empty_routes(RULE_START),
+        url(PHRASES[0], "8-K/A", RULE_START): Fixture(SEARCH_ERROR),
+    }
+    crawler = Sec8kCrawler()
+    stored: list[FetchedDocument] = []
+    with (
+        offline_context(crawler.meta, routes) as ctx,
+        pytest.raises(SearchFailedError, match="ConnectionError"),
+    ):
+        stored.extend(crawler.fetch(ctx))
+    assert [d.body for d in stored] == [EMPTY.read_bytes()]
+
+
+def parse_stored(body: bytes) -> list[Organization | Incident]:
+    """Parse a body already in bronze, which the crawler may no longer accept."""
+    (doc, *_) = crawl(empty_routes(RULE_START))
+    ctx = ParseContext(Sec8kParser.meta, doc.raw, Sec8kCrawler.meta.license)
+    return list(Sec8kParser().parse(body, ctx))
+
+
+def test_parser_skips_a_stored_error_report() -> None:
+    assert parse_stored(SEARCH_ERROR.read_bytes()) == []
+
+
+def test_parser_still_fails_on_other_unexpected_bodies() -> None:
+    with pytest.raises(ValidationError):
+        parse_stored(b'{"results": []}')
 
 
 def test_registered_under_its_id() -> None:
