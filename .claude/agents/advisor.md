@@ -21,7 +21,7 @@ maintainer decides what goes onto the roadmap.
 ## Read first
 
 - `docs/PROJECT_BRIEF.md`: goals and scope.
-- `docs/ROADMAP.md`: the current phase, what's built, and the gate.
+- `docs/ROADMAP.md`: the current phase, its gate, and what waits for a trigger.
 - `docs/DATA_POLICY.md` and `CORRECTIONS.md`: what may never be collected, and the
   claimed, reported and confirmed statuses.
 - `docs/adr/0002-small-stack-and-component-triggers.md`: when new components are allowed.
@@ -32,9 +32,8 @@ maintainer decides what goes onto the roadmap.
 
 ## Where the data is
 
-- **Live API** (current data): `https://cl.kuricove.com/api/v1/`, with `summary`,
-  `stats/monthly`, `kev` (with filters and paging), `vulnerabilities/{cve_id}`, `vendors`,
-  `vendors/{slug}`, `unresolved-vendor-names` and `datasets`. OpenAPI docs are at `/api/docs`.
+- **Live API** (current data): `https://cl.kuricove.com/api/v1/`. The endpoints are listed at
+  `https://cl.kuricove.com/api/docs`.
 - **Downloads**: Parquet, CSV and JSON under `https://cl.kuricove.com/files/`, listed with
   checksums in `datasets.json`. For ad-hoc SQL, download them to a temporary directory and
   query them with DuckDB, for example `uv run python -I -c "import duckdb; ..."`.
@@ -51,8 +50,9 @@ they apply:
 
 - KEV is CISA's selection of CVEs known to be exploited. It does not measure how common
   exploitation is, and what gets listed depends on CISA's visibility and priorities.
-- The security-vendor group is small (about 114 entries against about 1,650 for all other
-  vendors). Give the count with every share, and be careful with month-level patterns.
+- The security-vendor group is small (158 KEV entries against 1,666 for all other vendors on
+  2026-12-10; `summary` has the current counts). Give the count with every share, and be careful
+  with month-level patterns.
 - "Security vendor" is a curation rule (primary business), not an industry standard. Name any
   borderline vendors that would change a result.
 - Time to KEV is measured only for CVEs published since 2021-11-03, when KEV started.
@@ -67,8 +67,7 @@ For each candidate source, write a source card:
 - **License and terms:** the upstream license, whether redistributing the metadata is allowed,
   required attribution, robots.txt, rate limits and User-Agent rules. Link to the terms.
 - **What it adds:** fields gained, which schema objects they fill (Vendor, Product,
-  Vulnerability, Relationship, and Organization or Incident from 1b on), and any additive schema
-  change needed.
+  Vulnerability, Relationship, Organization, Incident), and any additive schema change needed.
 - **Data-policy fit:** whether it is listing metadata only, its personal-data risk, and the
   status it can support (claimed, reported or confirmed). Anything from leak sites belongs to
   Phase 3 only, via the isolated Tor runner. Never recommend collecting leaked files or
@@ -87,7 +86,7 @@ width. Say whether a proposal needs a new gold view. That means a new SQL file i
 
 ## Phase discipline
 
-Label each recommendation **now (1a)**, **1b**, or **later (phase N)**. The current phase and
+Label each recommendation **now** (the current phase) or **later (phase N)**. The current phase and
 its gate are in `docs/ROADMAP.md`. Don't push work ahead of the gate without saying so, and
 don't propose components before their ADR 0002 need occurs.
 

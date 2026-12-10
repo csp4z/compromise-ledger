@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 - [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) — goals, scope, constraints.
 - [docs/ROADMAP.md](docs/ROADMAP.md) — the current phase and its gate. Work only on the current phase unless asked.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — components and when each is introduced.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — what runs today and what is planned.
 - [docs/DATA_POLICY.md](docs/DATA_POLICY.md) and [CORRECTIONS.md](CORRECTIONS.md) — hard rules on what may be collected, and how records are corrected.
 - [docs/adr/](docs/adr/) — accepted decisions. Don't contradict an ADR; propose a superseding one instead.
 
@@ -25,7 +25,7 @@ Guidance for Claude Code when working in this repository.
 
 ## Architecture in one paragraph
 
-Crawler plugins (`fetch → RawDocument`) write content-addressed blobs and a `bronze.raw_documents` Iceberg row. A crawler that is queried by another source's records declares `inputs` and `after`; the runner supplies them and orders the daily job. Parser plugins turn bronze into STIX-aligned `silver.*` tables. DuckDB SQL files in `pipelines/sql/gold/` build `gold.*`. Exporters publish Parquet/CSV/JSON plus a manifest. The API and web frontend read gold only. The lakehouse is the source of truth; everything downstream can be rebuilt. The catalog is PyIceberg `SqlCatalog` (SQLite) until ADR 0002's Lakekeeper trigger occurs.
+Crawler plugins (`fetch → RawDocument`) write content-addressed blobs and a `bronze.raw_documents` Iceberg row. A crawler that is queried by another source's records declares `inputs` and `after`; the runner supplies them and orders the daily job. Parser plugins turn bronze into STIX-aligned `silver.*` tables. DuckDB SQL files in `pipelines/sql/gold/` build `gold.*`. Exporters publish Parquet/CSV/JSON, a STIX bundle, and a manifest. The API and web frontend read those exports only. The lakehouse is the source of truth; everything downstream of bronze can be rebuilt, except `ops.stix_versions` (ADR 0010). The catalog is PyIceberg `SqlCatalog` (SQLite) until ADR 0002's Lakekeeper trigger occurs.
 
 ## Conventions
 
@@ -38,7 +38,7 @@ Crawler plugins (`fetch → RawDocument`) write content-addressed blobs and a `b
 - **Dependencies:** pin versions at least 14 days old. uv enforces this through `exclude-newer = "14 days"`, and Renovate through `minimumReleaseAge`; apply the same rule by hand to actions, hooks, and images.
 - **CI/Actions:** pin actions by commit SHA; keep `permissions:` least-privilege.
 - Images build for `linux/amd64` and `linux/arm64`, run as non-root, and have memory limits in Compose.
-- Keep docs accurate: if a change affects setup, architecture, or the roadmap, update the relevant doc in the same change. That includes the diagrams and numbers in [docs/OVERVIEW.md](docs/OVERVIEW.md), the non-technical visual tour (Mermaid; check new diagrams render before committing).
+- Keep docs accurate: if a change affects setup, architecture, or the roadmap, update the relevant doc in the same change. That includes the diagrams, numbers, and date in [docs/OVERVIEW.md](docs/OVERVIEW.md), the non-technical visual tour (Mermaid; check new diagrams render before committing).
 - **Git:** Conventional Commits, one concern per commit. While the project has a single maintainer, Claude commits directly to `main` when asked; the maintainer pushes. Revisit when there are outside contributors.
 
 ## Commands
