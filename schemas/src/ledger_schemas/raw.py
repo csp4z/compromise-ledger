@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ledger_schemas.types import HttpUrlStr, Sha256Hex, Slug, UtcDatetime
+from ledger_schemas.types import HttpUrlStr, ReductionId, Sha256Hex, Slug, UtcDatetime
 
 
 class RawDocument(BaseModel):
@@ -18,6 +18,14 @@ class RawDocument(BaseModel):
     http_status: int = Field(ge=100, le=599)
     content_type: str = Field(min_length=1, max_length=255)
     size_bytes: int = Field(ge=0)
+    reduced_by: ReductionId | None = Field(
+        default=None,
+        description=(
+            "When set, the stored body is not what the server sent but the output of this "
+            "projection (name/version), which keeps an allowlist of facts; the original body "
+            "was never stored (ADR 0009). Null: the body as served."
+        ),
+    )
 
     @property
     def blob_key(self) -> str:

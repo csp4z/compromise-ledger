@@ -80,3 +80,13 @@ SecForm = Literal["8-K", "8-K/A"]
 # 1.05: material cybersecurity incident. 8.01: other events, where most cyber disclosures have
 # gone since SEC staff guidance in May 2024.
 SecItem = Literal["1.05", "8.01"]
+
+# CSAF 2.0 document status (document.tracking.status).
+AdvisoryStatus = Literal["draft", "interim", "final"]
+# Traffic Light Protocol label of a published document: TLP 2.0 names, plus WHITE, which CSAF
+# 2.0 still uses for what TLP 2.0 calls CLEAR.
+TlpLabel = Literal["CLEAR", "WHITE", "GREEN", "AMBER", "AMBER+STRICT", "RED"]
+# CVSS specification version a score follows.
+CvssVersion = Literal["2.0", "3.0", "3.1", "4.0"]
+# A projection applied to a fetched body before it is stored (ADR 0009): name/version.
+ReductionId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9-]+/\d+$", max_length=64)]

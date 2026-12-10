@@ -2,6 +2,7 @@ from datetime import UTC, date, datetime, timedelta, timezone
 
 import pytest
 from ledger_schemas import (
+    Advisory,
     Correction,
     Incident,
     Organization,
@@ -188,6 +189,23 @@ def test_raw_document_blob_key() -> None:
         size_bytes=1234,
     )
     assert doc.blob_key == f"raw/cisa-kev/ab/{sha}"
+    assert doc.reduced_by is None  # the body as served, unless a projection says otherwise
+
+
+def test_raw_document_names_its_reduction() -> None:
+    fields = {
+        "id": "cd" + "0" * 62,
+        "source_id": "csaf",
+        "crawler_version": "0.1.0",
+        "url": "https://security.example.com/.well-known/csaf/2026/a.json",
+        "fetched_at": datetime(2026, 12, 10, tzinfo=UTC),
+        "http_status": 200,
+        "content_type": "application/json",
+        "size_bytes": 10,
+    }
+    assert RawDocument(**fields, reduced_by="csaf-facts/1").reduced_by == "csaf-facts/1"
+    with pytest.raises(ValidationError):
+        RawDocument(**fields, reduced_by="csaf facts")  # name/version only
 
 
 def test_product_mention_key_tolerates_any_names(provenance: Provenance) -> None:
@@ -225,3 +243,31 @@ def test_incident_keys_and_refs(provenance: Provenance) -> None:
         Incident(**{**incident.model_dump(exclude={"id"}), "organization_id": incident.id})
     with pytest.raises(ValidationError):
         Organization(sec_cik="885725", name="Short CIK", provenance=provenance)
+
+
+def test_advisory_key_refs_and_dates(provenance: Provenance) -> None:
+    vendor = Vendor(
+        slug="palo-alto-networks",
+        name="Palo Alto Networks",
+        is_security_vendor=True,
+        provenance=provenance,
+    )
+    advisory = Advisory(
+        vendor_id=vendor.id,
+        vendor_slug=vendor.slug,
+        tracking_id="CVE-2026-0250",
+        status="final",
+        version="1",
+        initial_release=datetime(2026, 5, 13, 16, tzinfo=UTC),
+        current_release=datetime(2026, 5, 13, 16, tzinfo=UTC),
+        tlp="CLEAR",
+        document_url="https://security.paloaltonetworks.com/.well-known/csaf/2026/cve-2026-0250.json",
+        cve_ids=["CVE-2026-0250"],
+        provenance=provenance,
+    )
+    assert advisory.id == make_id("x-ledger-advisory", "palo-alto-networks", "CVE-2026-0250")
+    data = advisory.model_dump(exclude={"id"})
+    with pytest.raises(ValidationError, match="vendor"):
+        Advisory(**{**data, "vendor_id": advisory.id})
+    with pytest.raises(ValidationError, match="before"):
+        Advisory(**{**data, "current_release": datetime(2026, 5, 1, tzinfo=UTC)})

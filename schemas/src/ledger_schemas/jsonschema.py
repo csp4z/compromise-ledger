@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from ledger_schemas import (
     SCHEMA_VERSION,
+    Advisory,
     BreachNotice,
     Correction,
     CrawlRun,
@@ -46,6 +47,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "epss_score": EpssScore,
     "breach_notice": BreachNotice,
     "entity_link": EntityLink,
+    "advisory": Advisory,
 }
 
 DEFAULT_OUT_DIR = Path(__file__).resolve().parents[2] / "json"

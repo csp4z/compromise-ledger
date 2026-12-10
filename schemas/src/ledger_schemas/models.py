@@ -13,6 +13,7 @@ from ledger_schemas.base import DomainObject
 from ledger_schemas.ids import id_type
 from ledger_schemas.provenance import Provenance
 from ledger_schemas.types import (
+    AdvisoryStatus,
     AttackType,
     BreachCause,
     CpeVendor,
@@ -20,8 +21,10 @@ from ledger_schemas.types import (
     CveId,
     CvssScorer,
     CvssSeverity,
+    CvssVersion,
     CweId,
     EntityType,
+    HttpUrlStr,
     IncidentStatus,
     Jurisdiction,
     NameKind,
@@ -39,6 +42,7 @@ from ledger_schemas.types import (
     SsvcExploitation,
     SsvcTechnicalImpact,
     StixId,
+    TlpLabel,
     UtcDatetime,
 )
 
@@ -375,4 +379,55 @@ class EntityLink(DomainObject):
             raise ValueError("set all of target_type, target_id, target_key and rule, or none")
         if self.target_id is not None and id_type(self.target_id) != "identity":
             raise ValueError("target_id must be an identity ID")
+        return self
+
+
+class Advisory(DomainObject):
+    """A vendor's security advisory, from its CSAF 2.0 document: identifiers, dates, and the
+    CVEs it covers, never its text (DATA_POLICY.md, ADR 0009). STIX has no advisory object; the
+    fields go in a project extension when exported.
+
+    ``initial_release`` is when the vendor first published the advisory, and
+    ``current_release`` its latest revision. A CSAF advisory may be a VEX document, which also
+    lists CVEs the vendor's products are not affected by: ``cve_ids`` are the CVEs with an
+    affected or fixed product, ``not_affected_cve_ids`` those whose products are all known not
+    affected. A CVE still under investigation is in neither. The CVSS fields
+    are the highest base score in the newest CVSS version the document uses, as the vendor
+    scored it.
+    """
+
+    stix_type = "x-ledger-advisory"
+
+    vendor_id: StixId
+    vendor_slug: Slug
+    tracking_id: str = Field(min_length=1, max_length=128, description="The vendor's advisory ID.")
+    title: str | None = Field(default=None, max_length=500)
+    status: AdvisoryStatus
+    version: str = Field(min_length=1, max_length=64)
+    initial_release: UtcDatetime
+    current_release: UtcDatetime
+    tlp: TlpLabel | None = None
+    document_url: HttpUrlStr = Field(description="The vendor's CSAF document.")
+    cve_ids: list[CveId] = Field(
+        default_factory=list[CveId], description="CVEs with an affected or fixed product."
+    )
+    not_affected_cve_ids: list[CveId] = Field(
+        default_factory=list[CveId],
+        description="CVEs whose listed products are all known not affected (VEX).",
+    )
+    cwe_ids: list[CweId] = Field(default_factory=list[CweId])
+    cvss_base_score: float | None = Field(default=None, ge=0, le=10)
+    cvss_version: CvssVersion | None = None
+    cvss_severity: CvssSeverity | None = None
+    provenance: Provenance
+
+    def natural_key(self) -> tuple[str, ...]:
+        return (self.vendor_slug, self.tracking_id)
+
+    @model_validator(mode="after")
+    def _refs_vendor(self) -> Self:
+        if id_type(self.vendor_id) != Vendor.stix_type:
+            raise ValueError("vendor_id must be a vendor (identity) ID")
+        if self.current_release < self.initial_release:
+            raise ValueError("current_release is before initial_release")
         return self
