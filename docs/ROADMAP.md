@@ -374,8 +374,8 @@ until the corrections process has handled a real request, and none has arrived y
    `make deploy` verified the images and started the stack with its health checks passing; it
    refused a checkout with local changes, a missing cosign, and a commit with no images. Stopping
    on a partly published commit left one new image tagged for Compose, so the script now verifies
-   all three before tagging any. The SBOM lists the amd64 image only. The server still runs
-   images it built itself; moving it to `make deploy` is the maintainer's step.
+   all three before tagging any. The SBOM lists the amd64 image only. The server has run the
+   published images since 2026-12-10 (commit `cbaf18d`).
 2. **STIX 2.1 bundle export (M).** Generated from silver and gold after corrections, as
    ADR 0004 intends: vulnerabilities, vendor and organization identities, incidents, and the
    relationships between them, with provenance carried as external references and confidence.
