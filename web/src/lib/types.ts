@@ -10,7 +10,7 @@ export interface Manifest {
 	files: {
 		path: string;
 		table: string;
-		format: 'parquet' | 'csv' | 'json';
+		format: 'parquet' | 'csv' | 'json' | 'stix';
 		rows: number;
 		bytes: number;
 		sha256: string;

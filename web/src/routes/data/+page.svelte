@@ -5,6 +5,8 @@
 	let { data } = $props();
 
 	const DESCRIPTIONS: Record<string, string> = {
+		'stix.bundle':
+			'For threat-intelligence tools: vulnerabilities, vendors, products, SEC filers and incidents as one STIX 2.1 bundle.',
 		'gold.kev_vendor_products': 'One row per KEV entry and affected vendor product. Start here.',
 		'gold.vulnerabilities':
 			'One row per CVE, merging CISA KEV, NVD, the CVE List (assigner, SSVC) and EPSS before listing.',
@@ -30,6 +32,8 @@
 		'gold.breach_notifier_summary':
 			'Counts only: organizations behind the breach notices, repeat notifiers, and overlap with SEC filers.'
 	};
+
+	const TITLES: Record<string, string> = { 'stix.bundle': 'STIX 2.1 bundle' };
 
 	type File = Manifest['files'][number];
 	const tables = $derived(
@@ -60,8 +64,10 @@
 
 {#each tables as [table, files] (table)}
 	<section class="card dataset">
-		<h2>{table.replace('gold.', '')}</h2>
-		<p class="muted">{DESCRIPTIONS[table] ?? ''} {count(files[0]?.rows ?? 0)} rows.</p>
+		<h2>{TITLES[table] ?? table.replace('gold.', '')}</h2>
+		<p class="muted">{DESCRIPTIONS[table] ?? ''}
+			{count(files[0]?.rows ?? 0)}
+			{table === 'stix.bundle' ? 'objects' : 'rows'}.</p>
 		<div class="table-wrap">
 			<table>
 				<thead>
