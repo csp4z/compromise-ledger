@@ -4,7 +4,15 @@ from datetime import date
 
 import httpx
 import pytest
-from ledger_crawl import TRANSIENT_ERRORS, CrawlContext, CrawlerMeta, CrawlInputs, KevCve
+from ledger_crawl import (
+    TRANSIENT_ERRORS,
+    CrawlContext,
+    CrawlerMeta,
+    CrawlInputs,
+    KevCve,
+    Reduction,
+    ReductionError,
+)
 from ledger_crawl.errors import (
     HostNotAllowedError,
     HttpStatusError,
@@ -274,3 +282,37 @@ def test_skipped_items_are_recorded(meta: CrawlerMeta) -> None:
             ctx.get(URL)
         ctx.skip("item-1", raised.value)
         assert ctx.skipped == [f"item-1 (HttpStatusError: HTTP 503 for {URL})"]
+
+
+def _first_field(body: bytes) -> bytes:
+    import json
+
+    data = json.loads(body)
+    return json.dumps({"kept": data["kept"]}, sort_keys=True).encode()
+
+
+KEEP = Reduction(id="example-facts/1", apply=_first_field)
+
+
+def test_a_reduction_stores_only_its_output(meta: CrawlerMeta) -> None:
+    served = b'{"kept": 1, "text": "copyrighted prose"}'
+    with offline_context(meta, {URL: Fixture(served)}) as ctx:
+        doc = ctx.get(URL, keep=KEEP)
+    assert doc.body == b'{"kept": 1}'
+    assert b"copyrighted" not in doc.body
+    assert doc.raw.id == hashlib.sha256(doc.body).hexdigest()
+    assert (doc.raw.size_bytes, doc.raw.reduced_by) == (len(doc.body), "example-facts/1")
+    assert doc.raw.url == URL
+
+
+def test_without_a_reduction_the_body_is_as_served(meta: CrawlerMeta) -> None:
+    with offline_context(meta, {URL: Fixture(b'{"kept": 1}')}) as ctx:
+        assert ctx.get(URL).raw.reduced_by is None
+
+
+def test_a_body_that_cannot_be_reduced_raises_and_may_be_skipped(meta: CrawlerMeta) -> None:
+    with offline_context(meta, {URL: Fixture(b'{"other": 1}')}) as ctx:
+        with pytest.raises(ReductionError, match="example-facts/1") as raised:
+            ctx.get(URL, keep=KEEP)
+        ctx.skip("doc-1", raised.value)
+        assert ctx.skipped[0].startswith("doc-1 (ReductionError")
