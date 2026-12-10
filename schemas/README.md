@@ -29,6 +29,10 @@ the JSON Schema files in [`json/`](json/) are generated from them and committed.
 maintainer decisions rather than parsed source data, and carry `request_ref` and `decided_at`
 instead.
 
+`stix.py` holds the contents of the STIX property extensions in the exported bundle
+([STIX.md](../docs/STIX.md)). Their JSON Schemas are the ones the bundle's `extension-definition`
+objects point to, so they are public interfaces too.
+
 ## IDs
 
 IDs are `<stix-type>--<uuid5>`, from `make_id(stix_type, *key_parts)` (see

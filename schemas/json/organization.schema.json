@@ -122,5 +122,5 @@
   ],
   "title": "Organization",
   "type": "object",
-  "x-ledger-schema-version": "0.13.0"
+  "x-ledger-schema-version": "0.14.0"
 }

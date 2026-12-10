@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An incident disclosed to the SEC. ``status`` says who asserts it (DATA_POLICY.md).",
+  "properties": {
+    "extension_type": {
+      "const": "property-extension",
+      "default": "property-extension",
+      "title": "Extension Type",
+      "type": "string"
+    },
+    "first_disclosed_on": {
+      "format": "date",
+      "title": "First Disclosed On",
+      "type": "string"
+    },
+    "last_filed_on": {
+      "format": "date",
+      "title": "Last Filed On",
+      "type": "string"
+    },
+    "material": {
+      "description": "At least one filing is under Form 8-K Item 1.05.",
+      "title": "Material",
+      "type": "boolean"
+    },
+    "sec_accessions": {
+      "items": {
+        "pattern": "^\\d{10}-\\d{2}-\\d{6}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Sec Accessions",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "claimed",
+        "reported",
+        "confirmed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "third_party": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The third party, only when a filing names it.",
+      "title": "Third Party"
+    },
+    "via_third_party": {
+      "description": "It happened at a vendor or service provider, not in the filer's own systems.",
+      "title": "Via Third Party",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "first_disclosed_on",
+    "last_filed_on",
+    "material",
+    "sec_accessions",
+    "via_third_party"
+  ],
+  "title": "StixIncidentExtension",
+  "type": "object",
+  "x-ledger-schema-version": "0.14.0"
+}

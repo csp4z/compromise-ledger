@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Why an organization is in the dataset: as a product vendor, or as an SEC filer that\ndisclosed an incident.",
+  "properties": {
+    "extension_type": {
+      "const": "property-extension",
+      "default": "property-extension",
+      "title": "Extension Type",
+      "type": "string"
+    },
+    "is_security_vendor": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "On the curated security-vendor list. Vendors only.",
+      "title": "Is Security Vendor"
+    },
+    "role": {
+      "enum": [
+        "vendor",
+        "sec-filer"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "sec_cik": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{10}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sec Cik"
+    },
+    "tickers": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tickers"
+    },
+    "vendor_slug": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vendor Slug"
+    }
+  },
+  "required": [
+    "role"
+  ],
+  "title": "StixIdentityExtension",
+  "type": "object",
+  "x-ledger-schema-version": "0.14.0"
+}

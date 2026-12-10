@@ -28,6 +28,7 @@ from ledger_schemas import (
     Vendor,
     Vulnerability,
 )
+from ledger_schemas.stix import EXTENSIONS
 
 MODELS: dict[str, type[BaseModel]] = {
     "raw_document": RawDocument,
@@ -48,6 +49,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "breach_notice": BreachNotice,
     "entity_link": EntityLink,
     "advisory": Advisory,
+    **{info.key: info.model for info in EXTENSIONS},
 }
 
 DEFAULT_OUT_DIR = Path(__file__).resolve().parents[2] / "json"
