@@ -381,6 +381,14 @@ until the corrections process has handled a real request, and none has arrived y
    relationships between them, with provenance carried as external references and confidence.
    Breach notices stay out, as statistics only. Published with the other exports and listed in
    the manifest.
+   **Built 2026-12-10** (schema 0.14.0): `stix-bundle.json`, with the mapping and the four
+   property extensions described in [STIX.md](STIX.md). It reads gold only, so corrections are
+   applied and no notifier's name is in reach. From the live export of that day it holds 5,686
+   objects (1,821 vulnerabilities, 741 products, 380 identities, 96 incidents, 2,642
+   relationships, 10 MB), and OASIS's validator finds no errors. An incident that happened at a
+   supplier is linked to the filer with `related-to`, never `targets`. Importing it into
+   OpenCTI or MISP is checked in step 3. Open for step 3: a withdrawn record is absent from the
+   bundle but not `revoked`, and a feed's subscribers would need that.
 3. **TAXII 2.1 feed (M).** Read-only, serving the STIX bundle as one collection from the
    existing API, so no new service is added. Verified by a one-off OpenCTI or MISP run on a
    machine other than the server, recorded here. Meets the first gate check.

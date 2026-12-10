@@ -23,10 +23,12 @@ Live now:
 - **Vendor and organization profiles** — each vendor's KEV entries, CVE share and signals, and
   its own security advisories where it publishes them; each SEC filer's incidents.
 - **Open data** — every published table as Parquet, CSV, and JSON, with a checksummed manifest.
+- **STIX 2.1 bundle** — vulnerabilities, vendors, products and incidents for threat-intelligence
+  tools ([what is in it](docs/STIX.md)).
 - **REST API** — read-only, with OpenAPI docs.
 
-Planned (see the [roadmap](docs/ROADMAP.md)): STIX 2.1 bundles and a TAXII 2.1 feed, a public
-status page, more incident sources, and trends by sector and threat actor.
+Planned (see the [roadmap](docs/ROADMAP.md)): a TAXII 2.1 feed, a public status
+page, more incident sources, and trends by sector and threat actor.
 
 ## Principles
 

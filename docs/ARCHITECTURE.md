@@ -167,7 +167,8 @@ The lakehouse is the single source of truth. Every store to its right is a **pro
 - **Can:** offer dataset DOIs (e.g., via Zenodo) so researchers can cite specific releases.
 - **Serves:** openness drives adoption, and citations build reputation.
 - **Manifest:** every release includes `datasets.json`, listing per file the row count, sha256, schema version, Iceberg snapshot ID, license, and sources. Corrections are applied before export.
-- **Phase:** 1 (Parquet, CSV, JSON), 3 (STIX bundles) · **Profile:** all
+- **STIX:** one `stix-bundle.json`, projected from gold ([STIX.md](STIX.md)).
+- **Phase:** 1 (Parquet, CSV, JSON), 3 (STIX bundle; built 2026-12-10) · **Profile:** all
 
 ## 7. Access
 
