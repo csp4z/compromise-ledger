@@ -4,9 +4,17 @@
 --   - an original 8-K comes within 90 days of the company's previous original: companies often
 --     report under Item 8.01 first and file under 1.05 once they judge the incident material.
 -- Otherwise a filing starts a new incident. An incident's ID is its first filing's ID.
+-- disputed: someone contests the incident, or any filing in it; every filing in it says so.
 -- via_third_party: the filing is on the curated list of incidents that happened at a vendor or
 -- service provider (data/seeds/third_party_incidents.csv), not in the company's own systems.
-WITH filings AS (
+WITH disputes AS (
+    -- Contested records stay published with this mark (CORRECTIONS.md).
+    SELECT target_id, string_agg(public_note, ' ' ORDER BY decided_at, id) AS dispute_note
+    FROM silver.corrections
+    WHERE action = 'dispute'
+    GROUP BY target_id
+),
+filings AS (
     SELECT
         i.*,
         o.name AS organization_name,
@@ -14,10 +22,12 @@ WITH filings AS (
         o.tickers,
         i.sec_form = '8-K' AS original,
         t.id IS NOT NULL AS via_third_party,
-        t.third_party
+        t.third_party,
+        d.dispute_note AS filing_dispute
     FROM silver.incidents AS i
     JOIN silver.organizations AS o ON o.id = i.organization_id
     LEFT JOIN silver.third_party_incidents AS t ON t.sec_accession = i.sec_accession
+    LEFT JOIN disputes AS d ON d.target_id = i.id
 ),
 flagged AS (
     SELECT
@@ -70,6 +80,12 @@ SELECT
     provenance.confidence AS confidence,
     provenance.license AS license,
     via_third_party,
-    third_party
+    third_party,
+    bool_or(filing_dispute IS NOT NULL) OVER (PARTITION BY organization_id, sequence) AS disputed,
+    string_agg(filing_dispute, ' ') OVER (
+        PARTITION BY organization_id, sequence
+        ORDER BY disclosed_on, original DESC, sec_accession
+        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+    ) AS dispute_note
 FROM grouped
 ORDER BY disclosed_on DESC, organization_name, sec_accession

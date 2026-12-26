@@ -5,6 +5,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+DISPUTED = "Someone contests the record. It stays published while the request is reviewed."
+DISPUTE_NOTE = "What is contested, when disputed."
+
 
 class Page[T](BaseModel):
     total: int = Field(description="Rows matching the filters, across all pages.")
@@ -32,6 +35,8 @@ class KevEntry(BaseModel):
     crawled_at: datetime
     confidence: int
     license: str
+    disputed: bool = Field(description=DISPUTED)
+    dispute_note: str | None = Field(description=DISPUTE_NOTE)
 
 
 class Vulnerability(BaseModel):
@@ -73,6 +78,8 @@ class Vulnerability(BaseModel):
     )
     epss_percentile_before_kev: float | None
     epss_score_date: date | None
+    disputed: bool = Field(description=DISPUTED)
+    dispute_note: str | None = Field(description=DISPUTE_NOTE)
 
 
 class VulnerabilityDetail(Vulnerability):
@@ -167,6 +174,8 @@ class Incident(BaseModel):
     third_party: str | None = Field(
         default=None, description="The vendor, only when the company's filing names it."
     )
+    disputed: bool = Field(description=DISPUTED)
+    dispute_note: str | None = Field(description=DISPUTE_NOTE)
 
 
 class Signals(BaseModel):

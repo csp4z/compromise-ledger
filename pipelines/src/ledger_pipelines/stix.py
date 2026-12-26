@@ -91,6 +91,17 @@ def _provenance(row: Row) -> StixProvenanceExtension:
     )
 
 
+def _dispute(row: Row) -> dict[str, Any]:
+    """Extension fields of a contested record. Nothing is added to the others, so their content,
+    and with it their published version, doesn't change."""
+    return {"disputed": True, "dispute_note": row["dispute_note"]} if row["disputed"] else {}
+
+
+def _labels(row: Row) -> dict[str, Any]:
+    """STIX's own field, for tools that don't read the extensions."""
+    return {"labels": ["disputed"]} if row["disputed"] else {}
+
+
 def _url_references(urls: Iterable[str]) -> list[dict[str, str]]:
     return [{"source_name": urlsplit(url).hostname or "source", "url": url} for url in urls]
 
@@ -224,14 +235,16 @@ def _add_vulnerabilities(out: _Builder, rows: Iterable[Row], advisories: Iterabl
                 reference["external_id"] = row["advisory_tracking_id"]
             by_cve[row["cve_id"]].append(reference)
     fields = StixVulnerabilityExtension.model_fields.keys() - StixExtension.model_fields.keys()
+    fields -= {"disputed", "dispute_note"}
     for row in rows:
         provenance = _provenance(row)
         out.add(
             row["id"],
-            StixVulnerabilityExtension(**{f: row[f] for f in fields}),
+            StixVulnerabilityExtension(**{f: row[f] for f in fields}, **_dispute(row)),
             provenance=provenance,
             created=row["kev_date_added"] or row["published"] or DATASET_BEGAN,
             name=row["cve_id"],
+            **_labels(row),
             **({"description": row["description"]} if row["description"] else {}),
             external_references=[
                 {"source_name": "cve", "external_id": row["cve_id"]},
@@ -330,10 +343,12 @@ def _add_incidents(out: _Builder, incidents: Iterable[Row], filings: Iterable[Ro
                 sec_accessions=_split(row["sec_accessions"]),
                 via_third_party=third_party,
                 third_party=row["third_party"],
+                **_dispute(row),
             ),
             provenance=provenance,
             created=row["first_disclosed_on"],
             name=f"{row['organization_name']}: incident disclosed {row['first_disclosed_on']}",
+            **_labels(row),
             description=f"A cybersecurity incident {row['organization_name']} disclosed to the SEC "
             f"on Form 8-K.{where}",
             external_references=[

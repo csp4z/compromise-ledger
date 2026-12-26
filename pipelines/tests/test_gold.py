@@ -461,6 +461,71 @@ def test_suppressions_follow_the_incidents_published_when_decided() -> None:
     assert filings_by_incident(incident_gold([a, b, c, d], [drop_c, drop_b])) == {a.id: 1}
 
 
+def dispute(target: str, note: str, ref: str = "github#1") -> Correction:
+    return Correction(
+        request_ref=ref,
+        target_id=target,
+        action="dispute",
+        reason="disputed",
+        decided_at=NOW,
+        public_note=note,
+    )
+
+
+def test_a_disputed_incident_stays_published_and_marked() -> None:
+    filings = grouped_filings()
+    first, second, _, later, _ = filings
+    before = incident_gold(filings)
+    note = "The company says no customer data was involved."
+    # Contesting the incident, or any filing in it, marks the whole incident.
+    for target in (first, second):
+        gold = incident_gold(filings, [dispute(target.id, note)])
+        assert filings_by_incident(gold) == filings_by_incident(before)
+        rows = {i["incident_id"]: i for i in gold["incidents"].to_pylist()}
+        assert (rows[first.id]["disputed"], rows[first.id]["dispute_note"]) == (True, note)
+        assert (rows[later.id]["disputed"], rows[later.id]["dispute_note"]) == (False, None)
+        marked = {f["incident_id"] for f in gold["incident_filings"].to_pylist() if f["disputed"]}
+        assert marked == {first.id}
+
+    objects = {o["id"]: o for o in build_objects(gold)}
+    assert objects[first.id]["labels"] == ["disputed"]
+    assert note in json.dumps(objects[first.id]["extensions"])
+    assert "labels" not in objects[later.id]
+    assert "disputed" not in json.dumps(objects[later.id])
+
+    # In the feed the marked object is one new version, and so is lifting the dispute.
+    day = timedelta(days=1)
+    v1 = publish(build_objects(before), [], suppressed=[], at=NOW)
+    v2 = publish(build_objects(gold), v1, suppressed=[], at=NOW + day)
+    assert {v.object_id for v in v2} - {v.object_id for v in v2 if v in v1} == {first.id}
+    v3 = publish(build_objects(before), v2, suppressed=[], at=NOW + 2 * day)
+    (lifted,) = [v for v in v3 if v.object_id == first.id]
+    assert not lifted.revoked and "disputed" not in lifted.object
+
+
+def test_two_disputes_keep_both_notes_and_a_removal_wins() -> None:
+    filings = grouped_filings()
+    first, second = filings[:2]
+    both = [dispute(first.id, "First."), dispute(second.id, "Second.", "github#2")]
+    (row,) = [i for i in incident_gold(filings, both)["incidents"].to_pylist() if i["disputed"]]
+    assert row["dispute_note"] == "First. Second."
+    removed = incident_gold(filings, [*both, correction("suppress", first.id)])
+    assert first.id not in filings_by_incident(removed)
+    assert not any(i["disputed"] for i in removed["incidents"].to_pylist())
+
+
+def test_a_disputed_cve_is_marked_wherever_it_appears() -> None:
+    note = "The vendor says this product is not affected."
+    gold = build_gold(inputs([dispute(make_id("vulnerability", "CVE-2024-21762"), note)]))
+    for table in ("vulnerabilities", "kev_vendor_products"):
+        marked = {r["cve_id"]: r["dispute_note"] for r in gold[table].to_pylist() if r["disputed"]}
+        assert marked == {"CVE-2024-21762": note}
+        assert any(not r["disputed"] for r in gold[table].to_pylist())
+    objects = {o.get("name"): o for o in build_objects(gold)}
+    assert objects["CVE-2024-21762"]["labels"] == ["disputed"]
+    assert "labels" not in objects["CVE-2024-0001"]
+
+
 def test_suppressing_an_organization_removes_its_incidents() -> None:
     org = Organization(sec_cik="0000885725", name="Example Corp", provenance=prov("sec-8k"))
     incident = Incident(

@@ -124,7 +124,7 @@ def suppressed_filings(
         return {}
     context = {
         name: tables.get(name, to_table(TABLES[name], []))
-        for name in ("silver.organizations", "silver.third_party_incidents")
+        for name in ("silver.organizations", "silver.third_party_incidents", "silver.corrections")
     }
     rows = _amend("silver.incidents", incidents.to_pylist(), _amends(corrections))
     removed: dict[str, list[str]] = {}
@@ -148,7 +148,8 @@ def apply_corrections(
     ``suppress`` removes the target and every row that refers to it, and for an incident every
     filing in it (``suppressed_filings``). ``amend`` sets one field on every row with the target's
     ID; the row is re-validated, so an amend can't change a natural key (that is a suppression
-    plus a new record) or break the schema.
+    plus a new record) or break the schema. ``dispute`` changes no row: the gold SQL adds its
+    mark.
     """
     suppressed = _suppressed_ids(tables, corrections)
     amends = _amends(corrections)

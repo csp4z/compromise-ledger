@@ -20,7 +20,9 @@ SELECT
     r.provenance.parser_id AS parser_id,
     r.provenance.parser_version AS parser_version,
     r.provenance.confidence AS confidence,
-    r.provenance.license AS license
+    r.provenance.license AS license,
+    v.disputed,
+    v.dispute_note
 FROM silver.relationships AS r
 JOIN silver.products AS product ON product.id = r.source_ref
 JOIN silver.vendors AS vendor ON vendor.id = product.vendor_id

@@ -26,7 +26,9 @@ SELECT
     any_value(parser_id) AS parser_id,
     max(parser_version) AS parser_version,
     bool_or(via_third_party) AS via_third_party,
-    any_value(third_party) FILTER (WHERE third_party IS NOT NULL) AS third_party
+    any_value(third_party) FILTER (WHERE third_party IS NOT NULL) AS third_party,
+    bool_or(disputed) AS disputed,
+    any_value(dispute_note) AS dispute_note
 FROM gold.incident_filings
 GROUP BY incident_id
 ORDER BY first_disclosed_on DESC, organization_name

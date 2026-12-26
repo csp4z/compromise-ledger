@@ -171,3 +171,11 @@ def test_sample_export_matches_its_manifest() -> None:
     for entry in manifest["files"]:
         digest = hashlib.sha256((SAMPLE / entry["path"]).read_bytes()).hexdigest()
         assert digest == entry["sha256"], f"{entry['path']} changed; run `make sample-exports`"
+
+
+def test_records_say_whether_they_are_disputed(client: TestClient) -> None:
+    for path in ("/v1/incidents", "/v1/kev"):
+        item = client.get(path, params={"limit": 1}).json()["items"][0]
+        assert (item["disputed"], item["dispute_note"]) == (False, None)
+    cve = client.get("/v1/kev", params={"limit": 1}).json()["items"][0]["cve_id"]
+    assert client.get(f"/v1/vulnerabilities/{cve}").json()["disputed"] is False

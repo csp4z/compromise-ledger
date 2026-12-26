@@ -1,7 +1,7 @@
 {
   "dataset": "compromise-ledger",
   "generated_at": "2026-12-10T04:42:22.387175+00:00",
-  "schema_version": "0.15.0",
+  "schema_version": "0.16.0",
   "license": "CC-BY-4.0",
   "attribution": "Compromise Ledger (https://github.com/csp4z/compromise-ledger), CC BY 4.0. Preserve source attribution and status labels; upstream sources keep their own terms.",
   "sources": [
@@ -75,8 +75,8 @@
       "table": "gold.vulnerabilities",
       "format": "parquet",
       "rows": 40,
-      "bytes": 24386,
-      "sha256": "f9f2537b3fa33d015f5b596b550f15e8e40897343cbc39fca508863ec84cadb1",
+      "bytes": 24829,
+      "sha256": "0d3bcf6c8720fef08c3f0f0c5dabef8976676b2316a90b9cdbd4906f6188c458",
       "iceberg_snapshot_id": 2939657046799625700
     },
     {
@@ -84,8 +84,8 @@
       "table": "gold.vulnerabilities",
       "format": "csv",
       "rows": 40,
-      "bytes": 50618,
-      "sha256": "ec26b8421f838abcf2502d6c106b83a0aec7226a41339a5e819c688b23148208",
+      "bytes": 50924,
+      "sha256": "d52409bcdac4cbbc9fc3e49bd201ab7399c2ba82c480fe08dc4ace5aaf392cb3",
       "iceberg_snapshot_id": 2939657046799625700
     },
     {
@@ -93,8 +93,8 @@
       "table": "gold.vulnerabilities",
       "format": "json",
       "rows": 40,
-      "bytes": 77117,
-      "sha256": "8c8d4471e1074e708586f9237fb99b08d5e24cd42555fef5dddddc446b856f9e",
+      "bytes": 78917,
+      "sha256": "cb84b484549acd794c15d73af6afdd229327d04959b6035ebde1a3ccb4ae898b",
       "iceberg_snapshot_id": 2939657046799625700
     },
     {
@@ -102,8 +102,8 @@
       "table": "gold.kev_vendor_products",
       "format": "parquet",
       "rows": 40,
-      "bytes": 10155,
-      "sha256": "3b87e609985d15ed8d7670b1e6543178771593e84fe153ee5f4e637df6ca4afb",
+      "bytes": 10595,
+      "sha256": "7f9fce3827899b2d5d54613387edae449e91363b1396ce2af78d1865bae7fdb2",
       "iceberg_snapshot_id": 8633976783501952750
     },
     {
@@ -111,8 +111,8 @@
       "table": "gold.kev_vendor_products",
       "format": "csv",
       "rows": 40,
-      "bytes": 20353,
-      "sha256": "dba077afa65fae66c96ba2d810007b1a3bb46dec7074fb69caa8b62dc673a64f",
+      "bytes": 20659,
+      "sha256": "9fd8a1092bd82ae93b6c66a3e471738c389f751ec69ded52f810a52bb993d14e",
       "iceberg_snapshot_id": 8633976783501952750
     },
     {
@@ -120,8 +120,8 @@
       "table": "gold.kev_vendor_products",
       "format": "json",
       "rows": 40,
-      "bytes": 35897,
-      "sha256": "15a3aa10a7093b83c12a75f85d078ac753a4f6a6a8b7cb1135b48d1bd4073487",
+      "bytes": 37697,
+      "sha256": "f4823576759ed514a84f32fa4310e9f6b4c66ffe79b0c02b904b5d71e35a3e6b",
       "iceberg_snapshot_id": 8633976783501952750
     },
     {
@@ -453,8 +453,8 @@
       "table": "gold.incidents",
       "format": "parquet",
       "rows": 96,
-      "bytes": 18045,
-      "sha256": "98a4e13cb15730f677437d5409bf6fe041ef6356b9f396d5017be124864f1a33",
+      "bytes": 18488,
+      "sha256": "c7e4b6a4fef3079f9de8dfb40e99a51e9427a43b84c2aa5912bb96ff1a66e934",
       "iceberg_snapshot_id": 7944494860988155782
     },
     {
@@ -462,8 +462,8 @@
       "table": "gold.incidents",
       "format": "csv",
       "rows": 96,
-      "bytes": 46525,
-      "sha256": "6e9b5f98f881f4cdc560717fb9d52ff750f43b51f4abf9e47b735439ee8c5af6",
+      "bytes": 47223,
+      "sha256": "a44b6f0b5db4f5c494c5f0bb8355c94b873e8824a6363f3cc351d803f8bd0c82",
       "iceberg_snapshot_id": 7944494860988155782
     },
     {
@@ -471,8 +471,8 @@
       "table": "gold.incidents",
       "format": "json",
       "rows": 96,
-      "bytes": 84534,
-      "sha256": "77cf69bffd28294642820023605b7cb3f94534a578ceebead5151852d8fac175",
+      "bytes": 88854,
+      "sha256": "ee97134d99a21323f44a54dcf7fd29d6ccf6414a013b0c5e35ce2da36c1171e3",
       "iceberg_snapshot_id": 7944494860988155782
     },
     {
@@ -480,8 +480,8 @@
       "table": "gold.incident_filings",
       "format": "parquet",
       "rows": 132,
-      "bytes": 21275,
-      "sha256": "63ead4a2b01bdacd6ccd1d342adb715af7bfb34fbdeddbc872f7e61d4612c558",
+      "bytes": 21718,
+      "sha256": "f8f6f572de623f692a4bef4d1b64b0737724d01c680963020dbe8310cc0b3c2b",
       "iceberg_snapshot_id": 6626104795028825062
     },
     {
@@ -489,8 +489,8 @@
       "table": "gold.incident_filings",
       "format": "csv",
       "rows": 132,
-      "bytes": 67353,
-      "sha256": "db8d1432aed9c56157f25e1ffa7d595fbeab04f555165211a5a2f2097c6586f8",
+      "bytes": 68303,
+      "sha256": "6855a1597c18f4f1498cd446276955186d8152c00f3b91586f8a9d7c1113ecc7",
       "iceberg_snapshot_id": 6626104795028825062
     },
     {
@@ -498,8 +498,8 @@
       "table": "gold.incident_filings",
       "format": "json",
       "rows": 132,
-      "bytes": 116314,
-      "sha256": "7623d2a1fe62ecbb27730fa0ecffd5cebae25356399fb90e0e998e65f5ac9aba",
+      "bytes": 122254,
+      "sha256": "cb60afee87f1af6e3b72615f6df001d66dad0d2cad490044b46d5260bdbcf90e",
       "iceberg_snapshot_id": 6626104795028825062
     },
     {
@@ -589,7 +589,7 @@
       "format": "stix",
       "rows": 447,
       "bytes": 587476,
-      "sha256": "bec9a144c5156de8ba45f54d47f0fefbbb730d15dcbc5a75ebfa43774787466f",
+      "sha256": "f9ae4d36f1eae3468f7179865cf06118897bda8af999a34bb16b223b12740752",
       "iceberg_snapshot_id": null
     },
     {
@@ -597,8 +597,8 @@
       "table": "stix.versions",
       "format": "parquet",
       "rows": 447,
-      "bytes": 64533,
-      "sha256": "9d0acfd5a68c40f6d85a5c686bc9ed62a400440170a78f72594b26f30bc2ecdf",
+      "bytes": 64541,
+      "sha256": "5eb36521326730dcdcec185c5b274f68d419206684cb41f112db56f1d1f558a1",
       "iceberg_snapshot_id": null
     }
   ]

@@ -19,7 +19,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-142748",
@@ -41,7 +43,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-145693",
@@ -63,7 +67,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-139934",
@@ -85,7 +91,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-76466",
@@ -107,7 +115,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-124194",
@@ -129,7 +139,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-20320",
@@ -151,7 +163,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-19868",
@@ -173,7 +187,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-76418",
@@ -195,7 +211,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2025-61624",
@@ -217,7 +235,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-0322",
@@ -239,7 +259,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-76519",
@@ -261,7 +283,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-96951",
@@ -283,7 +307,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-104286",
@@ -305,7 +331,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-76504",
@@ -327,7 +355,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-65660",
@@ -349,7 +379,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-76460",
@@ -371,7 +403,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-76461",
@@ -393,7 +427,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2025-25249",
@@ -415,7 +451,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-81963",
@@ -437,7 +475,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-85880",
@@ -459,7 +499,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-83548",
@@ -481,7 +523,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-83549",
@@ -503,7 +547,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2025-68686",
@@ -525,7 +571,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-25089",
@@ -547,7 +595,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-39808",
@@ -569,7 +619,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-15409",
@@ -591,7 +643,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-15410",
@@ -613,7 +667,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-0257",
@@ -635,7 +691,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-0300",
@@ -657,7 +715,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-21643",
@@ -679,7 +739,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2026-35616",
@@ -701,7 +763,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2025-40602",
@@ -723,7 +787,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2023-44221",
@@ -745,7 +811,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2021-20035",
@@ -767,7 +835,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2025-0111",
@@ -789,7 +859,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2025-0108",
@@ -811,7 +883,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2024-3393",
@@ -833,7 +907,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2024-0012",
@@ -855,7 +931,9 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "cve_id": "CVE-2024-9474",
@@ -877,6 +955,8 @@
   "parser_id": "vendor-resolution",
   "parser_version": "0.1.0",
   "confidence": 95,
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "disputed": false,
+  "dispute_note": null
  }
 ]

@@ -29,7 +29,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.00341,
   "epss_percentile_before_kev": 0.55752,
-  "epss_score_date": "2025-04-15"
+  "epss_score_date": "2025-04-15",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--f227c053-aab5-52b6-91a5-e5bc55a5ce64",
@@ -61,7 +63,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.0079,
   "epss_percentile_before_kev": 0.726,
-  "epss_score_date": "2025-04-30"
+  "epss_score_date": "2025-04-30",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--2901249f-35d7-57db-99d5-2285adae4192",
@@ -93,7 +97,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--979bf04b-3052-51c0-bb75-1d51e7539a55",
@@ -125,7 +131,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": 0.00043,
   "epss_percentile_before_kev": 0.10941,
-  "epss_score_date": "2024-12-29"
+  "epss_score_date": "2024-12-29",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--749dcb65-8949-5a63-ac0a-f22f95372f6f",
@@ -157,7 +165,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--af4f4a4d-1cd2-5355-a03a-3c7d3946dec2",
@@ -189,7 +199,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": 0.00043,
   "epss_percentile_before_kev": 0.11665,
-  "epss_score_date": "2025-02-17"
+  "epss_score_date": "2025-02-17",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--220810fd-37fa-5a67-af3d-0f332a533d36",
@@ -221,7 +233,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": 0.00043,
   "epss_percentile_before_kev": 0.11699,
-  "epss_score_date": "2025-02-19"
+  "epss_score_date": "2025-02-19",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--4171dd1a-b50e-55e0-acd4-2744a48dbaca",
@@ -253,7 +267,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.00759,
   "epss_percentile_before_kev": 0.52946,
-  "epss_score_date": "2026-09-08"
+  "epss_score_date": "2026-09-08",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--671e0551-747a-59bb-8c39-17e191f58a6b",
@@ -285,7 +301,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--e7991553-2aed-52ae-8450-91bfdd2c26c2",
@@ -317,7 +335,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.00535,
   "epss_percentile_before_kev": 0.4383,
-  "epss_score_date": "2026-10-15"
+  "epss_score_date": "2026-10-15",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--9ff7690d-b0fb-5fdd-aae1-1f7e74c1b1f0",
@@ -349,7 +369,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": 0.00477,
   "epss_percentile_before_kev": 0.38509,
-  "epss_score_date": "2026-07-26"
+  "epss_score_date": "2026-07-26",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--d827218a-4152-5ee1-beb2-0a9c0902ae5f",
@@ -381,7 +403,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.00065,
   "epss_percentile_before_kev": 0.2032,
-  "epss_score_date": "2026-05-28"
+  "epss_score_date": "2026-05-28",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--d79866de-7f8b-50cb-a332-fcb4bac24908",
@@ -413,7 +437,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--b001c6d2-0655-5522-ab3c-97033250f67b",
@@ -445,7 +471,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--cca94663-86aa-52a7-bbc2-7f19318fad94",
@@ -477,7 +505,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--bc677683-9d75-5be1-ad2c-843745bbad47",
@@ -509,7 +539,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--b2750790-dcae-5898-83e7-5a6c9d3f4a07",
@@ -541,7 +573,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--1cedb51e-2c6e-59b7-b60e-ec301ffb3334",
@@ -573,7 +607,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--8e71a8be-0744-57fc-9d3f-da876f84a059",
@@ -605,7 +641,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--825ee66d-0df1-58fd-b2ca-45af25805b7e",
@@ -637,7 +675,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--7dcd2f4b-9c16-568f-a107-2d9b5bd1e5a5",
@@ -669,7 +709,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--33cc50e9-36cc-52a1-abe8-f22c35eb30c8",
@@ -701,7 +743,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--372a14c2-2e5d-570f-8a9d-84e39da819da",
@@ -733,7 +777,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--55bed5db-15a5-5a5d-aaa4-12d9b1fa7ddc",
@@ -765,7 +811,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": 0.00385,
   "epss_percentile_before_kev": 0.32865,
-  "epss_score_date": "2026-11-09"
+  "epss_score_date": "2026-11-09",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--f3802222-8abd-5aed-b463-33f41f4d2c55",
@@ -797,7 +845,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.13698,
   "epss_percentile_before_kev": 0.9426,
-  "epss_score_date": "2026-04-12"
+  "epss_score_date": "2026-04-12",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--7a81ee80-f4cd-54cf-a65d-dbd9ccdb86e5",
@@ -829,7 +879,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.23393,
   "epss_percentile_before_kev": 0.97526,
-  "epss_score_date": "2026-07-15"
+  "epss_score_date": "2026-07-15",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--52e143ac-7432-5b97-a71b-caf512ce932d",
@@ -861,7 +913,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.00034,
   "epss_percentile_before_kev": 0.1011,
-  "epss_score_date": "2026-04-05"
+  "epss_score_date": "2026-04-05",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--be7cb407-8244-56a5-a792-cf7b1787463b",
@@ -893,7 +947,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.48668,
   "epss_percentile_before_kev": 0.98739,
-  "epss_score_date": "2026-07-15"
+  "epss_score_date": "2026-07-15",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--7854a93f-e0ed-5669-bf5a-fb0f217bad72",
@@ -925,7 +981,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.01192,
   "epss_percentile_before_kev": 0.66634,
-  "epss_score_date": "2026-09-24"
+  "epss_score_date": "2026-09-24",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--73efc8c4-ea10-5999-afc4-110e5240c48c",
@@ -957,7 +1015,9 @@
   "ssvc_technical_impact": "partial",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--f105e24b-3aec-5c79-8e92-2bd86af74420",
@@ -989,7 +1049,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--0d2d6530-9530-5246-a3a2-55c59ce9609c",
@@ -1021,7 +1083,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--768cd144-711d-5385-8557-1afede5e0b85",
@@ -1053,7 +1117,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": 0.00417,
   "epss_percentile_before_kev": 0.36701,
-  "epss_score_date": "2026-11-19"
+  "epss_score_date": "2026-11-19",
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--2afede8d-3074-5930-a0d0-717cf738b31e",
@@ -1085,7 +1151,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--ce7eaf05-3ace-5f1d-9bb8-ed2496cebac4",
@@ -1117,7 +1185,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--f8bc98cc-ac37-57ee-8bf8-d74e0b6af8ec",
@@ -1149,7 +1219,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--671765c2-9fe4-5a4b-bcd7-f46237884ac9",
@@ -1181,7 +1253,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--a87ea330-8c75-5995-bb9e-ff0c43973695",
@@ -1213,7 +1287,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--36b60fa2-814f-52df-b610-ac5c88837ea3",
@@ -1245,7 +1321,9 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  },
  {
   "id": "vulnerability--fb08f898-b5af-5d2e-8c38-45f70386fc44",
@@ -1277,6 +1355,8 @@
   "ssvc_technical_impact": "total",
   "epss_before_kev": null,
   "epss_percentile_before_kev": null,
-  "epss_score_date": null
+  "epss_score_date": null,
+  "disputed": false,
+  "dispute_note": null
  }
 ]

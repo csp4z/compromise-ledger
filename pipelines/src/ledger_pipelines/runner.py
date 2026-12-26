@@ -315,7 +315,7 @@ class Runner:
             log = silver.pop("silver.corrections")
             corrections = [Correction.model_validate(row) for row in log.to_pylist()]
             inputs = apply_corrections(silver, corrections)
-            # Only for the public changelog (gold.corrections_log), never applied twice.
+            # For the public changelog and the dispute marks, never applied twice.
             inputs["silver.corrections"] = log
             inputs["ops.unresolved_vendor_names"] = self.lake.read("ops.unresolved_vendor_names")
             inputs["ops.crawl_runs"] = self._public_runs()
@@ -412,8 +412,18 @@ class Runner:
             for name in TABLES
             if name.startswith("silver.") and name != "silver.corrections"
         }
+        # Breach notices are published only as counts, so they have nothing to mark as disputed.
+        markable = ("silver.incidents", "silver.vulnerabilities")
         return [
-            (c, [name for name, found in ids.items() if c.target_id in found]) for c in corrections
+            (
+                c,
+                [
+                    name
+                    for name, found in ids.items()
+                    if c.target_id in found and (c.action != "dispute" or name in markable)
+                ],
+            )
+            for c in corrections
         ]
 
     def suppressed_filings(self) -> dict[str, list[str]]:

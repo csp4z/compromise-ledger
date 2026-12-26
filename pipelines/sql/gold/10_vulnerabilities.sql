@@ -37,6 +37,13 @@ WITH merged AS (
         arg_max(ssvc_technical_impact, provenance.confidence) FILTER (WHERE ssvc_technical_impact IS NOT NULL) AS ssvc_technical_impact
     FROM silver.vulnerabilities
     GROUP BY id, cve_id
+),
+disputes AS (
+    -- Contested records stay published with this mark (CORRECTIONS.md).
+    SELECT target_id, string_agg(public_note, ' ' ORDER BY decided_at, id) AS dispute_note
+    FROM silver.corrections
+    WHERE action = 'dispute'
+    GROUP BY target_id
 )
 SELECT
     m.id,
@@ -70,8 +77,11 @@ SELECT
     m.ssvc_technical_impact,
     e.epss AS epss_before_kev,
     e.percentile AS epss_percentile_before_kev,
-    e.score_date AS epss_score_date
+    e.score_date AS epss_score_date,
+    d.dispute_note IS NOT NULL AS disputed,
+    d.dispute_note
 FROM merged AS m
 LEFT JOIN silver.epss_scores AS e
     ON e.vulnerability_id = m.id AND e.score_date = m.kev_date_added - 1
+LEFT JOIN disputes AS d ON d.target_id = m.id
 ORDER BY m.cve_id
