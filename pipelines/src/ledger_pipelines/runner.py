@@ -29,7 +29,7 @@ from ledger_pipelines import __version__
 from ledger_pipelines.blobs import BlobStore, open_blob_store
 from ledger_pipelines.checks import Problem, check
 from ledger_pipelines.config import Settings
-from ledger_pipelines.corrections import apply_corrections, load_corrections
+from ledger_pipelines.corrections import apply_corrections, load_corrections, suppressed_filings
 from ledger_pipelines.entities import EntityIndex, link_names
 from ledger_pipelines.export import ExportTable, Source, export, verify
 from ledger_pipelines.gold import build_gold, gold_files
@@ -415,6 +415,14 @@ class Runner:
         return [
             (c, [name for name, found in ids.items() if c.target_id in found]) for c in corrections
         ]
+
+    def suppressed_filings(self) -> dict[str, list[str]]:
+        """The SEC filings each suppression in the file removes, by correction ID."""
+        names = ("silver.incidents", "silver.organizations", "silver.third_party_incidents")
+        return suppressed_filings(
+            {name: self.lake.read(name) for name in names},
+            load_corrections(self.settings.corrections_file),
+        )
 
     def check(self) -> list[Problem]:
         return check(self.lake.runs(), self.crawlers, now=self._clock())

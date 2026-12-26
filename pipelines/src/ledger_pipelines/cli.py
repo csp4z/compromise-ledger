@@ -41,10 +41,13 @@ def _report_problems(settings: Settings, problems: list[Problem], *, notify: boo
 def _corrections(runner: Runner) -> int:
     missing = 0
     targets = runner.correction_targets()
+    filings = runner.suppressed_filings()
     for correction, tables in targets:
         where = ", ".join(tables) if tables else "NOT FOUND"
         missing += not tables
         print(f"{correction.request_ref}\t{correction.action}\t{correction.target_id}\t{where}")
+        for filing in filings.get(correction.id, []):
+            print(f"\tremoves filing\t{filing}")
     _log(f"{len(targets)} correction(s), {missing} with no matching record")
     return 1 if missing else 0
 

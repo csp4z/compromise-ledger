@@ -369,6 +369,98 @@ def test_third_party_marks_reach_the_whole_incident() -> None:
     assert (unmarked["via_third_party"], unmarked["third_party"]) == (False, None)
 
 
+def incident_gold(
+    filings: Sequence[Incident], corrections: Sequence[Correction] = ()
+) -> dict[str, pa.Table]:
+    records = silver()
+    records["silver.organizations"] = [
+        Organization(sec_cik=cik, name=name, provenance=prov("sec-8k"))
+        for cik, name in (("0000000001", "Example Corp"), ("0000000002", "Other Corp"))
+    ]
+    records["silver.incidents"] = filings
+    corrected = apply_corrections(tables(records), list(corrections))
+    extra = tables(
+        {
+            "ops.unresolved_vendor_names": [],
+            "ops.crawl_runs": [],
+            "silver.corrections": list(corrections),
+        }
+    )
+    return build_gold(corrected | extra)
+
+
+def filings_by_incident(gold: Mapping[str, pa.Table]) -> dict[str, int]:
+    return {i["incident_id"]: i["filings"] for i in gold["incidents"].to_pylist()}
+
+
+def grouped_filings() -> list[Incident]:
+    """Three filings about one incident, a later incident, and another company's."""
+    org = Organization(sec_cik="0000000001", name="Example Corp", provenance=prov("sec-8k"))
+    other = Organization(sec_cik="0000000002", name="Other Corp", provenance=prov("sec-8k"))
+    return [
+        filing(org, date(2026, 1, 5), "8-K", "8.01", 1),
+        filing(org, date(2026, 1, 20), "8-K", "1.05", 2),
+        filing(org, date(2026, 3, 1), "8-K/A", "1.05", 3),
+        filing(org, date(2026, 9, 1), "8-K", "8.01", 4),
+        filing(other, date(2026, 1, 6), "8-K", "8.01", 5),
+    ]
+
+
+def test_suppressing_an_incident_removes_all_its_filings() -> None:
+    """An incident's ID is its first filing's: the rest must not regroup under a new one."""
+    filings = grouped_filings()
+    first, _, _, later, other = filings
+    before = incident_gold(filings)
+    assert filings_by_incident(before) == {first.id: 3, later.id: 1, other.id: 1}
+    fix = correction("suppress", first.id)
+    after = incident_gold(filings, [fix])
+    assert filings_by_incident(after) == {later.id: 1, other.id: 1}
+    left = {f["filing_id"] for f in after["incident_filings"].to_pylist()}
+    assert left == {later.id, other.id}
+    # An amendment filed after the decision belongs to the removed incident too.
+    org_id = first.organization_id
+    amendment = first.model_copy(
+        update={"sec_accession": "0000000001-26-000009", "disclosed_on": date(2026, 4, 1)}
+    )
+    amendment = Incident.model_validate(
+        amendment.model_dump(exclude={"id"}) | {"sec_form": "8-K/A", "organization_id": org_id}
+    )
+    assert filings_by_incident(incident_gold([*filings, amendment], [fix])) == {
+        later.id: 1,
+        other.id: 1,
+    }
+
+    # The feed withdraws the incident and publishes no replacement.
+    published = publish(build_objects(before), [], suppressed=[], at=NOW)
+    versions = publish(
+        build_objects(after), published, suppressed=[first.id], at=NOW + timedelta(days=1)
+    )
+    live = {v.object_id for v in versions if not v.revoked and v.object_id.startswith("incident--")}
+    assert live == {later.id, other.id}
+    assert first.id in {v.object_id for v in versions if v.revoked}
+
+
+def test_suppressing_a_later_filing_keeps_its_incident() -> None:
+    filings = grouped_filings()
+    first, second = filings[:2]
+    gold = incident_gold(filings, [correction("suppress", second.id)])
+    assert filings_by_incident(gold)[first.id] == 2
+    assert second.id not in {f["filing_id"] for f in gold["incident_filings"].to_pylist()}
+
+
+def test_suppressions_follow_the_incidents_published_when_decided() -> None:
+    """Removing the middle filing splits a chain; the new incident's ID then removes all of it."""
+    org = Organization(sec_cik="0000000001", name="Example Corp", provenance=prov("sec-8k"))
+    days = (date(2026, 1, 1), date(2026, 3, 15), date(2026, 5, 25), date(2026, 6, 10))
+    a, b, c, d = (filing(org, day, "8-K", "8.01", n) for n, day in enumerate(days, start=1))
+    assert filings_by_incident(incident_gold([a, b, c, d])) == {a.id: 4}
+    drop_b = correction("suppress", b.id)
+    assert filings_by_incident(incident_gold([a, b, c, d], [drop_b])) == {a.id: 1, c.id: 2}
+    drop_c = correction("suppress", c.id).model_copy(update={"decided_at": NOW + timedelta(days=1)})
+    # File order doesn't matter, only when each was decided.
+    assert filings_by_incident(incident_gold([a, b, c, d], [drop_c, drop_b])) == {a.id: 1}
+
+
 def test_suppressing_an_organization_removes_its_incidents() -> None:
     org = Organization(sec_cik="0000885725", name="Example Corp", provenance=prov("sec-8k"))
     incident = Incident(

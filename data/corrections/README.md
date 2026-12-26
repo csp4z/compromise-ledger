@@ -9,7 +9,7 @@ Changes go through a reviewed commit, like the seed data.
 |---|---|
 | `request_ref` | `github#<issue>` for a public request, `private#<case>` for an emailed one. Never the requester's name or address. |
 | `target_id` | The record's ID, as in the downloads (`vulnerability--…`, `identity--…`, `incident--…`). |
-| `action` | `suppress` removes the record and every row that refers to it (a vendor's products, an organization's incidents). `amend` sets one field. |
+| `action` | `suppress` removes the record and every row that refers to it (a vendor's products, an organization's incidents, all of an incident's filings). `amend` sets one field. |
 | `amend_field`, `amend_value` | For `amend` only: the field, and its new value as JSON (`"known"` with the quotes, `true`, `null`). In the CSV, a JSON string is written `"""known"""`. |
 | `reason` | `inaccurate`, `outdated`, `misattributed`, `disputed`, `retracted`, or `out-of-policy`. |
 | `decided_at` | When the request was decided, in UTC (`2026-10-28T12:00:00Z`). |
@@ -18,12 +18,23 @@ Changes go through a reviewed commit, like the seed data.
 ## Adding a correction
 
 1. Add the row and run `uv run ledger corrections`. It validates the file and lists the table
-   each target is in; a target that matches no record is reported as `NOT FOUND`.
+   each target is in; a target that matches no record is reported as `NOT FOUND`. For an
+   incident it also lists every SEC filing the removal takes out: check them before committing.
 2. Run `make check` (it validates the committed file), commit, and deploy.
 3. Reply on the issue with the outcome.
 
 The public changelog is the `corrections_log` download: each correction's record ID, action,
 field, reason, date, and note, without amended values.
+
+## Removing an incident or one filing
+
+An incident's ID is the ID of its first SEC filing, and later filings about it are grouped with it.
+
+- **The incident's ID** removes the whole incident: every filing grouped with it, and any filing
+  that joins it later. That includes a new 8-K within 90 days of the last one, so check
+  `uv run ledger corrections` again if the company files again.
+- **Any other filing's ID** (`filing_id` in the `incident_filings` download) removes only that filing.
+- **Only the first filing** can't be removed on its own, because it shares the incident's ID.
 
 ## What a removal reaches
 

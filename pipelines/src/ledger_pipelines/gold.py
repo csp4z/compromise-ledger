@@ -38,8 +38,14 @@ def gold_files(sql_dir: Path = GOLD_SQL_DIR) -> list[tuple[str, Path]]:
     return files
 
 
-def build_gold(inputs: Mapping[str, pa.Table], sql_dir: Path = GOLD_SQL_DIR) -> dict[str, pa.Table]:
-    """Run every gold SQL file over ``inputs`` (keyed ``schema.table``)."""
+def build_gold(
+    inputs: Mapping[str, pa.Table],
+    sql_dir: Path = GOLD_SQL_DIR,
+    *,
+    only: str | None = None,
+) -> dict[str, pa.Table]:
+    """Run every gold SQL file over ``inputs`` (keyed ``schema.table``), or ``only`` one table's
+    file, which must then read nothing but ``inputs``."""
     con = duckdb.connect()
     try:
         con.execute(f"SET memory_limit = '{MEMORY_LIMIT}'")
@@ -56,6 +62,8 @@ def build_gold(inputs: Mapping[str, pa.Table], sql_dir: Path = GOLD_SQL_DIR) -> 
             con.execute(f"CREATE VIEW {name} AS SELECT * FROM {alias}")  # noqa: S608
         results: dict[str, pa.Table] = {}
         for name, path in gold_files(sql_dir):
+            if only is not None and name != only:
+                continue
             try:
                 result = con.execute(path.read_text(encoding="utf-8")).to_arrow_table()
             except duckdb.Error as exc:
