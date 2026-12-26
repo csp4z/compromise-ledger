@@ -11,7 +11,8 @@
 		{ href: '/incidents', label: 'Incidents' },
 		{ href: '/breaches', label: 'Breaches' },
 		{ href: '/data', label: 'Data' },
-		{ href: '/method', label: 'Method' }
+		{ href: '/method', label: 'Method' },
+		{ href: '/status', label: 'Status' }
 	];
 </script>
 
