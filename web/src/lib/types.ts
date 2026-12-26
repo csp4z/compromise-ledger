@@ -81,6 +81,9 @@ export interface KevEntry {
 	kev_ransomware_use: 'known' | 'unknown' | null;
 	published: string | null;
 	days_to_kev: number | null;
+	// Absent in exports built before records could be marked as disputed.
+	disputed?: boolean;
+	dispute_note?: string | null;
 }
 
 export interface VendorCveCount {
@@ -109,6 +112,8 @@ export interface Incident {
 	// Absent in exports built before the third-party list existed.
 	via_third_party?: boolean;
 	third_party?: string | null;
+	disputed?: boolean;
+	dispute_note?: string | null;
 }
 
 export interface IncidentFiling {

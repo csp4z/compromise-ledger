@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Disputed from '#lib/Disputed.svelte';
 	import { REPO_URL, count, date } from '#lib/format.ts';
 
 	let { data } = $props();
@@ -35,6 +36,7 @@
 		<h2>
 			Disclosed {date(incident.first_disclosed_on)}
 			{#if incident.material}<span class="security tag">material</span>{/if}
+			<Disputed record={incident} />
 		</h2>
 		<p>
 			Status: <strong>{incident.status}</strong>, by the company's own filing.
@@ -42,6 +44,12 @@
 						href={incident.thirdPartyHref}>{incident.third_party}</a
 					>{:else}{incident.third_party ?? 'a vendor or service provider'}{/if}, which held the company's or its customers' data, not in systems the company runs.{/if}
 		</p>
+		{#if incident.disputed}
+			<p>
+				<strong>Disputed:</strong> {incident.dispute_note} The record stays published while the request
+				is reviewed.
+			</p>
+		{/if}
 		<div class="table-wrap">
 			<table>
 				<thead>
@@ -75,6 +83,7 @@
 			<li>
 				<a href={`/organizations/${other.sec_cik}`}>{other.organization_name}</a> named {data.name} as
 				the third party in an incident disclosed {date(other.first_disclosed_on)}.
+				<Disputed record={other} />
 			</li>
 		{/each}
 	</ul>

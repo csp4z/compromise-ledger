@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Disputed from '#lib/Disputed.svelte';
 	import { REPO_URL, count, date, nvdUrl, percent } from '#lib/format.ts';
 
 	let { data } = $props();
@@ -54,6 +55,7 @@
 				Named as the third party in the incident
 				<a href={`/organizations/${incident.sec_cik}`}>{incident.organization_name}</a> disclosed on
 				{date(incident.first_disclosed_on)}.
+				<Disputed record={incident} />
 			</li>
 		{/each}
 	</ul>
@@ -132,7 +134,10 @@
 				{#each data.entries as entry (`${entry.cve_id}-${entry.product_name}`)}
 					<tr>
 						<td>{date(entry.kev_date_added)}</td>
-						<td><a href={nvdUrl(entry.cve_id)}>{entry.cve_id}</a></td>
+						<td>
+							<a href={nvdUrl(entry.cve_id)}>{entry.cve_id}</a><Disputed record={entry} />
+							{#if entry.disputed}<div class="small muted">{entry.dispute_note}</div>{/if}
+						</td>
 						<td>{entry.product_name}</td>
 						<td>{entry.kev_ransomware_use === 'known' ? 'Known' : '—'}</td>
 						<td class="num">{entry.days_to_kev ?? '—'}</td>

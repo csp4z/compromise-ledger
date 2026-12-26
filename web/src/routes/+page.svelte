@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Disputed from '#lib/Disputed.svelte';
 	import MonthlyChart from '#lib/MonthlyChart.svelte';
 	import { count, date, days, nvdUrl, percent } from '#lib/format.ts';
 
@@ -245,7 +246,7 @@
 			{#each data.recent as entry (`${entry.cve_id}-${entry.product_name}`)}
 				<tr>
 					<td>{date(entry.kev_date_added)}</td>
-					<td><a href={nvdUrl(entry.cve_id)}>{entry.cve_id}</a></td>
+					<td><a href={nvdUrl(entry.cve_id)}>{entry.cve_id}</a><Disputed record={entry} /></td>
 					<td>{@render vendorLink(entry.vendor_slug, entry.vendor_name)}</td>
 					<td>{entry.product_name}</td>
 					<td>{entry.kev_ransomware_use === 'known' ? 'Known' : '—'}</td>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Disputed from '#lib/Disputed.svelte';
 	import IncidentChart from '#lib/IncidentChart.svelte';
 	import { REPO_URL, count, date } from '#lib/format.ts';
 
@@ -58,6 +59,7 @@
 								title="The incident happened at a vendor or service provider, not in the company's own systems."
 								>via {incident.third_party ?? 'a vendor'}</span
 							>{/if}
+						<Disputed record={incident} />
 					</td>
 					<td>
 						{#if incident.material}<span class="security">1.05 material</span>{:else}8.01{/if}
@@ -74,7 +76,8 @@
 	them. A company's later filings about the same incident (amendments, or a 1.05 filing after an
 	8.01 report) are counted once; the download lists each filing. Incidents marked "via" happened at
 	a vendor or service provider that held the company's or its customers' data, not in systems the
-	company runs; the vendor is named only when the filing names it. To correct a record, see the
+	company runs; the vendor is named only when the filing names it. Incidents marked "disputed" are
+	contested and under review; the company's page says what is contested. To correct a record, see the
 	<a href={`${REPO_URL}/blob/main/CORRECTIONS.md`}>corrections process</a>.
 </p>
 
