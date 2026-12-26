@@ -65,7 +65,7 @@ The one exception is the record of which STIX versions were published
   ([rules](../pipelines/sql/gold/README.md)).
 - **Exports** are Parquet, CSV, and JSON for every gold table, plus a
   [STIX 2.1 bundle](STIX.md). `datasets.json` lists each file's row count, SHA-256, schema version,
-  license, and sources.
+  license, and sources, with how old each source's last good crawl may get.
 - **The API** (FastAPI, read-only) serves the exports, with OpenAPI docs, and the
   [TAXII 2.1 feed](STIX.md#taxii-21-feed).
 - **The website** (SvelteKit, Observable Plot) is prerendered from the exports, so no Node process runs
@@ -83,6 +83,9 @@ The API and the site read only the exports, never the lakehouse.
 - **Health checks** (`ledger check`) fail a source that returned nothing, skipped items, went stale, or
   yielded less than half its previous records. Failures go to ntfy and, if configured, a GitHub issue.
   healthchecks.io raises the alarm if the run never happens.
+- **The status page** (`/status`) shows each source's latest and last good crawl, from
+  `gold.source_status`. It never shows error text. Ages are worked out in the reader's browser, so
+  the page also says when the daily job itself has stopped.
 
 ## Deployment and supply chain
 

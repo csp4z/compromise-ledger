@@ -218,6 +218,7 @@ list, so CISA's list is collected first. Each source declares what it needs, and
 works out the order.
 
 If one source fails, the rest still run, and the website keeps yesterday's data for that source.
+The site's status page shows when each source was last collected and whether it worked.
 If the daily run doesn't happen at all, an outside service notices the silence and raises the
 alarm.
 
