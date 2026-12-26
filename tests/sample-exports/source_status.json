@@ -1,0 +1,82 @@
+[
+ {
+  "source_id": "cisa-kev",
+  "last_crawl_at": "2026-12-10T04:30:11.165198+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:30:11.165198+00:00",
+  "last_parse_at": "2026-12-10T04:30:12.916772+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:30:12.916772+00:00",
+  "records": 3642
+ },
+ {
+  "source_id": "csaf",
+  "last_crawl_at": "2026-12-10T04:30:22.122654+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:30:22.122654+00:00",
+  "last_parse_at": "2026-12-10T04:30:24.742060+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:30:24.742060+00:00",
+  "records": 570
+ },
+ {
+  "source_id": "cve-list",
+  "last_crawl_at": "2026-12-10T04:40:36.197875+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:40:36.197875+00:00",
+  "last_parse_at": "2026-12-10T04:41:50.099854+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:41:50.099854+00:00",
+  "records": 1821
+ },
+ {
+  "source_id": "epss",
+  "last_crawl_at": "2026-12-10T04:42:04.065657+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:42:04.065657+00:00",
+  "last_parse_at": "2026-12-10T04:42:08.577516+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:42:08.577516+00:00",
+  "records": 1477
+ },
+ {
+  "source_id": "nvd",
+  "last_crawl_at": "2026-12-10T04:30:32.912274+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:30:32.912274+00:00",
+  "last_parse_at": "2026-12-10T04:30:40.950750+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:30:40.950750+00:00",
+  "records": 1821
+ },
+ {
+  "source_id": "nvd-cve-counts",
+  "last_crawl_at": "2026-12-10T04:30:50.446892+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:30:50.446892+00:00",
+  "last_parse_at": "2026-12-10T04:39:18.076606+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:39:18.076606+00:00",
+  "records": 82
+ },
+ {
+  "source_id": "sec-8k",
+  "last_crawl_at": "2026-12-10T04:39:29.676652+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:39:29.676652+00:00",
+  "last_parse_at": "2026-12-10T04:40:14.702092+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:40:14.702092+00:00",
+  "records": 228
+ },
+ {
+  "source_id": "wa-breach-notices",
+  "last_crawl_at": "2026-12-10T04:40:24.380704+00:00",
+  "last_crawl_status": "succeeded",
+  "last_good_crawl_at": "2026-12-10T04:40:24.380704+00:00",
+  "last_parse_at": "2026-12-10T04:40:27.447230+00:00",
+  "last_parse_status": "succeeded",
+  "last_good_parse_at": "2026-12-10T04:40:27.447230+00:00",
+  "records": 1723
+ }
+]

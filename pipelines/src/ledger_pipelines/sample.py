@@ -60,6 +60,7 @@ def make_sample(source: Path, out: Path) -> None:
         "incidents": "SELECT * FROM incidents",
         "incident_filings": "SELECT * FROM incident_filings",
         "corrections_log": "SELECT * FROM corrections_log",
+        "source_status": "SELECT * FROM source_status",
         "kev_vendor_advisories": "SELECT * FROM kev_vendor_advisories WHERE cve_id IN "
         "(SELECT cve_id FROM sample_kev) ORDER BY vendor_slug, kev_date_added DESC, cve_id",
     }
@@ -71,7 +72,9 @@ def make_sample(source: Path, out: Path) -> None:
         )
         tables.append(ExportTable(name, con.execute(sql, params).to_arrow_table(), snapshot))
     sources = [
-        Source(s["id"], s["description"], s["license"], s.get("attribution"))
+        Source(
+            s["id"], s["description"], s["license"], s.get("attribution"), s.get("max_age_hours")
+        )
         for s in manifest["sources"]
     ]
     generated_at = datetime.fromisoformat(manifest["generated_at"])

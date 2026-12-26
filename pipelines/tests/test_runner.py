@@ -301,6 +301,40 @@ def test_run_daily_reports_a_broken_source(make_runner: MakeRunner) -> None:
     assert [p.check for p in problems] == ["crawl-failed"]
 
 
+def test_a_broken_source_is_published_without_its_error(
+    make_runner: MakeRunner, settings: Settings
+) -> None:
+    make_runner({FEED: feed(PAN, FORTI)}).run_daily()
+    runs, _ = make_runner({FEED: Fixture(b"", status=503)}).run_daily()
+    assert FEED in (runs[0].error or "")
+    (row,) = json.loads((settings.exports_dir / "source_status.json").read_text())
+    assert (row["source_id"], row["last_crawl_status"]) == ("example", "failed")
+    assert row["last_good_crawl_at"] < row["last_crawl_at"]
+    assert row["records"] == 4
+    manifest = json.loads((settings.exports_dir / "datasets.json").read_text())
+    assert [s["max_age_hours"] for s in manifest["sources"]] == [36, None]
+    # Error text is free-form, so no exported file may carry it.
+    for name in ("source_status.json", "source_status.csv", "datasets.json"):
+        assert "HTTP 503" not in (settings.exports_dir / name).read_text()
+    published = runner_gold_columns(settings)
+    assert not {column for column in published if "error" in column}
+
+
+def test_a_source_without_a_crawler_leaves_the_status(
+    make_runner: MakeRunner, settings: Settings
+) -> None:
+    make_runner({FEED: feed(PAN)}).run_daily()
+    retired = make_runner({})
+    retired.crawlers = {}
+    assert retired.export().status == "succeeded"
+    assert json.loads((settings.exports_dir / "source_status.json").read_text()) == []
+
+
+def runner_gold_columns(settings: Settings) -> list[str]:
+    table = Lakehouse(settings).catalog.load_table("gold.source_status")
+    return table.scan().to_arrow().column_names
+
+
 class IncrementalParser(FakeParser):
     meta = FakeParser.meta.model_copy(update={"mode": "incremental"})
 

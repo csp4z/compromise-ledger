@@ -17,6 +17,7 @@ from ledger_schemas import (
     Advisory,
     BreachNotice,
     Correction,
+    CrawlRun,
     CveCount,
     EntityLink,
     EpssScore,
@@ -201,7 +202,11 @@ def inputs(corrections: Sequence[Correction] = ()) -> dict[str, pa.Table]:
         UnresolvedVendorName(vendor_name="Npm package", mentions=1, parser_ids=["cisa-kev"])
     ]
     return corrected | tables(
-        {"ops.unresolved_vendor_names": unresolved, "silver.corrections": list(corrections)}
+        {
+            "ops.unresolved_vendor_names": unresolved,
+            "ops.crawl_runs": [],
+            "silver.corrections": list(corrections),
+        }
     )
 
 
@@ -318,7 +323,9 @@ def test_incidents_group_a_companys_filings() -> None:
     records["silver.organizations"] = [org]
     records["silver.incidents"] = filings
     corrected = apply_corrections(tables(records), [])
-    extra = tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    extra = tables(
+        {"ops.unresolved_vendor_names": [], "ops.crawl_runs": [], "silver.corrections": []}
+    )
     gold = build_gold(corrected | extra)
     incidents = gold["incidents"].to_pylist()
     assert [(i["first_disclosed_on"], i["filings"], i["material"]) for i in incidents] == [
@@ -349,7 +356,9 @@ def test_third_party_marks_reach_the_whole_incident() -> None:
         )
     ]
     corrected = apply_corrections(tables(records), [])
-    extra = tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    extra = tables(
+        {"ops.unresolved_vendor_names": [], "ops.crawl_runs": [], "silver.corrections": []}
+    )
     gold = build_gold(corrected | extra)
     filings = {f["sec_accession"]: f for f in gold["incident_filings"].to_pylist()}
     assert filings[update.sec_accession]["via_third_party"] is True
@@ -449,11 +458,14 @@ def test_vendor_cve_counts_need_both_scopes() -> None:
     records = silver()
     records["silver.cve_counts"] = [cve_count("fortinet", "all", 1000)]
     corrected = apply_corrections(tables(records), [])
-    unresolved = tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    unresolved = tables(
+        {"ops.unresolved_vendor_names": [], "ops.crawl_runs": [], "silver.corrections": []}
+    )
     assert build_gold(corrected | unresolved)["vendor_cve_counts"].num_rows == 0
 
 
-# Aggregates name their `sources`; the corrections log records maintainer decisions, not facts.
+# Aggregates name their `sources`; the corrections log records maintainer decisions and
+# the source status our own runs, not facts.
 AGGREGATES = {
     "security_vendor_kev_monthly",
     "security_vendor_summary",
@@ -465,7 +477,7 @@ AGGREGATES = {
     "entity_resolution_summary",
     "breach_notifier_summary",
 }
-NOT_FACTS = {"corrections_log"}
+NOT_FACTS = {"corrections_log", "source_status"}
 # What every row of a row-level table must carry, and the column names that hold it (plural
 # where a row merges several source documents).
 PROVENANCE = {
@@ -482,7 +494,9 @@ def test_every_published_fact_carries_provenance() -> None:
     records["silver.organizations"] = [org]
     records["silver.incidents"] = [filing(org, date(2026, 1, 5), "8-K", "8.01", 1)]
     corrected = apply_corrections(tables(records), [])
-    extra = tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    extra = tables(
+        {"ops.unresolved_vendor_names": [], "ops.crawl_runs": [], "silver.corrections": []}
+    )
     gold = build_gold(corrected | extra)
     assert set(gold) == {name for name, _ in gold_files()}
     for name, table in gold.items():
@@ -542,7 +556,9 @@ def signal_inputs() -> dict[str, pa.Table]:
         epss("CVE-2024-21762", date(2024, 2, 20), 0.9),
     ]
     corrected = apply_corrections(tables(records), [])
-    return corrected | tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    return corrected | tables(
+        {"ops.unresolved_vendor_names": [], "ops.crawl_runs": [], "silver.corrections": []}
+    )
 
 
 def epss(cve: str, day: date, score: float) -> EpssScore:
@@ -657,7 +673,13 @@ def breach_gold(corrections: Sequence[Correction] = ()) -> dict[str, pa.Table]:
         notifier("Example 4", "example4"),
     ]
     corrected = apply_corrections(tables(records), list(corrections))
-    extra = tables({"ops.unresolved_vendor_names": [], "silver.corrections": list(corrections)})
+    extra = tables(
+        {
+            "ops.unresolved_vendor_names": [],
+            "ops.crawl_runs": [],
+            "silver.corrections": list(corrections),
+        }
+    )
     return build_gold(corrected | extra)
 
 
@@ -788,7 +810,9 @@ def test_a_kev_entry_no_advisory_covers_has_none() -> None:
     records["silver.advisories"] = [
         advisory(fortinet, "FG-IR-24-100", ["CVE-2024-7777"], datetime(2024, 1, 1, tzinfo=UTC))
     ]
-    extra = tables({"ops.unresolved_vendor_names": [], "silver.corrections": []})
+    extra = tables(
+        {"ops.unresolved_vendor_names": [], "ops.crawl_runs": [], "silver.corrections": []}
+    )
     (row,) = build_gold(apply_corrections(tables(records), []) | extra)[
         "kev_vendor_advisories"
     ].to_pylist()
@@ -805,3 +829,62 @@ def test_suppressing_an_advisory_or_its_vendor_removes_it() -> None:
     gold = build_gold(inputs([correction("suppress", make_id("identity", "fortinet"))]))
     assert gold["advisories"].num_rows == 0
     assert gold["kev_vendor_advisories"].num_rows == 0
+
+
+def crawl_run(
+    kind: str, day: int, status: str = "succeeded", *, n: int = 22, source: str = "sec-8k"
+) -> CrawlRun:
+    at = datetime(2026, 12, day, 4, 40 if kind == "crawl" else 43, tzinfo=UTC)
+    return CrawlRun(
+        run_id=f"{kind}:{source}:{day}",
+        kind=kind,  # type: ignore[arg-type]
+        source_id=source,
+        plugin_version="0.1.0",
+        started_at=at,
+        finished_at=at,
+        status=status,  # type: ignore[arg-type]
+        documents=n,
+        records=0 if kind == "crawl" else n,
+    )
+
+
+def source_status(*runs: CrawlRun) -> dict[str, dict[str, object]]:
+    gold = build_gold(inputs() | tables({"ops.crawl_runs": runs}))
+    return {r["source_id"]: r for r in gold["source_status"].to_pylist()}
+
+
+def test_source_status_through_a_failure_and_recovery() -> None:
+    """2026-12-25: EDGAR answered 500 after 15 of 22 searches, and recovered the next day."""
+    good = [crawl_run("crawl", 24), crawl_run("parse", 24, n=238)]
+    # The documents fetched before the failure don't make it a good crawl.
+    failed = crawl_run("crawl", 25, "failed", n=15)
+    row = source_status(*good, failed)["sec-8k"]
+    assert (row["last_crawl_at"], row["last_crawl_status"]) == (failed.started_at, "failed")
+    assert row["last_good_crawl_at"] == good[0].started_at
+    assert (row["last_good_parse_at"], row["records"]) == (good[1].started_at, 238)
+
+    recovered = [crawl_run("crawl", 26), crawl_run("parse", 26, n=240)]
+    row = source_status(*good, failed, *recovered)["sec-8k"]
+    assert row["last_crawl_status"] == "succeeded"
+    assert row["last_good_crawl_at"] == row["last_crawl_at"] == recovered[0].started_at
+    assert row["records"] == 240
+
+
+def test_source_status_of_sources_without_good_data() -> None:
+    rows = source_status(
+        crawl_run("crawl", 25, "failed", n=0, source="never"),
+        crawl_run("crawl", 24, source="empty"),
+        crawl_run("crawl", 25, n=0, source="empty"),
+        crawl_run("crawl", 25, "partial", source="partial"),
+        crawl_run("parse", 24, n=9, source="partial"),
+        crawl_run("parse", 25, "failed", n=0, source="partial"),
+        crawl_run("export", 25, source="export"),
+    )
+    assert set(rows) == {"never", "empty", "partial"}  # only sources, not pipeline steps
+    assert rows["never"]["last_good_crawl_at"] is None and rows["never"]["records"] is None
+    assert rows["empty"]["last_crawl_status"] == "empty"
+    assert rows["empty"]["last_good_crawl_at"] == datetime(2026, 12, 24, 4, 40, tzinfo=UTC)
+    partial = rows["partial"]
+    assert partial["last_good_crawl_at"] == partial["last_crawl_at"]
+    # A download that can't be parsed leaves the older records in place.
+    assert (partial["last_parse_status"], partial["records"]) == ("failed", 9)

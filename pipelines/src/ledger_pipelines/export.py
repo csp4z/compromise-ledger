@@ -42,6 +42,8 @@ class Source:
     description: str
     license: str
     attribution: str | None = None
+    max_age_hours: int | None = None
+    """How old the last good crawl may get; None for curated files, which are never crawled."""
 
 
 def _json_default(value: object) -> str:
@@ -140,6 +142,7 @@ def export(
                 "description": s.description,
                 "license": s.license,
                 "attribution": s.attribution,
+                "max_age_hours": s.max_age_hours,
             }
             for s in sources
         ],

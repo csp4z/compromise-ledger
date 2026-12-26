@@ -8,6 +8,7 @@ from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 
 import httpx
+import pyarrow as pa
 from ledger_crawl import CrawlContext, Crawler, ParseContext, Parser
 from ledger_crawl.registry import discover_crawlers, discover_parsers
 from ledger_schemas import (
@@ -317,6 +318,7 @@ class Runner:
             # Only for the public changelog (gold.corrections_log), never applied twice.
             inputs["silver.corrections"] = log
             inputs["ops.unresolved_vendor_names"] = self.lake.read("ops.unresolved_vendor_names")
+            inputs["ops.crawl_runs"] = self._public_runs()
             gold = build_gold(inputs)
             for name, table in gold.items():
                 self.lake.write_gold(name, table)
@@ -332,6 +334,16 @@ class Runner:
             documents=len(corrections),
             records=sum(t.num_rows for t in gold.values()),
         )
+
+    def _public_runs(self) -> pa.Table:
+        """Run history for gold: sources that still have a crawler, without the error text.
+
+        Errors are free-form exception messages, so they are dropped here, before any SQL file
+        could publish them.
+        """
+        runs = self.lake.read("ops.crawl_runs").drop_columns(["error"])
+        known = [source in self.crawlers for source in runs.column("source_id").to_pylist()]
+        return runs.filter(pa.array(known, type=pa.bool_()))
 
     def export(self) -> CrawlRun:
         """Rebuild gold (so corrections are always applied), then write the export files."""
@@ -433,6 +445,7 @@ class Runner:
                 description=c.meta.description,
                 license=c.meta.license,
                 attribution=c.meta.attribution,
+                max_age_hours=c.meta.max_age_hours,
             )
             for c in sorted(self.crawlers.values(), key=lambda c: c.meta.id)
             if c.meta.id in crawled
