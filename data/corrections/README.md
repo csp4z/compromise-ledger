@@ -9,11 +9,11 @@ Changes go through a reviewed commit, like the seed data.
 |---|---|
 | `request_ref` | `github#<issue>` for a public request, `private#<case>` for an emailed one. Never the requester's name or address. |
 | `target_id` | The record's ID, as in the downloads (`vulnerability--…`, `identity--…`, `incident--…`). |
-| `action` | `suppress` removes the record and every row that refers to it (a vendor's products, an organization's incidents, all of an incident's filings). `amend` sets one field. |
+| `action` | `suppress` removes the record and every row that refers to it (a vendor's products, an organization's incidents, all of an incident's filings). `amend` sets one field. `dispute` keeps the record published, marked as disputed. |
 | `amend_field`, `amend_value` | For `amend` only: the field, and its new value as JSON (`"known"` with the quotes, `true`, `null`). In the CSV, a JSON string is written `"""known"""`. |
 | `reason` | `inaccurate`, `outdated`, `misattributed`, `disputed`, `retracted`, or `out-of-policy`. |
 | `decided_at` | When the request was decided, in UTC (`2026-10-28T12:00:00Z`). |
-| `public_note` | Optional, shown in the public changelog. Must not repeat removed content. |
+| `public_note` | Shown in the public changelog, and with the record while it is disputed. Required for `dispute`, otherwise optional. Must not repeat removed content. |
 
 ## Adding a correction
 
@@ -25,6 +25,17 @@ Changes go through a reviewed commit, like the seed data.
 
 The public changelog is the `corrections_log` download: each correction's record ID, action,
 field, reason, date, and note, without amended values.
+
+## Marking a record as disputed
+
+Use `dispute` with the reason `disputed` while a request about a government or regulatory record is
+reviewed ([CORRECTIONS.md](../../CORRECTIONS.md#what-happens-next)). It works on incidents (or one of
+their filings) and CVEs, and the record still counts in the totals. The mark reaches the site, the
+API and downloads (`disputed`, `dispute_note`), and the STIX feed.
+
+Write `public_note` as one neutral sentence on what is contested and by whom, without personal
+details. Once the request is decided, replace the row with the outcome (`suppress` or `amend`), or
+delete it if the record stands. The Git history keeps the earlier row.
 
 ## Removing an incident or one filing
 

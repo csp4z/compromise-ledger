@@ -40,7 +40,7 @@ Two further flags can apply at any status:
 
 | Flag | Meaning |
 | --- | --- |
-| **Disputed** | The organization or a credible source contests the record. It is shown with the dispute; disputed leak-site claims are hidden while under review. |
+| **Disputed** | The organization or a credible source contests the record. An incident or CVE is shown with the dispute; disputed leak-site claims are hidden while under review. |
 | **Retracted** | The original source withdrew the claim. The record is removed from published data, and the change is logged. |
 
 ## Confidence scores

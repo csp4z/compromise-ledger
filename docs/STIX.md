@@ -67,8 +67,11 @@ What STIX has no field for is in property extensions, each described by an
 | Identity | `identity` | Vendor or SEC filer; slug, security-vendor flag, CIK, tickers |
 | Incident | `incident` | Status (claimed, reported, confirmed), dates, materiality, third party |
 
-Keep an incident's status and the source attribution when you reuse the data. Every object is marked
-CC BY 4.0 and TLP:WHITE (TLP 2.0's CLEAR).
+A contested incident or vulnerability has the label `disputed`, and its extension says what is
+contested (`dispute_note`). Both go away when the dispute is settled.
+
+Keep an incident's status, any `disputed` label, and the source attribution when you reuse the
+data. Every object is marked CC BY 4.0 and TLP:WHITE (TLP 2.0's CLEAR).
 
 ## Versions and withdrawn records
 

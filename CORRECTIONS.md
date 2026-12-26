@@ -34,8 +34,9 @@ under review, marked as disputed.
 ## How changes are applied
 
 - Each accepted request becomes a row in [`data/corrections/corrections.csv`](data/corrections/)
-  (`suppress` or `amend`), referencing the request, and is committed publicly. A private request
-  is referenced only by a case number. Corrections are applied before every gold build, so they
+  (`suppress` or `amend`), referencing the request, and is committed publicly. A record marked as
+  disputed has a `dispute` row until its request is decided. A private request is referenced only
+  by a case number. Corrections are applied before every gold build, so they
   reach the API, the site, and the downloads with the next daily run.
 - The original source data stays in the bronze and silver layers, which are not published, so
   the reason for each change can be audited.
