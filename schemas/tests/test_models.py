@@ -176,6 +176,29 @@ def test_correction_amend_rules() -> None:
         )
 
 
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"target_id": make_id("identity", "fortinet")}, "only these records"),
+        ({"reason": "inaccurate"}, "needs the reason"),
+        ({"public_note": None}, "public_note"),
+        ({"amend_field": "x", "amend_value": "1"}, "amend_field"),
+    ],
+)
+def test_correction_dispute_rules(changes: dict[str, str | None], message: str) -> None:
+    dispute = {
+        "request_ref": "github#12",
+        "target_id": make_id("vulnerability", "CVE-2024-3400"),
+        "action": "dispute",
+        "reason": "disputed",
+        "decided_at": "2026-10-24T00:00:00Z",
+        "public_note": "The vendor contests this.",
+    }
+    assert Correction.model_validate(dispute).action == "dispute"
+    with pytest.raises(ValidationError, match=message):
+        Correction.model_validate(dispute | changes)
+
+
 def test_raw_document_blob_key() -> None:
     sha = "ab" + "0" * 62
     doc = RawDocument(

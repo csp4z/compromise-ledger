@@ -78,6 +78,10 @@ class StixVulnerabilityExtension(StixExtension):
     )
     epss_percentile_before_kev: Probability | None = None
     epss_score_date: date | None = None
+    disputed: Literal[True] | None = Field(
+        default=None, description="Present only while the record is contested (CORRECTIONS.md)."
+    )
+    dispute_note: str | None = Field(default=None, description="What is contested.")
 
 
 class StixIdentityExtension(StixExtension):
@@ -107,6 +111,10 @@ class StixIncidentExtension(StixExtension):
     third_party: str | None = Field(
         default=None, description="The third party, only when a filing names it."
     )
+    disputed: Literal[True] | None = Field(
+        default=None, description="Present only while the record is contested (CORRECTIONS.md)."
+    )
+    dispute_note: str | None = Field(default=None, description="What is contested.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -135,7 +143,7 @@ EXTENSIONS: tuple[ExtensionInfo, ...] = (
         "stix_vulnerability_extension",
         StixVulnerabilityExtension,
         "Compromise Ledger vulnerability",
-        "1.0.0",
+        "1.1.0",
     ),
     ExtensionInfo(
         "stix_identity_extension",
@@ -147,6 +155,6 @@ EXTENSIONS: tuple[ExtensionInfo, ...] = (
         "stix_incident_extension",
         StixIncidentExtension,
         "Compromise Ledger incident",
-        "1.0.0",
+        "1.1.0",
     ),
 )

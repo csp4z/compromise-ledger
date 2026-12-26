@@ -44,7 +44,8 @@ RansomwareUse = Literal["known", "unknown"]
 # What a CVE count covers: every CVE NVD matches to the vendor, or only those in KEV.
 CveCountScope = Literal["all", "kev"]
 
-CorrectionAction = Literal["suppress", "amend"]
+# dispute: the record stays published, marked as contested, while a request is reviewed.
+CorrectionAction = Literal["suppress", "amend", "dispute"]
 CorrectionReason = Literal[
     "inaccurate", "outdated", "misattributed", "disputed", "retracted", "out-of-policy"
 ]

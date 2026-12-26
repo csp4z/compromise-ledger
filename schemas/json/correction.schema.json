@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "An accepted correction request, applied before any gold build, API response, or export.\n\nCorrections are maintainer decisions, not parsed source data, so they carry an audit trail\n(``request_ref``, ``decided_at``) instead of ``Provenance``. ``public_note`` appears in the\npublic changelog and must not repeat removed content.",
+  "description": "An accepted correction request, applied before any gold build, API response, or export.\n\nCorrections are maintainer decisions, not parsed source data, so they carry an audit trail\n(``request_ref``, ``decided_at``) instead of ``Provenance``. ``public_note`` appears in the\npublic changelog and must not repeat removed content. For a dispute it is also shown with\nthe record, so it is required there.",
   "properties": {
     "action": {
       "enum": [
         "suppress",
-        "amend"
+        "amend",
+        "dispute"
       ],
       "title": "Action",
       "type": "string"
@@ -96,5 +97,5 @@
   ],
   "title": "Correction",
   "type": "object",
-  "x-ledger-schema-version": "0.15.0"
+  "x-ledger-schema-version": "0.16.0"
 }

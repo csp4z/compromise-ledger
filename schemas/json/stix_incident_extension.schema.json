@@ -3,6 +3,33 @@
   "additionalProperties": false,
   "description": "An incident disclosed to the SEC. ``status`` says who asserts it (DATA_POLICY.md).",
   "properties": {
+    "dispute_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What is contested.",
+      "title": "Dispute Note"
+    },
+    "disputed": {
+      "anyOf": [
+        {
+          "const": true,
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Present only while the record is contested (CORRECTIONS.md).",
+      "title": "Disputed"
+    },
     "extension_type": {
       "const": "property-extension",
       "default": "property-extension",
@@ -71,5 +98,5 @@
   ],
   "title": "StixIncidentExtension",
   "type": "object",
-  "x-ledger-schema-version": "0.15.0"
+  "x-ledger-schema-version": "0.16.0"
 }
