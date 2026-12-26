@@ -18,6 +18,17 @@ export const date = (iso: string | null) =>
 				day: 'numeric',
 				timeZone: 'UTC'
 			});
+/** A moment in UTC, such as "Dec 25, 2026, 04:40 UTC". */
+export const dateTime = (iso: string) =>
+	`${new Date(iso).toLocaleString('en-US', {
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric',
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23',
+		timeZone: 'UTC'
+	})} UTC`;
 export const bytes = (n: number) =>
 	n < 1024 ? `${n} B` : n < 1024 ** 2 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1024 ** 2).toFixed(1)} MB`;
 export const nvdUrl = (cve: string) => `https://nvd.nist.gov/vuln/detail/${cve}`;

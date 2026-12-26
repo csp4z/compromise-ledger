@@ -6,7 +6,14 @@ export interface Manifest {
 	schema_version: string;
 	license: string;
 	attribution: string;
-	sources: { id: string; description: string; license: string; attribution: string | null }[];
+	sources: {
+		id: string;
+		description: string;
+		license: string;
+		attribution: string | null;
+		// How old the last good crawl may get. Null for curated files; absent in older exports.
+		max_age_hours?: number | null;
+	}[];
 	files: {
 		path: string;
 		table: string;
@@ -16,6 +23,21 @@ export interface Manifest {
 		sha256: string;
 		iceberg_snapshot_id: number | null;
 	}[];
+}
+
+// A source's latest crawl and parse, and the last good ones (gold.source_status). `empty` is a
+// run that finished but found nothing.
+export type RunOutcome = 'succeeded' | 'partial' | 'empty' | 'failed';
+
+export interface SourceStatus {
+	source_id: string;
+	last_crawl_at: string | null;
+	last_crawl_status: RunOutcome | null;
+	last_good_crawl_at: string | null;
+	last_parse_at: string | null;
+	last_parse_status: RunOutcome | null;
+	last_good_parse_at: string | null;
+	records: number | null;
 }
 
 export interface GroupSummary {
