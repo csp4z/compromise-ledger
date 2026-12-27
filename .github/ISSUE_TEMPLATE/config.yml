@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Correct a record by email
+    url: https://cl.kuricove.com/corrections
+    about: Ask for a correction or removal in private, without a public issue.
   - name: Report a security vulnerability
     url: https://github.com/csp4z/compromise-ledger/security/advisories/new
     about: Please report security issues privately, not as public issues.
