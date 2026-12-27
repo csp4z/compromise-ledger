@@ -24,7 +24,9 @@ Steps are done in this order:
    changed and withdrawn records ([ADR 0010](adr/0010-published-stix-versions.md)).
 4. **Public status page.** Done. Crawler freshness from `ops.crawl_runs`, prerendered with the site.
    Prometheus, Grafana, and Loki wait for a need this page and the alerts can't meet.
-5. **Leak-site crawlers.** A Tor runner in its own container and network, reading listing pages
+5. **Corrections anyone can request.** Done. The site's [corrections page](https://cl.kuricove.com/corrections)
+   offers email as well as GitHub and lists every change made.
+6. **Leak-site crawlers.** A Tor runner in its own container and network, reading listing pages
    only, with post URLs stored as hashes and every record `claimed` ([DATA_POLICY.md](DATA_POLICY.md)).
    Can't start until the corrections process has handled a real request; none has arrived yet.
    Needs an ADR for the runner and an assessment of each source.

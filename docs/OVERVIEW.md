@@ -291,6 +291,7 @@ flowchart TB
   doesn't list notifiers by name.
 - **Collectors can't download files.** Each one may contact only the addresses it declares,
   accepts only the formats it expects, and identifies itself to the sites it visits.
+- **Anyone can ask for a correction**, by email or on GitHub, and the site lists every change made.
 
 Details: [data policy](DATA_POLICY.md) and [corrections process](../CORRECTIONS.md).
 

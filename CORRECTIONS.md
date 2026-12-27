@@ -12,12 +12,16 @@ This dataset names real organizations, so every record has to be accurate, sourc
 
 ## How to request
 
-- **Public requests:** open a
+Anyone can use either route:
+
+- **Email:** write to [contact5@kuricove.com](mailto:contact5@kuricove.com). Your message and your
+  name are not published.
+- **GitHub:** open a
   [correction request](https://github.com/csp4z/compromise-ledger/issues/new?template=correction.yml).
-  Include the record ID or page URL, what is wrong, and supporting evidence (a link is enough).
-- **Sensitive requests:** if a public issue would itself cause harm, email
-  [contact5@kuricove.com](mailto:contact5@kuricove.com) instead. Your request will not be
-  published.
+  Everyone can read it, so use email if that would cause harm.
+
+Include the record ID or page URL, what is wrong, and supporting evidence (a link is enough). The site
+has a short version of this process: [cl.kuricove.com/corrections](https://cl.kuricove.com/corrections).
 
 ## What happens next
 
@@ -35,7 +39,7 @@ under review, marked as disputed.
 
 - Each accepted request becomes a row in [`data/corrections/corrections.csv`](data/corrections/)
   (`suppress` or `amend`), referencing the request, and is committed publicly. A record marked as
-  disputed has a `dispute` row until its request is decided. A private request is referenced only
+  disputed has a `dispute` row until its request is decided. An emailed request is referenced only
   by a case number. Corrections are applied before every gold build, so they
   reach the API, the site, and the downloads with the next daily run.
 - The original source data stays in the bronze and silver layers, which are not published, so
@@ -44,7 +48,7 @@ under review, marked as disputed.
   keep no earlier versions, so a removed record can't be reached through older snapshots. The
   nightly backups hold it until they rotate out: after 7 days on the server, and after up to
   30 days for off-server copies.
-- A public changelog, the `corrections_log` download, lists each correction by record ID, date,
+- A public changelog, on the site's corrections page and in the `corrections_log` download, lists each correction by record ID, date,
   and type, without repeating the removed content.
 
 ## What this process does not do

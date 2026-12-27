@@ -86,6 +86,8 @@ The API and the site read only the exports, never the lakehouse.
 - **The status page** (`/status`) shows each source's latest and last good crawl, from
   `gold.source_status`. It never shows error text. Ages are worked out in the reader's browser, so
   the page also says when the daily job itself has stopped.
+- **The corrections page** (`/corrections`) says how to request a change and lists the changes made,
+  from `gold.corrections_log`.
 
 ## Deployment and supply chain
 
