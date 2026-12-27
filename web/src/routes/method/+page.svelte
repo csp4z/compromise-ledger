@@ -206,11 +206,10 @@
 
 <h2>Corrections</h2>
 <p>
-	This dataset names real organizations, so every record is sourced and correctable. See the
-	<a href={`${REPO_URL}/blob/main/CORRECTIONS.md`}>corrections process</a> and the
+	This dataset names real organizations, so every record is sourced and correctable. Anyone can
+	<a href="/corrections">request a correction</a>, by email or on GitHub. See also the
 	<a href={`${REPO_URL}/blob/main/docs/DATA_POLICY.md`}>data policy</a>. Leaked data is never
-	collected. If a public correction request would itself cause harm, email
-	<a href="mailto:contact5@kuricove.com">contact5@kuricove.com</a>.
+	collected.
 </p>
 
 <style>

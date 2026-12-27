@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Disputed from '#lib/Disputed.svelte';
-	import { REPO_URL, count, date } from '#lib/format.ts';
+	import { count, date } from '#lib/format.ts';
 
 	let { data } = $props();
 	const edgar = $derived(
@@ -97,7 +97,7 @@
 	disclose an incident. A company is shown as a vendor only when its SEC name matches the curated
 	vendor list at confidence {data.minLinkConfidence} or above. <a href="/method">How this is measured</a>. To correct this
 	page, quote the incident ID and follow the
-	<a href={`${REPO_URL}/blob/main/CORRECTIONS.md`}>corrections process</a>.
+	<a href="/corrections">corrections process</a>.
 </p>
 
 <style>

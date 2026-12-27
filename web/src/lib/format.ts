@@ -1,4 +1,5 @@
 export const REPO_URL = 'https://github.com/csp4z/compromise-ledger';
+export const CONTACT_EMAIL = 'contact5@kuricove.com';
 export const NVD_NOTICE =
 	'This product uses data from the NVD API but is not endorsed or certified by the NVD.';
 

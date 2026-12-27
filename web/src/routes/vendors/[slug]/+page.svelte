@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Disputed from '#lib/Disputed.svelte';
-	import { REPO_URL, count, date, nvdUrl, percent } from '#lib/format.ts';
+	import { count, date, nvdUrl, percent } from '#lib/format.ts';
 
 	let { data } = $props();
 	const vendor = $derived(data.vendor);
@@ -163,7 +163,7 @@
 		{data.cnaNames.join(', ')}.{/if}
 	Every row is in the <a href="/data">downloads</a> with its source and crawl time. To correct this
 	page, quote the vendor ID <code>{vendor.slug}</code> and follow the
-	<a href={`${REPO_URL}/blob/main/CORRECTIONS.md`}>corrections process</a>.
+	<a href="/corrections">corrections process</a>.
 </p>
 
 <style>

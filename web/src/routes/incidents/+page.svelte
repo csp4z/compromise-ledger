@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Disputed from '#lib/Disputed.svelte';
 	import IncidentChart from '#lib/IncidentChart.svelte';
-	import { REPO_URL, count, date } from '#lib/format.ts';
+	import { count, date } from '#lib/format.ts';
 
 	let { data } = $props();
 	const total = $derived(data.incidents.length);
@@ -78,7 +78,7 @@
 	a vendor or service provider that held the company's or its customers' data, not in systems the
 	company runs; the vendor is named only when the filing names it. Incidents marked "disputed" are
 	contested and under review; the company's page says what is contested. To correct a record, see the
-	<a href={`${REPO_URL}/blob/main/CORRECTIONS.md`}>corrections process</a>.
+	<a href="/corrections">corrections process</a>.
 </p>
 
 <style>

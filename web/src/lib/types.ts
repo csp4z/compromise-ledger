@@ -231,3 +231,15 @@ export interface BreachNoticeGroup extends BreachNoticeStats {
 	label: string;
 	first_notice_on: string;
 }
+
+// The public changelog of accepted corrections (gold.corrections_log).
+export interface CorrectionLogEntry {
+	correction_id: string;
+	target_id: string;
+	action: 'suppress' | 'amend' | 'dispute';
+	amend_field: string | null;
+	reason: string;
+	decided_at: string;
+	request_ref: string;
+	public_note: string | null;
+}

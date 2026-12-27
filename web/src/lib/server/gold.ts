@@ -5,6 +5,7 @@ import type {
 	Advisory,
 	BreachNoticeGroup,
 	BreachNoticeYear,
+	CorrectionLogEntry,
 	EntityLink,
 	GroupSignals,
 	GroupSummary,
@@ -48,5 +49,6 @@ export const kevAdvisories = () => readIfPresent<KevAdvisory>('kev_vendor_adviso
 export const groupSignals = () => readIfPresent<GroupSignals>('security_vendor_signals.json');
 export const vendorSignals = () => readIfPresent<VendorSignals>('vendor_signals.json');
 export const sourceStatus = () => readIfPresent<SourceStatus>('source_status.json');
+export const correctionsLog = () => readIfPresent<CorrectionLogEntry>('corrections_log.json');
 export const breachYears = () => readIfPresent<BreachNoticeYear>('breach_notice_yearly.json');
 export const breachGroups = () => readIfPresent<BreachNoticeGroup>('breach_notice_groups.json');
